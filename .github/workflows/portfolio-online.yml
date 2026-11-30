@@ -1,0 +1,39 @@
+name: Portafoglio stimato (senza PC)
+
+# Ogni sera dei giorni di borsa, dopo la chiusura americana: se la seduta non ha la fotografia TradingView
+# dal PC, stima il valore del portafoglio dai prezzi di mercato (screener pubblico di TradingView).
+# Se la fotografia dal PC arriva dopo, la sostituisce. Si può avviare anche a mano dalla tab Actions.
+on:
+  schedule:
+    - cron: '47 21 * * 1-5'    # 22:47 ora italiana d'inverno, 23:47 d'estate
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-json
+  cancel-in-progress: false
+
+jobs:
+  stima:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Stima dai prezzi di mercato
+        run: python -I scripts/portfolio_online.py auto
+
+      - name: Commit e push (se ci sono modifiche)
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Auto: portafoglio stimato dai prezzi di mercato (PC non disponibile)"
+          file_pattern: "portfolio.json"
+          commit_user_name: "TradingHub Bot"
+          commit_user_email: "bot@tradinghub.local"
