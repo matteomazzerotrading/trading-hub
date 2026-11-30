@@ -19,6 +19,9 @@ Uso:
       → dopo un aggiornamento da TradingView: salva la fotografia di riferimento
   python scripts/portfolio_online.py online PREZZI.json
       → stima i valori di oggi e aggiorna summary, periods, positions, history
+  python scripts/portfolio_online.py auto
+      → come online, ma prende da sé i prezzi dallo screener pubblico di TradingView (senza connettore né quota);
+        non fa nulla se la seduta di oggi ha già la fotografia TradingView. Lo usa il workflow portfolio-online.
 
 PREZZI.json è il campo `data` restituito dal connettore:
   {"NASDAQ:NFLX": {"close": 63.41, "currency": "USD"}, ..., "FX_IDC:EURUSD": {...}}
@@ -213,11 +216,76 @@ def cmd_online(path):
                       'snapshot_date': snap['date']}))
 
 
+def prezzi_scanner(simboli):
+    """Chiusure e valute dallo screener pubblico di TradingView; per i simboli che la ricerca globale non restituisce
+    (spesso le obbligazioni) prova la scheda del singolo simbolo."""
+    import urllib.parse
+    import urllib.request
+    ua = {'User-Agent': 'Mozilla/5.0', 'Content-Type': 'text/plain'}
+    corpo = json.dumps({'symbols': {'tickers': simboli}, 'columns': ['close', 'currency']}).encode()
+    rq = urllib.request.Request('https://scanner.tradingview.com/global/scan', data=corpo, headers=ua)
+    out = {}
+    for x in json.loads(urllib.request.urlopen(rq, timeout=40).read().decode()).get('data', []):
+        if x.get('d') and x['d'][0]:
+            out[x['s']] = {'close': x['d'][0], 'currency': x['d'][1]}
+    for s in simboli:
+        if s in out:
+            continue
+        try:
+            u = 'https://scanner.tradingview.com/symbol?' + urllib.parse.urlencode({'symbol': s, 'fields': 'close,currency'})
+            j = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=20).read().decode())
+            if j.get('close'):
+                out[s] = {'close': j['close'], 'currency': j.get('currency')}
+        except Exception:                                   # noqa: BLE001
+            pass
+    return out
+
+
+def cmd_auto():
+    """Stima serale automatica (workflow portfolio-online, senza PC e senza connettore)."""
+    import os
+    import tempfile
+    d = load()
+    h = d.get('history') or []
+    if h and h[-1].get('date') == today().isoformat() and h[-1].get('source') == 'tradingview':
+        print('La seduta di oggi ha già la fotografia TradingView: nessuna stima.')
+        return
+    snap = d.get('snapshot')
+    if not snap:
+        sys.exit('Nessuno snapshot TradingView: serve prima un aggiornamento dal PC')
+    simboli = [sym(p) for p in d['positions']] + [FX]
+    prezzi = prezzi_scanner(simboli)
+    if FX not in prezzi:
+        sys.exit('Cambio EUR/USD non disponibile: nessuna modifica')
+    # un prezzo che manca ancora (obbligazione poco scambiata) resta quello della fotografia
+    for p in d['positions']:
+        ref = snap['positions'].get(p['ticker'])
+        if sym(p) not in prezzi and ref and ref.get('price'):
+            prezzi[sym(p)] = {'close': ref['price'], 'currency': p.get('curr')}
+            print(f'{sym(p)}: prezzo della fotografia')
+    mancano = [s for s in simboli if s not in prezzi]
+    if mancano:
+        sys.exit(f'Prezzi mancanti, nessuna modifica: {mancano}')
+    # controllo di sicurezza: oltre il 15% dall'ultimo punto precedente è quasi certamente un errore nei prezzi
+    prima = next((x['value'] for x in reversed(h) if x.get('date') < today().isoformat()), None)
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as t:
+        json.dump(prezzi, t)
+    originale = json.dumps(d)
+    cmd_online(t.name)
+    os.unlink(t.name)
+    nuovo = load()['summary']['total_value_usd']
+    if prima and abs(nuovo / prima - 1) > 0.15:
+        save(json.loads(originale))
+        sys.exit(f'Valore stimato {nuovo} troppo lontano da {prima}: nessuna modifica')
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('symbols', 'snapshot', 'online'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('symbols', 'snapshot', 'online', 'auto'):
         sys.exit(__doc__)
     if sys.argv[1] == 'symbols':
         cmd_symbols()
+    elif sys.argv[1] == 'auto':
+        cmd_auto()
     elif len(sys.argv) < 3:
         sys.exit('Serve il file dei prezzi')
     elif sys.argv[1] == 'snapshot':
