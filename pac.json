@@ -198,7 +198,7 @@
   }
  ],
  "stato": {
-  "aggiornato": "2026-11-30T21:46:07Z",
+  "aggiornato": "2026-12-01T11:02:45Z",
   "piani": [
    {
     "id": "etf",
@@ -206,7 +206,7 @@
     "descrizione": "Ogni mese si comprano solo quote intere di ciascun ETF, al prezzo di chiusura del giorno della rata.",
     "giorno": 1,
     "rata": 265,
-    "prossima": "2026-12-01",
+    "prossima": "2027-01-01",
     "strumenti": [
      {
       "isin": "DE0002635299",
@@ -220,12 +220,19 @@
       "simbolo": "EXSH.DE",
       "origine": "quote al 2026-11-23",
       "ricostruite_alla_foto": 3,
-      "quote": 3.0,
-      "investito": 79.57,
-      "prezzo": 26.04,
-      "data_prezzo": "2026-11-30",
-      "valore": 78.12,
-      "rate": []
+      "quote": 4.0,
+      "investito": 105.77,
+      "prezzo": 26.2,
+      "data_prezzo": "2026-12-01",
+      "valore": 104.8,
+      "rate": [
+       [
+        "2026-12-01",
+        1,
+        26.2,
+        26.2
+       ]
+      ]
      },
      {
       "isin": "IE00BG36TC12",
@@ -239,12 +246,19 @@
       "simbolo": "XZMJ.DE",
       "origine": "quote al 2026-11-23",
       "ricostruite_alla_foto": 3,
-      "quote": 3.0,
-      "investito": 89.17,
-      "prezzo": 29.21,
-      "data_prezzo": "2026-11-30",
-      "valore": 87.63,
-      "rate": []
+      "quote": 4.0,
+      "investito": 118.49,
+      "prezzo": 29.315,
+      "data_prezzo": "2026-12-01",
+      "valore": 117.26,
+      "rate": [
+       [
+        "2026-12-01",
+        1,
+        29.315,
+        29.32
+       ]
+      ]
      },
      {
       "isin": "IE00BHZPJ569",
@@ -257,11 +271,11 @@
       "settore": "Azionario diversificato",
       "simbolo": "EDMW.DE",
       "origine": "ricostruito dal 2026-09-01",
-      "quote": 9.0,
-      "investito": 97.27,
-      "prezzo": 10.83,
-      "data_prezzo": "2026-11-30",
-      "valore": 97.47,
+      "quote": 12.0,
+      "investito": 129.79,
+      "prezzo": 10.842,
+      "data_prezzo": "2026-12-01",
+      "valore": 130.1,
       "rate": [
        [
         "2026-09-01",
@@ -280,6 +294,12 @@
         3,
         10.926,
         32.78
+       ],
+       [
+        "2026-12-01",
+        3,
+        10.842,
+        32.53
        ]
       ]
      },
@@ -294,11 +314,11 @@
       "settore": "Utilities",
       "simbolo": "XMLC.DE",
       "origine": "ricostruito dal 2026-09-01",
-      "quote": 3.0,
-      "investito": 55.15,
-      "prezzo": 19.216,
-      "data_prezzo": "2026-11-30",
-      "valore": 57.65,
+      "quote": 4.0,
+      "investito": 74.33,
+      "prezzo": 19.182,
+      "data_prezzo": "2026-12-01",
+      "valore": 76.73,
       "rate": [
        [
         "2026-09-01",
@@ -317,6 +337,12 @@
         1,
         19.03,
         19.03
+       ],
+       [
+        "2026-12-01",
+        1,
+        19.182,
+        19.18
        ]
       ]
      },
@@ -331,11 +357,11 @@
       "settore": "Industria",
       "simbolo": "HDR0.DE",
       "origine": "ricostruito dal 2026-09-01",
-      "quote": 3.0,
-      "investito": 21.73,
-      "prezzo": 6.648,
-      "data_prezzo": "2026-11-30",
-      "valore": 19.94,
+      "quote": 4.0,
+      "investito": 28.56,
+      "prezzo": 6.821,
+      "data_prezzo": "2026-12-01",
+      "valore": 27.28,
       "rate": [
        [
         "2026-09-01",
@@ -354,6 +380,12 @@
         1,
         6.804,
         6.8
+       ],
+       [
+        "2026-12-01",
+        1,
+        6.821,
+        6.82
        ]
       ]
      },
@@ -368,11 +400,11 @@
       "settore": "Utilities",
       "simbolo": "WELD.DE",
       "origine": "ricostruito dal 2026-09-01",
-      "quote": 3.0,
-      "investito": 40.66,
-      "prezzo": 14.498,
-      "data_prezzo": "2026-11-30",
-      "valore": 43.49,
+      "quote": 4.0,
+      "investito": 55.24,
+      "prezzo": 14.572,
+      "data_prezzo": "2026-12-01",
+      "valore": 58.29,
       "rate": [
        [
         "2026-09-01",
@@ -391,6 +423,12 @@
         1,
         14.228,
         14.23
+       ],
+       [
+        "2026-12-01",
+        1,
+        14.572,
+        14.57
        ]
       ]
      },
@@ -405,11 +443,11 @@
       "settore": "Obbligazioni",
       "simbolo": "FVSA.DE",
       "origine": "ricostruito dal 2026-09-01",
-      "quote": 3.0,
-      "investito": 83.72,
-      "prezzo": 28.006,
-      "data_prezzo": "2026-11-30",
-      "valore": 84.02,
+      "quote": 4.0,
+      "investito": 111.71,
+      "prezzo": 27.985,
+      "data_prezzo": "2026-12-01",
+      "valore": 111.94,
       "rate": [
        [
         "2026-09-01",
@@ -428,6 +466,12 @@
         1,
         27.955,
         27.95
+       ],
+       [
+        "2026-12-01",
+        1,
+        27.985,
+        27.99
        ]
       ]
      },
@@ -442,11 +486,11 @@
       "settore": "Materiali",
       "simbolo": "VVMX.DE",
       "origine": "ricostruito dal 2026-09-01",
-      "quote": 3.0,
-      "investito": 32.99,
-      "prezzo": 8.243,
-      "data_prezzo": "2026-11-30",
-      "valore": 24.73,
+      "quote": 4.0,
+      "investito": 41.57,
+      "prezzo": 8.582,
+      "data_prezzo": "2026-12-01",
+      "valore": 34.33,
       "rate": [
        [
         "2026-09-01",
@@ -465,6 +509,12 @@
         1,
         9.055,
         9.06
+       ],
+       [
+        "2026-12-01",
+        1,
+        8.582,
+        8.58
        ]
       ]
      },
@@ -479,11 +529,11 @@
       "settore": "Salute",
       "simbolo": "FOHW.DE",
       "origine": "ricostruito dal 2026-09-01",
-      "quote": 3.0,
-      "investito": 79.76,
-      "prezzo": 28.665,
-      "data_prezzo": "2026-11-30",
-      "valore": 86.0,
+      "quote": 4.0,
+      "investito": 108.51,
+      "prezzo": 28.745,
+      "data_prezzo": "2026-12-01",
+      "valore": 114.98,
       "rate": [
        [
         "2026-09-01",
@@ -502,6 +552,12 @@
         1,
         27.96,
         27.96
+       ],
+       [
+        "2026-12-01",
+        1,
+        28.745,
+        28.75
        ]
       ]
      },
@@ -516,11 +572,11 @@
       "settore": "Azionario diversificato",
       "simbolo": "EMGM.DE",
       "origine": "ricostruito dal 2026-09-01",
-      "quote": 3.0,
-      "investito": 87.5,
-      "prezzo": 28.77,
-      "data_prezzo": "2026-11-30",
-      "valore": 86.31,
+      "quote": 4.0,
+      "investito": 116.31,
+      "prezzo": 28.815,
+      "data_prezzo": "2026-12-01",
+      "valore": 115.26,
       "rate": [
        [
         "2026-09-01",
@@ -539,13 +595,19 @@
         1,
         28.495,
         28.5
+       ],
+       [
+        "2026-12-01",
+        1,
+        28.815,
+        28.82
        ]
       ]
      }
     ],
     "avvisi": [],
-    "investito": 667.52,
-    "valore": 665.36,
+    "investito": 890.28,
+    "valore": 890.97,
     "storia": [
      [
       "2026-09-01",
@@ -871,6 +933,11 @@
       "2026-11-30",
       665.36,
       667.52
+     ],
+     [
+      "2026-12-01",
+      890.97,
+      890.26
      ]
     ],
     "foto": {
