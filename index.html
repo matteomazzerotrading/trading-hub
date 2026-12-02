@@ -809,8 +809,10 @@
                     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
                         <h3 style="margin:0; font-size:0.95em; font-weight:700; color:#fff; ">Andamento</h3>
                         <div style="display:flex; gap:6px; flex-wrap:wrap;" id="perf-mode-btns">
-                            <button class="perf-period-btn perf-mode-btn active" onclick="setPerfMode('perf',this)" title="Rendimento percentuale, al netto dei versamenti">Rendimento</button>
-                            <button class="perf-period-btn perf-mode-btn" onclick="setPerfMode('value',this)" title="Valore del portafoglio in dollari, versamenti compresi">Valore</button>
+                            <button class="perf-period-btn perf-mode-btn active" data-modo="perf" onclick="setPerfMode('perf',this)" title="Rendimento ponderato per il tempo: misura come sono andati gli investimenti, i versamenti non contano">TWRR</button>
+                            <button class="perf-period-btn perf-mode-btn" data-modo="mwr" onclick="setPerfMode('mwr',this)" title="Rendimento ponderato per il capitale: tiene conto di quando e quanto è stato versato">MWRR</button>
+                            <button class="perf-period-btn perf-mode-btn" data-modo="sem" onclick="setPerfMode('sem',this)" title="Rendimento semplice: guadagno diviso per il capitale impiegato (valore iniziale più versamenti netti)">Semplice</button>
+                            <button class="perf-period-btn perf-mode-btn" data-modo="value" onclick="setPerfMode('value',this)" title="Valore del portafoglio, versamenti compresi, e capitale versato">Valore</button>
                         </div>
                         <div style="display:flex; gap:6px; flex-wrap:wrap;" id="perf-period-btns">
                             <button class="perf-period-btn perf-per-btn active" onclick="setPerfPeriod('1M',this)">1M</button>
@@ -3220,8 +3222,10 @@
             renderPerfChart();
         }
         let currentPerfMode = 'perf';
+        try { const m = localStorage.getItem('mm_perf_modo'); if (['perf', 'mwr', 'sem', 'value'].includes(m)) currentPerfMode = m; } catch (e) {}
         function setPerfMode(mode, btn) {
             currentPerfMode = mode;
+            try { localStorage.setItem('mm_perf_modo', mode); } catch (e) {}
             document.querySelectorAll('.perf-mode-btn').forEach(b => b.classList.remove('active'));
             if(btn) btn.classList.add('active');
             renderPerfChart();
@@ -3338,6 +3342,42 @@
             return out;
         }
 
+        // Tre modi di misurare il rendimento di un periodo, dai punti giornalieri (valore v e guadagno cumulato pl, nella
+        // valuta scelta). Capitale versato netto D = v − pl; versamento del giorno = variazione di D.
+        //   TWRR  ponderato per il tempo: i rendimenti giornalieri concatenati (serie perf, da TradingView): i versamenti
+        //         non contano, misura solo come sono andati gli investimenti;
+        //   MWRR  ponderato per il capitale: il tasso interno di rendimento dei flussi (valore iniziale, versamenti, valore
+        //         finale): pesa di più i periodi in cui c'era più capitale investito;
+        //   semplice  guadagno del periodo / (valore iniziale + versamenti netti del periodo).
+        const versato = p => p.v - p.pl;
+        const giorniTra = (a, b) => Math.round((b - a) / 864e5);
+        // MWRR cumulato dall'inizio del periodo a ciascun punto (tasso giornaliero del TIR riportato alla durata), in %
+        function serieMwrr(slice) {
+            const a = slice[0], flussi = [];          // [giorni dall'inizio, importo versato]
+            const out = [0];
+            let rd = 0;
+            for (let t = 1; t < slice.length; t++) {
+                const F = versato(slice[t]) - versato(slice[t - 1]);
+                if (Math.abs(F) >= 0.5) flussi.push([giorniTra(a.d, slice[t].d), F]);
+                const T = giorniTra(a.d, slice[t].d), vT = slice[t].v;
+                if (T <= 0 || !(a.v > 0)) { out.push(out[t - 1]); continue; }
+                // f(r) = −v0 − Σ F·(1+r)^−g + vT·(1+r)^−T = 0, con r tasso giornaliero: Newton, poi bisezione se serve
+                const f = r => { let x = -a.v + vT * Math.pow(1 + r, -T), dx = -T * vT * Math.pow(1 + r, -T - 1);
+                    for (const [g, F] of flussi) { if (g > T) break; x -= F * Math.pow(1 + r, -g); dx += g * F * Math.pow(1 + r, -g - 1); } return [x, dx]; };
+                let r = rd, ok = false;
+                for (let k = 0; k < 40; k++) { const [x, dx] = f(r); if (!isFinite(x) || !dx) break; const n = r - x / dx; if (!(n > -0.5 && n < 0.5)) break; if (Math.abs(n - r) < 1e-12) { r = n; ok = true; break; } r = n; ok = k > 2 && Math.abs(x) < 1e-6 * a.v; }
+                if (!ok) { let lo = -0.2, hi = 0.2; for (let k = 0; k < 80; k++) { const m = (lo + hi) / 2; if (f(m)[0] > 0) lo = m; else hi = m; } r = (lo + hi) / 2; }
+                rd = r; out.push((Math.pow(1 + r, T) - 1) * 100);
+            }
+            return out;
+        }
+        function serieSemplice(slice, dallInizio) {
+            const a = slice[0];
+            // dall'inizio: guadagno totale / capitale versato netto; in un periodo: guadagno del periodo / capitale impiegato
+            return slice.map(p => { const base = dallInizio ? versato(p) : a.v + versato(p) - versato(a), g = dallInizio ? p.pl : p.pl - a.pl;
+                return base > 0 ? g / base * 100 : 0; });
+        }
+
         function renderPerfChart() {
             const placeholder = document.getElementById('perf-chart-placeholder');
             const wrap = document.getElementById('perf-chart-wrap');
@@ -3357,11 +3397,17 @@
             const modeBtns = document.getElementById('perf-mode-btns');
             if (modeBtns) modeBtns.style.display = P.conPerf ? 'flex' : 'none';
             const mode = P.conPerf ? currentPerfMode : 'value';
+            document.querySelectorAll('.perf-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.modo === mode));
+            const pctModo = mode !== 'value';
+            const serie = mode === 'mwr' ? serieMwrr(P.slice) : mode === 'sem' ? serieSemplice(P.slice, P.dallInizio) : P.serie;
 
             const giorno = d => `${d.getDate()} ${PERF_MESI[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`;
             const labels = P.slice.map(p => giorno(p.d));
-            const values = mode === 'perf' ? P.serie : P.slice.map(p => p.v);
-            const esito = P.conPerf ? P.rend : P.last.v - P.start.v;
+            const values = pctModo ? serie : P.slice.map(p => p.v);
+            const esito = P.conPerf ? serie[serie.length - 1] : P.last.v - P.start.v;
+            const giorniPeriodo = giorniTra(P.start.d, P.last.d);
+            const annuo = x => (giorniPeriodo >= 365 ? (Math.pow(1 + x / 100, 365 / giorniPeriodo) - 1) * 100 : null);
+            const NOMI = { perf: 'Rendimento TWRR', mwr: 'Rendimento MWRR', sem: 'Rendimento semplice' };
             const isPositive = esito >= 0;
             const color = isPositive ? '#4CC38A' : '#F0716A';
             const pct = (x, dec = 2) => (x >= 0 ? '+' : '−') + Math.abs(x).toLocaleString('it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + '%';
@@ -3378,7 +3424,11 @@
                 type: 'line',
                 data: {
                     labels,
-                    datasets: [{
+                    datasets: [...(mode === 'value' && P.conPerf ? [{
+                        // capitale versato netto: la distanza dalla linea del valore è il guadagno o la perdita
+                        data: P.slice.map(versato), borderColor: 'rgba(147,164,182,0.7)', borderWidth: 1.5, borderDash: [5, 4],
+                        pointRadius: 0, pointHoverRadius: 0, pointHitRadius: 0, fill: false, tension: 0, label: 'versato'
+                    }] : []), {
                         data: values,
                         borderColor: color,
                         backgroundColor: gradient,
@@ -3387,7 +3437,7 @@
                         pointHoverRadius: 5,
                         pointHitRadius: 8,
                         pointBackgroundColor: color,
-                        fill: mode === 'perf' ? 'origin' : true,
+                        fill: pctModo ? 'origin' : 'start',
                         tension: 0.15
                     }]
                 },
@@ -3400,15 +3450,16 @@
                             backgroundColor: 'rgba(14,26,39,0.96)',
                             borderColor: color, borderWidth: 1,
                             titleColor: '#fff', bodyColor: '#aaa', displayColors: false,
-                            callbacks: { label: c => mode === 'perf'
-                                ? ['Rendimento: ' + pct(c.parsed.y), 'Valore: ' + usd(P.slice[c.dataIndex].v)]
-                                : ['Valore: ' + usd(c.parsed.y)].concat(P.conPerf ? ['Rendimento: ' + pct(P.serie[c.dataIndex])] : []) }
+                            filter: c => c.dataset.label !== 'versato',
+                            callbacks: { label: c => pctModo
+                                ? [NOMI[mode] + ': ' + pct(c.parsed.y), 'Valore: ' + usd(P.slice[c.dataIndex].v)]
+                                : ['Valore: ' + usd(c.parsed.y)].concat(P.conPerf ? ['Capitale versato: ' + usd(versato(P.slice[c.dataIndex])), 'Rendimento TWRR: ' + pct(P.serie[c.dataIndex])] : []) }
                         }
                     },
                     scales: {
                         x: { grid: { color: 'rgba(148,178,209,0.08)' }, ticks: { color: '#93A4B6', font: { size: 10 }, maxTicksLimit: 6, maxRotation: 0, autoSkipPadding: 16 } },
-                        y: { grid: { color: c => (mode === 'perf' && c.tick && c.tick.value === 0) ? 'rgba(148,178,209,0.35)' : 'rgba(148,178,209,0.08)' },
-                             ticks: { color: '#93A4B6', font: { size: 10 }, callback: v => mode === 'perf'
+                        y: { grid: { color: c => (pctModo && c.tick && c.tick.value === 0) ? 'rgba(148,178,209,0.35)' : 'rgba(148,178,209,0.08)' },
+                             ticks: { color: '#93A4B6', font: { size: 10 }, callback: v => pctModo
                                 ? (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'
                                 : (inEuro() ? '' : '$') + (v >= 1000 ? (v / 1000).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + 'k' : v) + (inEuro() ? ' €' : '') } }
                     }
@@ -3422,17 +3473,22 @@
                     <div class="perf-kpi-val"${col ? ` style="color:${col};"` : ''}>${val}</div>
                     ${sub ? `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:3px;">${sub}</div>` : ''}
                 </div>`;
+            const an = P.conPerf ? annuo(esito) : null;
             if (kpiBar) kpiBar.innerHTML = P.conPerf
-                ? kpi('Rendimento', pct(P.rend), color, dal)
+                ? kpi(NOMI[mode] || 'Rendimento TWRR', pct(mode === 'value' ? P.rend : esito), color, dal + (an != null && mode !== 'value' ? ` · ${pct(an)} annuo` : ''))
                   + kpi('Guadagno / perdita', usd(P.pl, true), P.pl >= 0 ? '#4CC38A' : '#F0716A', 'in dollari, ' + (P.dallInizio ? 'dall\'inizio' : 'nel periodo'))
                   + kpi(P.dallInizio ? 'Capitale versato' : 'Versamenti netti', !P.dallInizio && Math.abs(P.versamenti) < 1 ? 'nessuno' : usd(P.versamenti, !P.dallInizio), null, P.dallInizio ? 'totale, dall\'inizio' : 'nuovo capitale nel periodo')
                   + kpi('Valore attuale', usd(P.last.v), null, P.last.live ? 'adesso · prezzi ritardati di 15 min' : 'al ' + giorno(P.last.d))
                 : kpi('Variazione del valore', usd(P.last.v - P.start.v, true), color, dal + ' · versamenti compresi')
                   + kpi('Valore attuale', usd(P.last.v), null, P.last.live ? 'adesso · prezzi ritardati di 15 min' : 'al ' + giorno(P.last.d));
             renderRisk();
-            if (note) note.textContent = P.conPerf
-                ? 'Dati giornalieri di TradingView sull\'intero portafoglio, liquidità compresa. Il rendimento è al netto dei versamenti: il valore in dollari sale anche quando aggiungo capitale, quindi non misura da solo come sta andando il portafoglio. Rendimento e guadagno in dollari possono avere segno diverso, perché il primo non dipende da quando ho versato il capitale e il secondo sì.'
-                : 'Valore del portafoglio in dollari, versamenti compresi.';
+            const NOTE = {
+                perf: 'TWRR, rendimento ponderato per il tempo: i rendimenti di ogni giorno (da TradingView) concatenati. I versamenti non contano, quindi misura solo come sono andati gli investimenti ed è il dato da confrontare con gli indici.',
+                mwr: 'MWRR, rendimento ponderato per il capitale: il tasso interno di rendimento di valore iniziale, versamenti e valore finale. Pesa di più i periodi in cui c\'era più capitale investito, quindi dipende anche da quando e quanto ho versato.' + (P.dallInizio ? ' Calcolato dal primo dato giornaliero disponibile.' : ''),
+                sem: P.dallInizio ? 'Rendimento semplice: guadagno totale diviso per il capitale versato netto. Non tiene conto di quanto a lungo il capitale è rimasto investito.' : 'Rendimento semplice: guadagno del periodo diviso per il capitale impiegato (valore a inizio periodo più versamenti netti del periodo). Non tiene conto di quando sono arrivati i versamenti.',
+                value: 'Valore del portafoglio, liquidità e versamenti compresi. La linea tratteggiata è il capitale versato netto: la distanza tra le due linee è il guadagno o la perdita.'
+            };
+            if (note) note.textContent = P.conPerf ? NOTE[mode] + ' Dati giornalieri di TradingView sull\'intero portafoglio, liquidità e piani di accumulo compresi.' : 'Valore del portafoglio, versamenti compresi.';
         }
 
         // === STORICO DEL FAIR VALUE (fv_history.json, scritto dal calcolo serale) ===
@@ -4191,6 +4247,6 @@
         };
 
     </script>
-    <script src="assets/tema.js?v=6"></script>
+    <script src="assets/tema.js?v=7"></script>
 </body>
 </html>

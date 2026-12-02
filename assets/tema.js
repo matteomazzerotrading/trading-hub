@@ -320,10 +320,13 @@
         const passo = t => { const k = Math.min(1, (t - t0) / 1500); r.setAttribute('width', (1000 * ease(k)).toFixed(1)); posPunto(sub.length - 1, k); if (k < 1) requestAnimationFrame(passo); };
         requestAnimationFrame(passo);
     }
+    // altezza della linea: il rendimento ponderato per il tempo (indice da perf), così i versamenti non la spostano;
+    // il numero grande resta il valore del portafoglio. Senza rendimento per tutti i punti, il valore.
+    const altezze = () => (sub.length && sub.every(p => p.perf != null) ? sub.map(p => 1 + p.perf / 100) : sub.map(p => p.v));
     // posizione di un punto del periodo sul grafico (in %), per il cursore e il punto luminoso
     function coord(i) {
         if (!sub.length) return { x: 100, y: 50 };
-        const vals = sub.map(p => p.v), lo = Math.min(...vals), hi = Math.max(...vals), sp = hi - lo || 1;
+        const vals = altezze(), lo = Math.min(...vals), hi = Math.max(...vals), sp = hi - lo || 1;
         const x = sub.length > 1 ? i / (sub.length - 1) : 1;
         return { x: x * 100, y: yPx(1 - (vals[i] - lo) / sp) / H * 100 };
     }
@@ -340,7 +343,8 @@
     function riposo() {
         if (!sub.length) return;
         const ult = sub[sub.length - 1], pen = sub[sub.length - 2] || ult, ini = sub[0];
-        const def = PERIODI.find(x => x[0] === periodo), vP = variazione(ini, ult);
+        // "Tutto": il rendimento dall'apertura del portafoglio su TradingView, come nella sezione portafoglio
+        const def = PERIODI.find(x => x[0] === periodo), vP = def[0] === 'ALL' && ult.perf != null ? { pct: ult.perf } : variazione(ini, ult);
         testoVariazione(pen, ult, `dal ${giorno(pen.d)}`);
         const el = $('#oggi-var');
         if (el && vP.pct != null) el.insertAdjacentHTML('beforeend', `<span class="quando">${def[0] === 'ALL' ? "dall'inizio" : def[1].toLowerCase()}: <strong class="${vP.pct >= 0 ? 'pos' : 'neg'}" style="font-weight:600">${pcs(vP.pct)}</strong></span>`);
@@ -356,7 +360,7 @@
         if (!pts.length) return;
         periodiHtml();
         sub = tagliaPeriodo(pts);
-        const Y = ricampiona(sub.map(p => p.v));
+        const Y = ricampiona(altezze());
         const base = $('#oggi-base');
         if (base && sub.length) { const y = coord(0).y; base.setAttribute('y1', y / 100 * H); base.setAttribute('y2', y / 100 * H); }
         cancelAnimationFrame(animY);
