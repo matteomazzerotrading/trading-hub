@@ -1,0 +1,49 @@
+name: Aggiungi allo storico un titolo con operazioni passate
+
+# Quando su TradingView si aggiungono operazioni con date passate, aggiunge quel titolo anche ai giorni precedenti
+# dello storico del sito (vedi scripts/integra_operazioni.py). Si avvia a mano dalla tab Actions.
+on:
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: 'Ticker come in portfolio.json (es. ABEC)'
+        required: true
+      yahoo:
+        description: 'Simbolo Yahoo (es. ABEC.DE)'
+        required: true
+      ingresso:
+        description: 'Primo giorno dello storico che già comprende il titolo (AAAA-MM-GG)'
+        required: true
+      salto:
+        description: 'Salto del valore TradingView quel giorno per il titolo aggiunto, in USD'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-json
+  cancel-in-progress: false
+
+jobs:
+  integra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install yfinance
+      - name: Integrazione
+        env:
+          T: ${{ github.event.inputs.ticker }}
+          Y: ${{ github.event.inputs.yahoo }}
+          G: ${{ github.event.inputs.ingresso }}
+          S: ${{ github.event.inputs.salto }}
+        run: python scripts/integra_operazioni.py "$T" "$Y" "$G" "$S"
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Auto: storico del portafoglio con le operazioni passate di ${{ github.event.inputs.ticker }}"
+          file_pattern: "portfolio.json"
+          commit_user_name: "TradingHub Bot"
+          commit_user_email: "bot@tradinghub.local"
