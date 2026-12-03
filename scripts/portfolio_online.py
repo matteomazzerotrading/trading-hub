@@ -116,6 +116,8 @@ def cmd_snapshot(path):
     if missing:
         sys.exit(f'Prezzi mancanti: {missing}')
     s = d['summary']
+    # le percentuali delle Partecipazioni di TradingView sono sul valore dei titoli, liquidità esclusa
+    titoli = total - (s.get('cash_usd') or 0)
     d['snapshot'] = {
         'date': today().isoformat(),
         'eurusd': prices[FX]['close'],
@@ -126,7 +128,7 @@ def cmd_snapshot(path):
         'positions': {
             p['ticker']: {
                 'price': prices[sym(p)]['close'],
-                'value_usd': round(p['alloc_pct'] / 100 * total, 2),
+                'value_usd': round(p['alloc_pct'] / 100 * titoli, 2),
                 'unrealized_pl': p['unrealized_pl'],
                 'qty': p['qty'],
             } for p in d['positions']
@@ -171,11 +173,14 @@ def cmd_online(path):
 
     s0 = snap['summary']
     cash = d['summary']['cash_usd']
-    total = total_pos + cash
-    delta = total - s0['total_value_usd']
+    # variazione dalla fotografia: somma delle variazioni delle posizioni (per quelle nuove, il loro valore). Così il
+    # totale resta quello di TradingView più i movimenti, anche se i valori delle singole posizioni non tornano al centesimo
+    delta = sum(p['_value'] - (snap['positions'][p['ticker']]['value_usd'] if p['ticker'] in snap['positions']
+                               and snap['positions'][p['ticker']]['qty'] == p['qty'] else 0) for p in d['positions'])
+    total = s0['total_value_usd'] + delta
 
     for p in d['positions']:
-        p['alloc_pct'] = round(p.pop('_value') / total * 100, 2)
+        p['alloc_pct'] = round(p.pop('_value') / total_pos * 100, 2)      # sul valore dei titoli, come TradingView
     d['positions'].sort(key=lambda p: -p['alloc_pct'])
 
     s = d['summary']

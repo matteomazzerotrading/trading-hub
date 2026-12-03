@@ -3995,15 +3995,17 @@
                 if (r > 0.8 && r < 1.25) return r;
                 return (q.t && q.c1 > 0 && giornoRoma(q.t) > snap.date) ? q.c / q.c1 : 1;
             };
-            let tot = Number(pd.summary.cash_usd) || 0, ferme = 0;
+            // valore di adesso = totale TradingView della fotografia + variazione di ciascuna posizione da allora. Si somma
+            // solo la variazione (non i valori), così liquidità e arrotondamenti dei valori per posizione non spostano il totale
+            let d = 0, ferme = 0;
             for (const p of pd.positions || []) {
                 const ref = snap.positions[p.ticker], q = prezzi[sim(p)];
-                if (!ref) { tot += p.alloc_pct / 100 * pd.summary.total_value_usd; ferme++; continue; }
-                if (q) tot += ref.value_usd * varia(q, ref) * fxPos(p);
-                else { tot += ref.value_usd * fxPos(p); ferme++; }
+                if (!ref || ref.qty !== p.qty) { ferme++; continue; }           // posizione nuova o cambiata dopo la fotografia
+                if (q) d += ref.value_usd * (varia(q, ref) * fxPos(p) - 1);
+                else { d += ref.value_usd * (fxPos(p) - 1); ferme++; }
             }
             if (ferme > (pd.positions || []).length / 2) return;                   // troppi prezzi mancanti: resta il dato serale
-            const base = snap.summary.total_value_usd, d = tot - base;
+            const base = snap.summary.total_value_usd, tot = base + d;
             // variazione nella valuta scelta: in euro conta anche il cambio, dalla sera della fotografia a adesso (come nella home)
             const baseV = inEuro() && snap.eurusd > 0 ? base / snap.eurusd : inV(base), dV = inV(tot) - baseV, col = dV >= 0 ? '#4CC38A' : '#ff5252';
             portLive = { tot, d };
