@@ -1,41 +1,41 @@
 {
   "_comment": "Dati da TradingView — Directa Investments + Unicredit. Posizioni e allocazione aggiornate il 2026-11-19.",
-  "updated": "03 Dic 2026",
+  "updated": "04 Dic 2026",
   "summary": {
-    "total_value_usd": 14697.56,
+    "total_value_usd": 14714.91,
     "cash_usd": 323.57,
-    "unrealized_pl_usd": -866.7,
-    "unrealized_pl_pct": -5.69,
+    "unrealized_pl_usd": -849.35,
+    "unrealized_pl_pct": -5.57,
     "realized_pl_usd": 609.26,
     "dividends_usd": 150.41,
-    "total_pl_usd": -257.44,
-    "total_pl_pct": -1.32,
+    "total_pl_usd": -240.09,
+    "total_pl_pct": -1.21,
     "annualized_return_pct": -0.79
   },
   "periods": {
     "1M": {
-      "pl_usd": -84.0,
-      "pl_pct": -0.57
+      "pl_usd": -66.65,
+      "pl_pct": -0.45
     },
     "3M": {
-      "pl_usd": 476.06,
-      "pl_pct": 3.34
+      "pl_usd": 493.41,
+      "pl_pct": 3.47
     },
     "6M": {
-      "pl_usd": -126.95,
-      "pl_pct": -0.86
+      "pl_usd": -109.6,
+      "pl_pct": -0.74
     },
     "YTD": {
-      "pl_usd": -583.34,
-      "pl_pct": -3.78
+      "pl_usd": -565.99,
+      "pl_pct": -3.66
     },
     "1Y": {
-      "pl_usd": -583.34,
-      "pl_pct": -3.78
+      "pl_usd": -565.99,
+      "pl_pct": -3.66
     },
     "ALL": {
-      "pl_usd": -257.44,
-      "pl_pct": -1.32
+      "pl_usd": -240.09,
+      "pl_pct": -1.21
     }
   },
   "history": [
@@ -478,28 +478,29 @@
     {"date": "2026-11-30", "value": 14753.22, "source": "ricostruito", "pl": -201.78, "perf": -0.95},
     {"date": "2026-12-01", "value": 14733.47, "perf": -1.08, "pl": -221.53, "source": "tradingview"},
     {"date": "2026-12-02", "value": 14732.42, "perf": -1.09, "pl": -222.58, "source": "tradingview"},
-    {"date": "2026-12-03", "value": 14697.56, "perf": -1.32, "pl": -257.44, "source": "online"}
+    {"date": "2026-12-03", "value": 14697.56, "perf": -1.32, "pl": -257.44, "source": "online"},
+    {"date": "2026-12-04", "value": 14714.91, "perf": -1.21, "pl": -240.09, "source": "online"}
   ],
   "allocation": [
     {
       "label": "Azioni",
-      "value_usd": 11278.91,
-      "pct": 76.74
+      "value_usd": 11309.88,
+      "pct": 76.86
     },
     {
       "label": "Obbligazioni",
-      "value_usd": 2441.26,
-      "pct": 16.61
+      "value_usd": 2438.26,
+      "pct": 16.57
     },
     {
       "label": "ETF/Dr",
-      "value_usd": 609.95,
+      "value_usd": 610.67,
       "pct": 4.15
     },
     {
       "label": "Fund",
-      "value_usd": 365.97,
-      "pct": 2.49
+      "value_usd": 354.63,
+      "pct": 2.41
     }
   ],
   "positions": [
@@ -512,7 +513,7 @@
       "qty": 70,
       "avg_price": 17.44,
       "curr": "USD",
-      "alloc_pct": 7.19,
+      "alloc_pct": 7.18,
       "unrealized_pl": -186.66
     },
     {
@@ -528,6 +529,18 @@
       "unrealized_pl": 114.3
     },
     {
+      "ticker": "DIA",
+      "name": "DiaSorin",
+      "exchange": "MIL",
+      "type": "stock",
+      "class": "Azioni",
+      "qty": 8,
+      "avg_price": 59.42,
+      "curr": "EUR",
+      "alloc_pct": 5.0,
+      "unrealized_pl": 179.03
+    },
+    {
       "ticker": "BR",
       "name": "Broadridge Financial",
       "exchange": "NYSE",
@@ -540,18 +553,6 @@
       "unrealized_pl": 117.52
     },
     {
-      "ticker": "DIA",
-      "name": "DiaSorin",
-      "exchange": "MIL",
-      "type": "stock",
-      "class": "Azioni",
-      "qty": 8,
-      "avg_price": 59.42,
-      "curr": "EUR",
-      "alloc_pct": 4.95,
-      "unrealized_pl": 170.65
-    },
-    {
       "ticker": "PFE",
       "name": "Pfizer",
       "exchange": "NYSE",
@@ -560,7 +561,7 @@
       "qty": 25,
       "avg_price": 27.7,
       "curr": "USD",
-      "alloc_pct": 4.92,
+      "alloc_pct": 4.91,
       "unrealized_pl": 14.94
     },
     {
@@ -572,20 +573,8 @@
       "qty": 10,
       "avg_price": 73.48,
       "curr": "USD",
-      "alloc_pct": 4.82,
+      "alloc_pct": 4.81,
       "unrealized_pl": -41.27
-    },
-    {
-      "ticker": "BF.B",
-      "name": "Brown-Forman B",
-      "exchange": "NYSE",
-      "type": "stock",
-      "class": "Azioni",
-      "qty": 22,
-      "avg_price": 26.05,
-      "curr": "USD",
-      "alloc_pct": 4.54,
-      "unrealized_pl": 79.1
     },
     {
       "ticker": "SAP",
@@ -596,8 +585,20 @@
       "qty": 3,
       "avg_price": 166.4,
       "curr": "EUR",
-      "alloc_pct": 4.5,
-      "unrealized_pl": 71.02
+      "alloc_pct": 4.58,
+      "unrealized_pl": 84.5
+    },
+    {
+      "ticker": "BF.B",
+      "name": "Brown-Forman B",
+      "exchange": "NYSE",
+      "type": "stock",
+      "class": "Azioni",
+      "qty": 22,
+      "avg_price": 26.05,
+      "curr": "USD",
+      "alloc_pct": 4.53,
+      "unrealized_pl": 79.1
     },
     {
       "ticker": "IT0005480980",
@@ -608,8 +609,8 @@
       "qty": 10,
       "avg_price": 59.06,
       "curr": "EUR",
-      "alloc_pct": 4.22,
-      "unrealized_pl": 16.04
+      "alloc_pct": 4.21,
+      "unrealized_pl": 14.81
     },
     {
       "ticker": "NFLX",
@@ -624,6 +625,18 @@
       "unrealized_pl": -61.91
     },
     {
+      "ticker": "EL",
+      "name": "EssilorLuxottica",
+      "exchange": "EURONEXT",
+      "type": "stock",
+      "class": "Azioni",
+      "qty": 3,
+      "avg_price": 179.0,
+      "curr": "EUR",
+      "alloc_pct": 4.16,
+      "unrealized_pl": -13.81
+    },
+    {
       "ticker": "PDD",
       "name": "PDD Holdings",
       "exchange": "NASDAQ",
@@ -636,18 +649,6 @@
       "unrealized_pl": -81.8
     },
     {
-      "ticker": "EL",
-      "name": "EssilorLuxottica",
-      "exchange": "EURONEXT",
-      "type": "stock",
-      "class": "Azioni",
-      "qty": 3,
-      "avg_price": 179.0,
-      "curr": "EUR",
-      "alloc_pct": 4.13,
-      "unrealized_pl": -18.56
-    },
-    {
       "ticker": "BSX",
       "name": "Boston Scientific",
       "exchange": "NYSE",
@@ -656,7 +657,7 @@
       "qty": 13,
       "avg_price": 43.57,
       "curr": "USD",
-      "alloc_pct": 3.99,
+      "alloc_pct": 3.98,
       "unrealized_pl": 7.19
     },
     {
@@ -668,8 +669,8 @@
       "qty": 10,
       "avg_price": 58.16,
       "curr": "EUR",
-      "alloc_pct": 3.89,
-      "unrealized_pl": -22.02
+      "alloc_pct": 3.88,
+      "unrealized_pl": -23.15
     },
     {
       "ticker": "BLDR",
@@ -692,7 +693,7 @@
       "qty": 10,
       "avg_price": 56.06,
       "curr": "USD",
-      "alloc_pct": 3.68,
+      "alloc_pct": 3.67,
       "unrealized_pl": -32.44
     },
     {
@@ -716,8 +717,20 @@
       "qty": 3,
       "avg_price": 164.45,
       "curr": "USD",
-      "alloc_pct": 3.53,
+      "alloc_pct": 3.52,
       "unrealized_pl": 13.93
+    },
+    {
+      "ticker": "RACE",
+      "name": "Ferrari",
+      "exchange": "MIL",
+      "type": "stock",
+      "class": "Azioni",
+      "qty": 1,
+      "avg_price": 342.6,
+      "curr": "EUR",
+      "alloc_pct": 2.99,
+      "unrealized_pl": 36.49
     },
     {
       "ticker": "FUN",
@@ -732,18 +745,6 @@
       "unrealized_pl": -276.93
     },
     {
-      "ticker": "RACE",
-      "name": "Ferrari",
-      "exchange": "MIL",
-      "type": "stock",
-      "class": "Azioni",
-      "qty": 1,
-      "avg_price": 342.6,
-      "curr": "EUR",
-      "alloc_pct": 2.94,
-      "unrealized_pl": 29.48
-    },
-    {
       "ticker": "AMP",
       "name": "Amplifon",
       "exchange": "MIL",
@@ -752,8 +753,8 @@
       "qty": 30,
       "avg_price": 11.25,
       "curr": "EUR",
-      "alloc_pct": 2.76,
-      "unrealized_pl": 25.68
+      "alloc_pct": 2.73,
+      "unrealized_pl": 21.9
     },
     {
       "ticker": "CE",
@@ -776,8 +777,8 @@
       "qty": 1,
       "avg_price": 394.56,
       "curr": "USD",
-      "alloc_pct": 2.49,
-      "unrealized_pl": -36.83
+      "alloc_pct": 2.41,
+      "unrealized_pl": -46.95
     },
     {
       "ticker": "CPRT",
@@ -800,7 +801,7 @@
       "qty": 1,
       "avg_price": 307.37,
       "curr": "USD",
-      "alloc_pct": 1.9,
+      "alloc_pct": 1.89,
       "unrealized_pl": -34.74
     },
     {
