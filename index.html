@@ -322,6 +322,7 @@
         .tbo-chip:hover { border-color: var(--accent); }
         .tbo-chip .s { font-size:0.8rem; color: var(--text-muted); line-height: 1.2; white-space: nowrap; }
         th.tbo-col-prec, td.tbo-col-prec { width: 1%; white-space: nowrap; }
+        .ritardo { font-size: 0.68rem; font-weight: 600; color: var(--text-muted); vertical-align: super; letter-spacing: 0; cursor: help; }
         #tbo-tbody td:nth-child(2) { white-space: normal; min-width: 150px; max-width: 240px; }
         .tbo-chip .f { font-size:0.82rem; color: var(--accent); margin-left: 2px; flex-shrink: 0; }
         .tbo-dett-riga td { background: rgba(255,255,255,0.025); cursor: default; }
@@ -1047,7 +1048,7 @@
                 <div style="font-size:0.84rem; color:var(--text-muted); line-height:1.6; margin-top:14px;">
                     <strong style="color:#fff;">Pavimento</strong>: valore se l'azienda non crescesse più in termini reali; sotto, la <strong style="color:#fff;">banda</strong> tra l'anno peggiore e il migliore degli ultimi 10. 
                     <strong style="color:#fff;">FV mercato</strong>: valore se cresce come l'economia. <strong style="color:#fff;">Potenziale</strong>: quanto dovrebbe muoversi il prezzo per arrivare al più basso tra FV pavimento e FV storico. Il verdetto segue le quattro zone dell'indicatore; clicca un titolo per il dettaglio.<br>
-                    Prezzi TradingView ritardati di 15 minuti. <span class="held-tag">in portafoglio</span> indica i titoli che possiedo. I preferiti restano salvati solo in questo browser. <a href="#faq" style="color:var(--accent);">Come leggere i valori</a> · <a href="titoli/" style="color:var(--accent);">Tutti i fair value, una pagina per titolo</a>
+                    Prezzi TradingView: azioni americane in tempo reale, borse europee con 15 minuti di ritardo. <span class="held-tag">in portafoglio</span> indica i titoli che possiedo. I preferiti restano salvati solo in questo browser. <a href="#faq" style="color:var(--accent);">Come leggere i valori</a> · <a href="titoli/" style="color:var(--accent);">Tutti i fair value, una pagina per titolo</a>
                 </div>
 
                 <div class="screener-loading" id="scr-loading" style="display:none;">
@@ -1254,7 +1255,7 @@
                             <th>Titolo</th>
                             <th title="Compra: la strategia apre un nuovo acquisto. Chiusa all'80%: vende l'80% della posizione che ha sul titolo.">Segnale</th>
                             <th title="Prezzo di chiusura della seduta del segnale: è il prezzo a cui la strategia esegue l'ordine">Prezzo del segnale</th>
-                            <th title="Variazione dal prezzo di chiusura di quel giorno all'ultimo prezzo disponibile">Da allora</th>
+                            <th title="Variazione dal prezzo di chiusura di quel giorno all'ultimo prezzo disponibile: azioni americane in tempo reale, borse europee con 15 minuti di ritardo (15′), futures sulle materie prime con circa 10 (10′)">Da allora</th>
                             <th title="Il giudizio del mio fair value sul prezzo attuale: clicca il titolo per l'analisi">Fair value</th>
                             <th class="tbo-col-prec" title="Come sono andati i segnali passati della strategia su questo titolo: tocca per il dettaglio">Precedenti</th>
                         </tr>
@@ -2043,7 +2044,8 @@
                     if (fvNum === null || isNaN(priceNum)) {
                         basis.innerHTML = '';
                     } else if (priceInfo.live) {
-                        basis.innerHTML = `Prezzo di mercato: dati TradingView, ritardati di 15 minuti`;
+                        const m = ritardoMin(data.ex || String(data.tv || '').split(':')[0]);
+                        basis.innerHTML = m ? `Prezzo di mercato: dati TradingView con ${m} minuti di ritardo` : `Prezzo di mercato: dati TradingView in tempo reale`;
                     } else {
                         const updSrc = data.updated || data.fv_updated;
                         const upd = updSrc ? new Date(updSrc + 'T12:00:00').toLocaleDateString('it-IT', {day:'2-digit', month:'2-digit', year:'numeric'}) : 'data non indicata';
@@ -2586,7 +2588,7 @@
                 <td><div class="scr-ticker">${esc(r.e.altro ? apri : r.t)}${!r.e.altro && inPortafoglio(r.t) ? ' ' + HELD_TAG : ''}</div><div class="scr-name" style="font-size:0.84rem;">${esc(r.e.name)}${r.cat ? ` <span style="color:var(--text-muted);">· ${r.cat === 'Indici' ? 'indice' : 'materia prima'}</span>` : ''}</div><div class="tbo-prec-mob">${tboChipPrecedenti(r, idR, aperto)}</div></td>
                 <td><span class="scr-badge ${r.k === 'c' ? 'buy' : 'watch'}" style="white-space:nowrap;">${r.k === 'c' ? 'COMPRA' : 'CHIUSA ALL\'80%'}</span></td>
                 <td class="mono-font" style="white-space:nowrap;">${num(r.p0)}${r.e.curr ? ' ' + r.e.curr : ''}</td>
-                <td class="mono-font" style="white-space:nowrap; font-weight:800; color:${da == null ? 'var(--text-muted)' : da >= 0 ? '#4CC38A' : '#F0716A'};">${da == null ? '—' : pcs(da)}</td>
+                <td class="mono-font" style="white-space:nowrap; font-weight:800; color:${da == null ? 'var(--text-muted)' : da >= 0 ? '#4CC38A' : '#F0716A'};">${da == null ? '—' : pcs(da) + segnoRitardo(r.e.ex || String(r.tv || '').split(':')[0])}</td>
                 <td>${r.cat ? '<span style="color:var(--text-muted);">—</span>' : r.v && r.v.key !== 'na' ? `<span class="scr-badge" style="${badgeStyle(r.v.colore)}">${r.v.breve}</span>` : r.e.altro ? '<span style="color:var(--text-muted); font-size:0.8em; white-space:nowrap;">calcola</span>' : '<span style="color:var(--text-muted);">—</span>'}</td>
                 <td class="tbo-col-prec">${tboChipPrecedenti(r, idR, aperto)}</td></tr>`
                 + (aperto ? `<tr class="tbo-dett-riga"><td colspan="7">${tboDettaglio(r, apri)}</td></tr>` : '');
@@ -2597,7 +2599,7 @@
             const corto = { day: 'numeric', month: 'long' };
             document.getElementById('tbo-periodo').innerText = `da lunedì ${giorno(dal, corto)} a venerdì ${giorno(iso(ven), corto)}`;
             const inSett = k => tboData.segnali.filter(r => r.k === k && r.d >= dal && r.d <= al && (db[r.t] || r.ext)).length, nC = inSett('c'), nX = inSett('x');
-            document.getElementById('tbo-note').innerText = `Aggiornato alla seduta di ${giorno(tboData.ultima_seduta, { weekday: 'long', day: 'numeric', month: 'long' })} · nella settimana ${nC} “compra” e ${nX} chiusur${nX === 1 ? 'a' : 'e'} all'80% su ${tboData.titoli.toLocaleString('it-IT', { useGrouping: 'always' })} titoli${tboData.titoli_aggiunti ? ` (${tboData.titoli_sito} che seguo e ${tboData.titoli_aggiunti.toLocaleString('it-IT', { useGrouping: 'always' })} tra le altre azioni americane ed europee, indici e materie prime)` : ''} · clicca un titolo per il suo fair value`;
+            document.getElementById('tbo-note').innerText = `Aggiornato alla seduta di ${giorno(tboData.ultima_seduta, { weekday: 'long', day: 'numeric', month: 'long' })} · nella settimana ${nC} “compra” e ${nX} chiusur${nX === 1 ? 'a' : 'e'} all'80% su ${tboData.titoli.toLocaleString('it-IT', { useGrouping: 'always' })} titoli${tboData.titoli_aggiunti ? ` (${tboData.titoli_sito} che seguo e ${tboData.titoli_aggiunti.toLocaleString('it-IT', { useGrouping: 'always' })} tra le altre azioni americane ed europee, indici e materie prime)` : ''} · “Da allora”: azioni americane in tempo reale, borse europee con 15 minuti di ritardo (15′) · clicca un titolo per il suo fair value`;
             const more = document.getElementById('tbo-more');
             more.innerText = tot > 15 ? (tboTutti ? 'Mostra solo i primi 15' : `Mostra tutti (${tot})`) : '';
         }
@@ -3263,7 +3265,12 @@
             const s = segno ? (v >= 0 ? '+' : '−') : (v < 0 ? '−' : '');
             return inEuro() ? `${s}${n} €` : `${s}$${n}`;
         }
-        const fmtV = (usd, o) => fmtRaw(inV(usd), o);       // importo in dollari → valuta scelta, al cambio di oggi
+        const fmtV = (usd, o) => fmtRaw(inV(usd), o);
+        // ritardo delle quotazioni pubbliche di TradingView, in minuti: azioni americane in tempo reale (circuito Cboe),
+        // borse europee 15 minuti, futures sulle materie prime circa 10
+        const BORSE_EU = new Set(['MIL', 'XETR', 'EURONEXT', 'EPA', 'LSE', 'BME', 'SIX', 'VIE', 'OMXSTO', 'OMXCOP', 'OMXHEX', 'OSL', 'EUROTLX']);
+        const ritardoMin = ex => (BORSE_EU.has(ex) ? 15 : /^(COMEX|NYMEX|CBOT|CME|ICEUS|ICEEUR)$/.test(ex || '') ? 10 : 0);
+        const segnoRitardo = ex => { const m = ritardoMin(ex); return m ? ` <span class="ritardo" title="Quotazione con ${m} minuti di ritardo">${m}′</span>` : ''; };       // importo in dollari → valuta scelta, al cambio di oggi
         function setValuta(v) {
             portValuta = v; try { localStorage.setItem('mm_valuta', v); } catch (e) {}
             aggiornaSelValuta();
@@ -3478,9 +3485,9 @@
                 ? kpi(NOMI[mode] || 'Rendimento TWRR', pct(mode === 'value' ? P.rend : esito), color, dal + (an != null && mode !== 'value' ? ` · ${pct(an)} annuo` : ''))
                   + kpi('Guadagno / perdita', usd(P.pl, true), P.pl >= 0 ? '#4CC38A' : '#F0716A', 'in dollari, ' + (P.dallInizio ? 'dall\'inizio' : 'nel periodo'))
                   + kpi(P.dallInizio ? 'Capitale versato' : 'Versamenti netti', !P.dallInizio && Math.abs(P.versamenti) < 1 ? 'nessuno' : usd(P.versamenti, !P.dallInizio), null, P.dallInizio ? 'totale, dall\'inizio' : 'nuovo capitale nel periodo')
-                  + kpi('Valore attuale', usd(P.last.v), null, P.last.live ? 'adesso · prezzi ritardati di 15 min' : 'al ' + giorno(P.last.d))
+                  + kpi('Valore attuale', usd(P.last.v), null, P.last.live ? 'adesso · USA in tempo reale, Europa 15 min di ritardo' : 'al ' + giorno(P.last.d))
                 : kpi('Variazione del valore', usd(P.last.v - P.start.v, true), color, dal + ' · versamenti compresi')
-                  + kpi('Valore attuale', usd(P.last.v), null, P.last.live ? 'adesso · prezzi ritardati di 15 min' : 'al ' + giorno(P.last.d));
+                  + kpi('Valore attuale', usd(P.last.v), null, P.last.live ? 'adesso · USA in tempo reale, Europa 15 min di ritardo' : 'al ' + giorno(P.last.d));
             renderRisk();
             const NOTE = {
                 perf: 'TWRR, rendimento ponderato per il tempo: i rendimenti di ogni giorno (da TradingView) concatenati. I versamenti non contano, quindi misura solo come sono andati gli investimenti ed è il dato da confrontare con gli indici.',
@@ -3587,7 +3594,7 @@
                     </div>
                     ${altri.length ? `<div style="margin-top:12px; font-size:0.82em; color:var(--text-muted);">Altri risultati: ${altri.map(y => `<a data-s="${esc(y.s)}" style="color:var(--accent); cursor:pointer; margin-right:10px;">${esc(y.description)} (${esc(y.s)})</a>`).join('')}</div>` : ''}
                     <div id="fvx-stato" style="margin-top:12px; font-size:0.88em; color:#ddd;"></div>
-                    <div style="margin-top:10px; font-size:0.8rem; color:var(--text-muted);">Fonte: TradingView, prezzi ritardati. <a href="https://it.tradingview.com/symbols/${encodeURIComponent(x.s.replace(':', '-'))}/?aff_id=158356" target="_blank" rel="noopener sponsored" style="color:var(--accent);">Apri il grafico su TradingView</a></div>`;
+                    <div style="margin-top:10px; font-size:0.8rem; color:var(--text-muted);">Fonte: TradingView, ${((b, m) => m ? `prezzo con ${m} minuti di ritardo` : /^(NYSE|NASDAQ|AMEX|NYSEARCA|BATS|CBOE)$/.test(b) ? 'prezzo in tempo reale' : 'prezzi ritardati')(String(x.s).split(':')[0], ritardoMin(String(x.s).split(':')[0]))}. <a href="https://it.tradingview.com/symbols/${encodeURIComponent(x.s.replace(':', '-'))}/?aff_id=158356" target="_blank" rel="noopener sponsored" style="color:var(--accent);">Apri il grafico su TradingView</a></div>`;
                 box.querySelectorAll('a[data-s]').forEach(a => a.onclick = () => mostra(righe.find(y => y.s === a.dataset.s)));
                 fvFuoriElenco(x);
             };
@@ -4017,7 +4024,7 @@
             const [y, m, g] = String(snap.date || '').split('-');
             nota.style.display = 'block';
             nota.innerHTML = `<span style="color:${col}; font-weight:700;">${fmtRaw(dV, { segno: true })} (${itPct(dV / (baseV + (inEuro() ? pacEur() : pacUsd())) * 100, 2)})</span> dal ${+g} ${PERF_MESI[+m - 1] || ''}`
-                + `<br><span title="Stima dai prezzi pubblici di TradingView, ritardati di circa 15 minuti. Il dato ufficiale è quello serale.">● in movimento · prezzi ritardati di 15 min${ferme ? ` · ${ferme} ${ferme === 1 ? 'posizione ferma' : 'posizioni ferme'}` : ''}</span>`;
+                + `<br><span title="Stima dai prezzi pubblici di TradingView: azioni americane in tempo reale, borse europee con 15 minuti di ritardo. Il dato ufficiale è quello serale.">● in movimento · USA in tempo reale, Europa con 15 min di ritardo${ferme ? ` · ${ferme} ${ferme === 1 ? 'posizione ferma' : 'posizioni ferme'}` : ''}</span>`;
         }
         function avviaPortLive() {
             if (portLiveTimer) return;
