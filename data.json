@@ -1,6 +1,6 @@
 {
   "_comment": "Aggiorna qui i Fair Value senza toccare index.html. Le chiavi in 'db' fanno override dei valori nell'HTML. I prezzi vengono aggiornati automaticamente dal GitHub Action giornaliero.",
-  "prices_updated": "2026-12-09T05:42:31Z",
+  "prices_updated": "2026-12-09T22:26:32Z",
   "db": {
     "DIA": {
       "name": "DiaSorin",
@@ -1044,7 +1044,7 @@
     "BATS": {
       "name": "Brit. Am. Tobacco",
       "fv": 8267.07,
-      "price": 4550,
+      "price": 4550.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "BATS.L",
@@ -2064,7 +2064,7 @@
     "MONC": {
       "name": "Moncler",
       "fv": 60.54,
-      "price": 38,
+      "price": 38.0,
       "curr": "€",
       "ex": "MIL",
       "yf": "MONC.MI",
@@ -3689,7 +3689,7 @@
     "MDT": {
       "name": "Medtronic",
       "fv": 86.27,
-      "price": 93,
+      "price": 93.0,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MDT",
@@ -6496,7 +6496,7 @@
     "AMP": {
       "name": "Amplifon",
       "fv": 32.15,
-      "price": 12.64,
+      "price": 12.65,
       "curr": "€",
       "ex": "MIL",
       "yf": "AMP.MI",
@@ -6713,7 +6713,7 @@
     "IVG": {
       "name": "Iveco Group",
       "fv": 48.57,
-      "price": 14.39,
+      "price": 14.4,
       "curr": "€",
       "ex": "MIL",
       "yf": "IVG.MI",
@@ -7060,7 +7060,7 @@
     "FCT": {
       "name": "Fincantieri",
       "fv": 31.52,
-      "price": 13.64,
+      "price": 13.65,
       "curr": "€",
       "ex": "MIL",
       "yf": "FCT.MI",
@@ -7374,7 +7374,7 @@
     "RMS": {
       "name": "Hermès",
       "fv": 969.03,
-      "price": 1247,
+      "price": 1247.0,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "RMS.PA",
@@ -7768,7 +7768,7 @@
     "SAF": {
       "name": "Safran",
       "fv": 240.47,
-      "price": 317,
+      "price": 317.0,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "SAF.PA",
@@ -8418,7 +8418,7 @@
     "PRX": {
       "name": "Prosus",
       "fv": null,
-      "price": 32.02,
+      "price": 32.01,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "PRX.AS",
@@ -8463,7 +8463,7 @@
     "UMG": {
       "name": "Universal Music Group",
       "fv": 19.58,
-      "price": 17.34,
+      "price": 17.33,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "UMG.AS",
@@ -8820,7 +8820,7 @@
     "IFX": {
       "name": "Infineon",
       "fv": 20.72,
-      "price": 46.23,
+      "price": 46.22,
       "curr": "€",
       "ex": "XETR",
       "yf": "IFX.DE",
@@ -9972,7 +9972,7 @@
     "GIVN": {
       "name": "Givaudan",
       "fv": 3374.29,
-      "price": 4259,
+      "price": 4259.0,
       "curr": "CHF",
       "ex": "SIX",
       "yf": "GIVN.SW",
@@ -10016,7 +10016,7 @@
     "ULVR": {
       "name": "Unilever",
       "fv": 5446.21,
-      "price": 5078,
+      "price": 5078.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "ULVR.L",
@@ -10106,7 +10106,7 @@
     "AZN": {
       "name": "AstraZeneca",
       "fv": 8731.6,
-      "price": 14458,
+      "price": 14458.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "AZN.L",
@@ -10150,7 +10150,7 @@
     "GSK": {
       "name": "GSK",
       "fv": 3242.03,
-      "price": 1997,
+      "price": 1997.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "GSK.L",
@@ -10194,7 +10194,7 @@
     "DGE": {
       "name": "Diageo",
       "fv": 2054.48,
-      "price": 2002,
+      "price": 2002.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "DGE.L",
@@ -10238,7 +10238,7 @@
     "BP": {
       "name": "BP",
       "fv": 936.33,
-      "price": 575,
+      "price": 575.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "BP.L",
@@ -10283,7 +10283,7 @@
     "RIO": {
       "name": "Rio Tinto",
       "fv": 7783.09,
-      "price": 6194,
+      "price": 6194.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RIO.L",
@@ -10327,7 +10327,7 @@
     "REL": {
       "name": "RELX",
       "fv": 2661.81,
-      "price": 3332,
+      "price": 3332.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "REL.L",
@@ -10369,7 +10369,7 @@
     "RR": {
       "name": "Rolls-Royce",
       "fv": 363.03,
-      "price": 1415,
+      "price": 1415.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RR.L",
@@ -10413,7 +10413,7 @@
     "RKT": {
       "name": "Reckitt",
       "fv": 7785.75,
-      "price": 5558,
+      "price": 5558.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RKT.L",
@@ -10544,7 +10544,7 @@
     "NG": {
       "name": "National Grid",
       "fv": null,
-      "price": 1255,
+      "price": 1255.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "NG.L",
@@ -10637,7 +10637,7 @@
     "EXPN": {
       "name": "Experian",
       "fv": 2650.87,
-      "price": 3318,
+      "price": 3318.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "EXPN.L",
@@ -10679,7 +10679,7 @@
     "AAL": {
       "name": "Anglo American",
       "fv": 1757.36,
-      "price": 3565,
+      "price": 3565.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "AAL.L",
@@ -11366,7 +11366,7 @@
     "APP": {
       "name": "AppLovin",
       "fv": 36.65,
-      "price": 437,
+      "price": 437.0,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "APP",
@@ -12498,7 +12498,7 @@
     "DASH": {
       "name": "DoorDash",
       "fv": 40.22,
-      "price": 172.5,
+      "price": 172.51,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "DASH",
@@ -13899,7 +13899,7 @@
     "ANET": {
       "name": "Arista Networks",
       "fv": 39.64,
-      "price": 195,
+      "price": 195.0,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ANET",
@@ -14372,7 +14372,7 @@
     "SONY": {
       "name": "Sony",
       "fv": 23.89,
-      "price": 26,
+      "price": 26.0,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SONY",
@@ -14849,7 +14849,7 @@
     "HUM": {
       "name": "Humana",
       "fv": 531.99,
-      "price": 424,
+      "price": 424.0,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HUM",
@@ -15678,7 +15678,7 @@
     "GM": {
       "name": "General Motors",
       "fv": null,
-      "price": 83.71,
+      "price": 83.08,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GM",
