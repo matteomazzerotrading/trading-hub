@@ -44,7 +44,7 @@
         oggi:        { sez: ['oggi-home', 'editoriale', 'oggi-strumenti', 'strumenti', 'faq'] },
         analizza:    { sez: ['fv-section'], titolo: 'Analizza un titolo', testo: "Fair value, cosa sta scontando il prezzo e com'è andato il mio modello, per oltre 2.400 società americane ed europee.", unica: true },
         mercato:     { sez: ['mappa', 'screener', 'pattern', 'news', 'total-watchlist'], titolo: 'Il mercato', testo: "Dov'è caro e dov'è conveniente: la mappa per settore, lo screener, i pattern e le notizie del giorno." },
-        segnali:     { sez: ['tbo', 'indicatore'], titolo: 'I segnali', testo: 'I segnali della mia TBO Strategy su oltre 2.400 titoli, con i precedenti di ogni titolo e il contesto di mercato.' },
+        segnali:     { sez: ['tbo', 'momentum', 'indicatore'], titolo: 'I segnali', testo: 'I segnali della mia TBO Strategy su oltre 2.400 titoli e la Classifica Momentum settimanale, con i test sui dati e i loro limiti.' },
         laboratorio: { sez: ['laboratorio'], titolo: 'Il Laboratorio', testo: 'Il mio modello messo alla prova sui dati, le aspettative scontate nei prezzi e il radar delle convergenze.', unica: true },
         portafoglio: { sez: ['portfolio', 'myportfolio', 'i-miei-dati'], titolo: 'Il mio portafoglio', testo: 'Ogni posizione, ogni operazione e ogni dividendo, con soldi veri. Più lo spazio per simulare il tuo.', unica: true },
     };
@@ -73,7 +73,7 @@
         }
     }
     // contenitori che diventano piatti: il contenuto sta sulla griglia della pagina
-    ['#fv-section > .card', '#screener > .card', '#laboratorio > .card', '#pattern > .card', '#faq > .card', '#tbo-segnali', '#tbo-stats', '#indicatore > .card', '#myportfolio > .card']
+    ['#fv-section > .card', '#screener > .card', '#laboratorio > .card', '#pattern > .card', '#faq > .card', '#tbo-segnali', '#tbo-stats', '#mom-classifica', '#indicatore > .card', '#myportfolio > .card']
         .forEach(q => $$(q).forEach(el => el.classList.add('piatta')));
     const st = document.createElement('style');
     st.textContent = '.senza-titolo > .section-header .section-title { display: none; } .senza-titolo > .section-header { border-bottom: 0; padding-bottom: 0; margin-bottom: 18px; }';
@@ -155,8 +155,8 @@
     document.body.appendChild(box);
     const inp = $('#cmdk-in'), lista = $('#cmdk-lista');
     let voci = [], sel = 0, prima = null;
-    const NOMI_VISTE = { oggi: 'Oggi', analizza: 'Analizza un titolo', mercato: 'Mercato: mappa, screener, pattern', segnali: 'Segnali TBO', laboratorio: 'Laboratorio', portafoglio: 'Il mio portafoglio' };
-    const SCORCIATOIE = [['mappa', 'Mappa del mercato'], ['screener', 'Screener'], ['pattern', 'Pattern scanner'], ['diario-box', 'Diario delle mie operazioni'], ['myportfolio', 'Simula il tuo portafoglio'], ['total-watchlist', 'La tua watchlist'], ['faq', 'Glossario e metodo']];
+    const NOMI_VISTE = { oggi: 'Oggi', analizza: 'Analizza un titolo', mercato: 'Mercato: mappa, screener, pattern', segnali: 'Segnali TBO e Classifica Momentum', laboratorio: 'Laboratorio', portafoglio: 'Il mio portafoglio' };
+    const SCORCIATOIE = [['mappa', 'Mappa del mercato'], ['screener', 'Screener'], ['pattern', 'Pattern scanner'], ['momentum', 'Classifica Momentum'], ['diario-box', 'Diario delle mie operazioni'], ['myportfolio', 'Simula il tuo portafoglio'], ['total-watchlist', 'La tua watchlist'], ['faq', 'Glossario e metodo']];
     function catalogo() {
         const out = [];
         try { for (const t of Object.keys(db || {})) { const d = db[t]; if (d && !d.ext) out.push({ t, n: d.name || t, d, ext: false }); } } catch (e) {}
