@@ -35,6 +35,8 @@ def universo():
         for s, x in json.load(open(p, encoding="utf-8"))["titoli"].items():
             if s in out or not x.get("tv"):
                 continue
+            if s.endswith(".L") and s[:1] == "0":         # linee di Londra di società estere (es. 0K6M.L = Netlist): doppioni
+                continue
             if "." in s:                                   # come chiaveExt nel sito
                 k = s
             else:
