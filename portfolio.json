@@ -1,41 +1,41 @@
 {
   "_comment": "Dati da TradingView — Directa Investments + Unicredit. Posizioni e allocazione aggiornate il 2026-11-19.",
-  "updated": "10 Dic 2026",
+  "updated": "11 Dic 2026",
   "summary": {
-    "total_value_usd": 14567.36,
+    "total_value_usd": 14558.54,
     "cash_usd": 11.32,
-    "unrealized_pl_usd": -1043.66,
-    "unrealized_pl_pct": -6.69,
+    "unrealized_pl_usd": -1052.48,
+    "unrealized_pl_pct": -6.75,
     "realized_pl_usd": 620.01,
     "dividends_usd": 161.16,
-    "total_pl_usd": -423.64,
-    "total_pl_pct": -2.43,
+    "total_pl_usd": -432.46,
+    "total_pl_pct": -2.49,
     "annualized_return_pct": -1.49
   },
   "periods": {
     "1M": {
-      "pl_usd": -744.57,
-      "pl_pct": -4.86
+      "pl_usd": -753.39,
+      "pl_pct": -4.92
     },
     "3M": {
-      "pl_usd": -106.04,
-      "pl_pct": -0.72
+      "pl_usd": -114.86,
+      "pl_pct": -0.78
     },
     "6M": {
-      "pl_usd": -505.59,
-      "pl_pct": -3.35
+      "pl_usd": -514.41,
+      "pl_pct": -3.41
     },
     "YTD": {
-      "pl_usd": -749.54,
-      "pl_pct": -4.85
+      "pl_usd": -758.36,
+      "pl_pct": -4.91
     },
     "1Y": {
-      "pl_usd": -646.84,
-      "pl_pct": -4.19
+      "pl_usd": -655.66,
+      "pl_pct": -4.25
     },
     "ALL": {
-      "pl_usd": -423.64,
-      "pl_pct": -2.43
+      "pl_usd": -432.46,
+      "pl_pct": -2.49
     }
   },
   "history": [
@@ -483,27 +483,28 @@
     {"date": "2026-12-07", "value": 14678.36, "perf": -1.69, "pl": -312.64, "source": "tradingview"},
     {"date": "2026-12-08", "value": 14846.96, "perf": -0.56, "pl": -144.04, "source": "tradingview"},
     {"date": "2026-12-09", "value": 14942.04, "perf": 0.08, "pl": -48.96, "source": "tradingview"},
-    {"date": "2026-12-10", "value": 14567.36, "perf": -2.43, "pl": -423.64, "source": "tradingview"}
+    {"date": "2026-12-10", "value": 14567.36, "perf": -2.43, "pl": -423.64, "source": "tradingview"},
+    {"date": "2026-12-11", "value": 14558.54, "perf": -2.49, "pl": -432.46, "source": "online"}
   ],
   "allocation": [
     {
       "label": "Azioni",
-      "value_usd": 11153.33,
-      "pct": 76.62
+      "value_usd": 11143.1,
+      "pct": 76.54
     },
     {
       "label": "Obbligazioni",
-      "value_usd": 2433.36,
-      "pct": 16.72
+      "value_usd": 2442.92,
+      "pct": 16.78
     },
     {
       "label": "ETF/Dr",
-      "value_usd": 612.22,
+      "value_usd": 612.91,
       "pct": 4.21
     },
     {
       "label": "Fund",
-      "value_usd": 357.13,
+      "value_usd": 356.68,
       "pct": 2.45
     }
   ],
@@ -557,18 +558,6 @@
       "unrealized_pl": -29.49
     },
     {
-      "ticker": "DIA",
-      "name": "DiaSorin",
-      "exchange": "MIL",
-      "type": "stock",
-      "class": "Azioni",
-      "qty": 8,
-      "avg_price": 59.42,
-      "curr": "EUR",
-      "alloc_pct": 4.84,
-      "unrealized_pl": 163.99
-    },
-    {
       "ticker": "PFE",
       "name": "Pfizer",
       "exchange": "NYSE",
@@ -581,16 +570,16 @@
       "unrealized_pl": 9.1
     },
     {
-      "ticker": "SAP",
-      "name": "SAP SE",
-      "exchange": "XETR",
+      "ticker": "DIA",
+      "name": "DiaSorin",
+      "exchange": "MIL",
       "type": "stock",
       "class": "Azioni",
-      "qty": 3,
-      "avg_price": 166.4,
+      "qty": 8,
+      "avg_price": 59.42,
       "curr": "EUR",
-      "alloc_pct": 4.46,
-      "unrealized_pl": 73.87
+      "alloc_pct": 4.8,
+      "unrealized_pl": 158.52
     },
     {
       "ticker": "BF.B",
@@ -605,6 +594,18 @@
       "unrealized_pl": 64.45
     },
     {
+      "ticker": "SAP",
+      "name": "SAP SE",
+      "exchange": "XETR",
+      "type": "stock",
+      "class": "Azioni",
+      "qty": 3,
+      "avg_price": 166.4,
+      "curr": "EUR",
+      "alloc_pct": 4.36,
+      "unrealized_pl": 58.84
+    },
+    {
       "ticker": "IT0005480980",
       "name": "BTP 2,15% set 2052",
       "exchange": "OTCB",
@@ -613,8 +614,8 @@
       "qty": 10,
       "avg_price": 59.06,
       "curr": "EUR",
-      "alloc_pct": 4.25,
-      "unrealized_pl": 28.11
+      "alloc_pct": 4.28,
+      "unrealized_pl": 31.88
     },
     {
       "ticker": "PDD",
@@ -649,8 +650,8 @@
       "qty": 3,
       "avg_price": 179.0,
       "curr": "EUR",
-      "alloc_pct": 4.12,
-      "unrealized_pl": -13.68
+      "alloc_pct": 4.09,
+      "unrealized_pl": -18.78
     },
     {
       "ticker": "IT0005425233",
@@ -661,8 +662,8 @@
       "qty": 10,
       "avg_price": 58.16,
       "curr": "EUR",
-      "alloc_pct": 3.92,
-      "unrealized_pl": -10.58
+      "alloc_pct": 3.95,
+      "unrealized_pl": -7.1
     },
     {
       "ticker": "BSX",
@@ -733,8 +734,8 @@
       "qty": 1,
       "avg_price": 342.6,
       "curr": "EUR",
-      "alloc_pct": 2.94,
-      "unrealized_pl": 33.78
+      "alloc_pct": 2.97,
+      "unrealized_pl": 37.47
     },
     {
       "ticker": "AMP",
@@ -745,8 +746,8 @@
       "qty": 30,
       "avg_price": 11.25,
       "curr": "EUR",
-      "alloc_pct": 2.77,
-      "unrealized_pl": 33.29
+      "alloc_pct": 2.82,
+      "unrealized_pl": 39.86
     },
     {
       "ticker": "FUN",
@@ -770,7 +771,7 @@
       "avg_price": 394.56,
       "curr": "USD",
       "alloc_pct": 2.45,
-      "unrealized_pl": -37.94
+      "unrealized_pl": -38.67
     },
     {
       "ticker": "CE",
@@ -1057,7 +1058,7 @@
       }
     }
   },
-  "source": "tradingview",
+  "source": "online",
   "dividends": [
     {
       "date": "2026-12-07",
