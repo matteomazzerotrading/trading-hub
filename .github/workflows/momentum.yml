@@ -1,0 +1,41 @@
+name: Classifica Momentum
+
+# Classifica Momentum 12-1 + Trend 10M sui titoli del sito (USA ed Europa).
+# Una volta alla settimana, il sabato mattina: la strategia lavora su chiusure mensili e su holding di mesi.
+on:
+  schedule:
+    - cron: '41 7 * * 6'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/compute_momentum.py'
+      - '.github/workflows/momentum.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: momentum
+  cancel-in-progress: true
+
+jobs:
+  classifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Calcola la classifica
+        run: |
+          pip install yfinance --quiet
+          python scripts/compute_momentum.py
+      - name: Allinea al ramo principale
+        run: git pull --rebase --autostash
+      - name: Salva
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Auto: classifica Momentum [skip ci]"
+          file_pattern: "momentum.json"

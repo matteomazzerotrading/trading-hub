@@ -615,6 +615,7 @@
         <a href="#mappa" class="nav-link" onclick="closeMobileNav()">Mappa del mercato</a>
         <a href="#screener" class="nav-link" onclick="closeMobileNav()">Screener</a>
         <a href="#pattern" class="nav-link" onclick="closeMobileNav()">Pattern scanner</a>
+        <a href="#momentum" class="nav-link" onclick="closeMobileNav()">Classifica Momentum</a>
         <a href="#myportfolio" class="nav-link" onclick="closeMobileNav()">Simula il tuo portafoglio</a>
         <a href="#total-watchlist" class="nav-link" onclick="closeMobileNav()">La tua watchlist</a>
         <a href="#indicatore" class="nav-link nav-segnali" style="display:none;" onclick="closeMobileNav()">Segnali dell'indicatore</a>
@@ -1318,6 +1319,81 @@
         </div>
     </div>
 
+    <div class="container" id="momentum">
+        <div class="section-header">
+            <h2 class="section-title">Classifica <span>Momentum</span></h2>
+            <span style="color: var(--text-muted); font-size: 0.9em;">La seconda strategia: forza relativa su mesi, non su giorni</span>
+        </div>
+        <div class="avviso-segnali" role="note" style="margin:0 0 22px; font-size:1em;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.01"/></svg><div><strong>Non è un elenco di titoli da comprare.</strong> È una classifica calcolata in automatico con una regola statistica, la stessa per tutti i titoli: non guarda i conti delle società, le notizie né la tua situazione. Io la uso come punto di partenza da incrociare con il fair value e con il mio portafoglio, e molti titoli in classifica li scarto. I titoli più in alto sono spesso i più volatili e possono perdere molto in poco tempo. <strong>Non è consulenza finanziaria né una raccomandazione personalizzata</strong>: ogni decisione resta tua. <a href="disclaimer.html">Leggi il disclaimer</a></div></div>
+        <div class="tbo-grid">
+            <div class="card">
+                <h3>Che cosa misura</h3>
+                <p>Il <strong style="color:#fff;">momentum 12-1</strong>: quanto è salito un titolo negli ultimi dodici mesi, saltando l'ultimo. Il mese più recente si esclude perché nel brevissimo i prezzi tendono a ritracciare. È uno dei fenomeni più studiati dei mercati: per decenni i titoli più forti dell'anno passato hanno continuato, in media, a fare meglio degli altri nei mesi successivi.</p>
+            </div>
+            <div class="card">
+                <h3>Le regole</h3>
+                <p>Un titolo entra in gara solo se è <strong style="color:#fff;">in trend</strong>, cioè con il prezzo sopra la media delle ultime 10 chiusure mensili. Tra i titoli in trend, separatamente per Stati Uniti ed Europa, entra in classifica il <strong style="color:#fff;">20% con il momentum più alto</strong>. Chi entra lo si tiene almeno 3 mesi e si rivede a 6: se è ancora in classifica si tiene, se è uscito si sostituisce.</p>
+            </div>
+            <div class="card">
+                <h3>Come la uso</h3>
+                <p>A differenza della TBO, che decide <em>quando</em> muovermi su titoli già scelti, questa classifica serve a decidere <em>dove</em> guardare in un universo di oltre 3.000 azioni. Funziona come insieme: il risultato misurato riguarda il gruppo dei titoli in classifica, non il singolo nome. Sul grafico di TradingView uso l'indicatore Momentum Scanner 12-1 + Trend 10M, che applica le stesse regole.</p>
+            </div>
+        </div>
+        <div class="card" style="padding: 20px; margin-top: 16px;" id="mom-classifica">
+            <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:baseline; margin-bottom:12px;">
+                <h3 style="margin:0; color:#fff; font-size:1.1em;">La classifica della settimana</h3>
+                <span id="mom-agg" style="font-size:0.85em; color:var(--text-muted);"></span>
+            </div>
+            <div class="tbo-avviso">
+                <strong>Da leggere come una classifica, non come segnali.</strong> Un titolo in alto non è “più da comprare” di uno in basso, e nessuna posizione dice che il prezzo salirà. I valori molto alti vengono spesso da società piccole o da movimenti eccezionali (un'acquisizione, un farmaco approvato, un rimbalzo dopo un crollo) che difficilmente si ripetono. <a href="disclaimer.html">Leggi il disclaimer</a>
+            </div>
+            <div id="mom-sintesi" class="tbo-contesto" style="display:none;"></div>
+            <div class="screener-controls" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:14px 0;">
+                <select id="mom-reg" class="screener-search" aria-label="Scegli la regione" onchange="renderMomentum()" style="max-width:190px; cursor:pointer; flex:0 0 auto;">
+                    <option value="USA">Stati Uniti</option>
+                    <option value="Europa">Europa</option>
+                </select>
+                <label class="scr-check" title="Mostra solo i titoli entrati in classifica nell'ultimo aggiornamento"><input type="checkbox" id="mom-nuovi" onchange="renderMomentum()"> Solo le nuove entrate</label>
+            </div>
+            <div class="screener-table-wrap">
+                <table class="screener-table">
+                    <thead>
+                        <tr>
+                            <th title="Posizione tra i titoli in trend della regione">Pos.</th>
+                            <th>Titolo</th>
+                            <th title="Momentum 12-1: rendimento dalla chiusura di 12 mesi fa a quella del mese scorso, dividendi compresi">Momentum 12-1</th>
+                            <th title="Momentum 6-1: la stessa misura sugli ultimi 6 mesi. Se è molto più basso del 12-1, la forza si sta esaurendo">Momentum 6-1</th>
+                            <th title="Di quanto il prezzo di oggi è sopra la media delle ultime 10 chiusure mensili. Valori molto alti: titolo già lontano dalla sua media, più esposto a ritracciamenti">Sopra la media 10 mesi</th>
+                            <th title="Data dell'aggiornamento in cui il titolo è entrato in classifica">In classifica dal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mom-tbody"><tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">Caricamento…</td></tr></tbody>
+                </table>
+            </div>
+            <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:12px; font-size:0.8em; color:var(--text-muted);">
+                <span id="mom-note"></span>
+                <a id="mom-more" onclick="momTutti = !momTutti; renderMomentum()" style="color:var(--accent); cursor:pointer; font-weight:700;"></a>
+            </div>
+            <div id="mom-usciti" style="display:none; margin-top:14px; font-size:0.88em; color:#ddd; line-height:1.6;"></div>
+            <details style="margin-top:16px;">
+                <summary style="cursor:pointer; color:var(--accent); font-weight:700; font-size:0.88em;">Che cosa dice il test sui dati, e i suoi limiti</summary>
+                <div style="font-size:0.88em; color:#ddd; line-height:1.7; margin-top:10px;">
+                    <p style="margin:0 0 10px;">Ho verificato la regola su un campione di 400 azioni americane ed europee estratte a caso tra le più scambiate, con i dati mensili disponibili su TradingView. Ogni mese si forma un portafoglio con i titoli in classifica, lo si tiene per 3, 6 o 12 mesi, e si confronta con l'insieme di tutti i titoli del campione.</p>
+                    <p style="margin:0 0 10px;">Con una tenuta di 3-6 mesi i titoli in classifica hanno fatto in media <strong>tra il 3,5% e il 5% l'anno in più</strong> dell'universo. Il risultato è statisticamente significativo ma al limite (t ≈ 2): non è un margine schiacciante. La regola senza il filtro del trend fa un po' peggio e ha cadute più profonde.</p>
+                    <p style="margin:0 0 6px;"><strong style="color:#fff;">I limiti, da tenere presenti:</strong></p>
+                    <ul style="margin:0 0 10px; padding-left:20px;">
+                        <li>Il vantaggio non è costante: ci sono stati anni interi sotto l'universo, in particolare tra il 2009 e il 2017, e secondo gli studi sul momentum i cambi bruschi di mercato, come i forti rimbalzi dopo un crollo, sono le fasi in cui questa strategia soffre di più.</li>
+                        <li>Il campione contiene solo società quotate oggi: mancano quelle fallite o uscite di borsa, e questo tende a migliorare i numeri del passato.</li>
+                        <li>Il test non sconta commissioni, tasse e differenze tra prezzo di acquisto e di vendita, che con una rotazione ogni pochi mesi non sono trascurabili.</li>
+                        <li>Riguarda il portafoglio di tutti i titoli in classifica: un singolo titolo può andare molto peggio della media.</li>
+                    </ul>
+                    <p style="margin:0;">I risultati passati non dicono nulla di certo su quelli futuri.</p>
+                </div>
+            </details>
+            <p style="margin:14px 0 0; font-size:0.8em; color:var(--text-muted); line-height:1.65;"><strong style="color:#ccc;">Da dove vengono i numeri.</strong> La classifica si aggiorna ogni sabato mattina sulle chiusure mensili rettificate per dividendi e frazionamenti. L'universo sono i titoli del sito più le società americane ed europee esaminate dalla TBO Strategy. Il momentum si calcola sulle chiusure di fine mese, quindi nel corso del mese la classifica cambia poco; il trend usa invece il prezzo più recente. Toccando un titolo si apre l'analisi del fair value.</p>
+        </div>
+    </div>
+
     <div class="container" id="indicatore" style="display:none;">
         <div class="section-header">
             <h2 class="section-title">Segnali <span>Indicatore Premium</span></h2>
@@ -1692,7 +1768,7 @@
             </nav>
             <nav class="piede-col" aria-label="Strumenti">
                 <h2>Strumenti</h2>
-                <a href="#mappa">Mappa del mercato</a><a href="#screener">Screener</a><a href="#pattern">Pattern scanner</a><a href="titoli/">Tutti i fair value</a><a href="#faq">Glossario e metodo</a>
+                <a href="#mappa">Mappa del mercato</a><a href="#screener">Screener</a><a href="#pattern">Pattern scanner</a><a href="#momentum">Classifica Momentum</a><a href="titoli/">Tutti i fair value</a><a href="#faq">Glossario e metodo</a>
             </nav>
             <nav class="piede-col" aria-label="Seguimi">
                 <h2>Seguimi</h2>
@@ -2541,6 +2617,46 @@
             tboStatsDati = await fetchJson('tbo_stats.json');
             renderTboStats(tboStatsDati);
             renderTbo();
+        }
+        // === CLASSIFICA MOMENTUM (momentum.json, aggiornato ogni sabato da scripts/compute_momentum.py) ===
+        // Momentum 12-1 tra i titoli sopra la media delle ultime 10 chiusure mensili: il 20% migliore per regione.
+        let momData = null, momTutti = false;
+        async function loadMomentum() { momData = await fetchJson('momentum.json'); renderMomentum(); }
+        function renderMomentum() {
+            const tbody = document.getElementById('mom-tbody'); if (!tbody) return;
+            const vuotoM = t => `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">${t}</td></tr>`;
+            if (!momData || !Array.isArray(momData.titoli)) { tbody.innerHTML = vuotoM('Classifica non ancora disponibile.'); return; }
+            const reg = document.getElementById('mom-reg').value, soloNuovi = document.getElementById('mom-nuovi').checked;
+            const R = (momData.regioni || {})[reg] || {}, it = n => Number(n).toLocaleString('it-IT');
+            const giornoM = d => new Date(d + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+            const pcm = x => x == null ? '—' : (x >= 0 ? '+' : '−') + Math.abs(x).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+            document.getElementById('mom-agg').textContent = momData.aggiornato ? 'Aggiornata al ' + giornoM(momData.aggiornato) : '';
+            const sint = document.getElementById('mom-sintesi');
+            if (R.universo) {
+                const quota = Math.round(R.in_trend / R.universo * 100);
+                sint.style.display = '';
+                sint.innerHTML = `<div class="l">${reg === 'USA' ? 'Stati Uniti' : 'Europa'}, oggi</div>Su <strong style="color:#fff;">${it(R.universo)}</strong> titoli esaminati, <strong style="color:#fff;">${it(R.in_trend)}</strong> sono in trend (${quota}%) e <strong style="color:#fff;">${it(R.in_classifica)}</strong> sono in classifica. ${quota < 35 ? 'Pochi titoli in trend: è una fase di mercato debole, in cui il filtro tiene fuori gran parte delle azioni.' : quota > 65 ? 'Molti titoli in trend: il mercato è in una fase di forza diffusa.' : ''}`;
+            } else sint.style.display = 'none';
+            let righe = momData.titoli.filter(r => r.r === reg);
+            if (soloNuovi) righe = righe.filter(r => r.dal === momData.aggiornato);
+            const mostra = momTutti ? righe : righe.slice(0, 25);
+            tbody.innerHTML = mostra.length ? mostra.map(r => {
+                const conFv = !r.x, clic = conFv ? `apriTitolo('${esc(r.k)}')` : `window.open('https://it.tradingview.com/chart/?symbol=${encodeURIComponent(r.tv || '')}', '_blank', 'noopener')`;
+                const nuovo = r.dal === momData.aggiornato && momData.titoli.some(x => x.dal !== momData.aggiornato);
+                return `<tr onclick="${clic}" style="cursor:pointer;" title="${conFv ? 'Apri l\'analisi del fair value' : 'Apri il grafico su TradingView'}">
+                <td class="mono-font">${r.pos}</td>
+                <td><div class="scr-ticker">${esc(r.k)}${db[r.k] && inPortafoglio(r.k) ? ' ' + HELD_TAG : ''}${nuovo ? ' <span class="scr-badge buy" style="font-size:0.7em;">NUOVO</span>' : ''}</div><div class="scr-name" style="font-size:0.84rem;">${esc(r.n || '')}</div></td>
+                <td class="mono-font" style="font-weight:800; white-space:nowrap;">${pcm(r.s)}</td>
+                <td class="mono-font" style="white-space:nowrap; color:${r.m6 < 0 ? '#F0716A' : '#ddd'};">${pcm(r.m6)}</td>
+                <td class="mono-font" style="white-space:nowrap; color:${r.d > 40 ? '#E8A055' : '#ddd'};">${pcm(r.d)}</td>
+                <td style="white-space:nowrap; color:var(--text-muted);">${r.dal ? giornoM(r.dal) : '—'}</td></tr>`;
+            }).join('') : vuotoM(soloNuovi ? 'Nessuna nuova entrata in questo aggiornamento.' : 'Nessun titolo in classifica per questa regione.');
+            document.getElementById('mom-note').textContent = righe.length ? `${it(mostra.length)} di ${it(righe.length)} titoli · tocca un titolo per il fair value` : '';
+            const more = document.getElementById('mom-more');
+            more.textContent = righe.length > 25 ? (momTutti ? 'Mostra solo i primi 25' : 'Mostra tutta la classifica') : '';
+            const us = (momData.usciti || []).filter(r => r.r === reg), box = document.getElementById('mom-usciti');
+            if (us.length) { box.style.display = ''; box.innerHTML = `<strong style="color:#fff;">Usciti dalla classifica in questo aggiornamento:</strong> ${us.map(r => `<span title="${esc(r.n || '')}">${esc(r.k)}</span>`).join(', ')}. Uscire dalla classifica non è un segnale di vendita: nelle mie regole conta alla revisione dei 6 mesi.`; }
+            else box.style.display = 'none';
         }
         function renderTbo() {
             const tbody = document.getElementById('tbo-tbody'); if (!tbody) return;
@@ -3784,7 +3900,7 @@
 
         // === LAYOUT: sezioni nascoste e ordine, salvati nel browser (mm_layout) ===
         const LAY_SEZIONI = [['editoriale', 'Editoriale'], ['portfolio', 'Il mio portafoglio'], ['fv-section', 'Fair Value'], ['screener', 'Screener'],
-            ['pattern', 'Pattern Scanner'], ['tbo', 'TBO Strategy'], ['myportfolio', 'Simula il tuo portafoglio'], ['strumenti', 'Strumenti'],
+            ['pattern', 'Pattern Scanner'], ['tbo', 'TBO Strategy'], ['momentum', 'Classifica Momentum'], ['myportfolio', 'Simula il tuo portafoglio'], ['strumenti', 'Strumenti'],
             ['news', 'Notizie e mercati'], ['faq', 'Glossario e domande'], ['total-watchlist', 'Watchlist completa']].filter(x => document.getElementById(x[0]));
         function leggiLayout() {
             let L = {}; try { L = JSON.parse(localStorage.getItem('mm_layout') || '{}') || {}; } catch (e) {}
@@ -4229,6 +4345,7 @@
             caricaBot();
             renderLabProva();
             loadTbo();
+            loadMomentum();
             document.querySelectorAll('[data-yt]').forEach(w => { w.style.cssText = 'position:absolute; inset:0;'; ytFacade(w, w.dataset.yt, w.dataset.ytTitle); });
             loadSentiment();
             renderPortfolio();
@@ -4256,6 +4373,6 @@
         };
 
     </script>
-    <script src="assets/tema.js?v=7"></script>
+    <script src="assets/tema.js?v=8"></script>
 </body>
 </html>
