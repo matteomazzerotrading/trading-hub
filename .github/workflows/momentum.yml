@@ -32,10 +32,19 @@ jobs:
         run: |
           pip install yfinance --quiet
           python scripts/compute_momentum.py
-      - name: Allinea al ramo principale
-        run: git pull --rebase --autostash
       - name: Salva
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "Auto: classifica Momentum [skip ci]"
-          file_pattern: "momentum.json"
+        # più workflow scrivono su main nello stesso momento: si riprova qualche volta riallineandosi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp momentum.json /tmp/nuovo.json
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/nuovo.json momentum.json
+            git add momentum.json
+            git diff --cached --quiet && { echo "Nessuna modifica"; exit 0; }
+            git commit -q -m "Auto: classifica Momentum [skip ci]"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 15))
+          done
+          exit 1

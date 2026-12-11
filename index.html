@@ -1354,6 +1354,7 @@
                     <option value="Europa">Europa</option>
                 </select>
                 <label class="scr-check" title="Mostra solo i titoli entrati in classifica nell'ultimo aggiornamento"><input type="checkbox" id="mom-nuovi" onchange="renderMomentum()"> Solo le nuove entrate</label>
+                <label class="scr-check" title="Mostra solo i titoli in classifica su cui la TBO Strategy ha dato un segnale nelle ultime due settimane"><input type="checkbox" id="mom-tbo" onchange="renderMomentum()"> Solo con un segnale TBO</label>
             </div>
             <div class="screener-table-wrap">
                 <table class="screener-table">
@@ -1365,9 +1366,10 @@
                             <th title="Momentum 6-1: la stessa misura sugli ultimi 6 mesi. Se è molto più basso del 12-1, la forza si sta esaurendo">Momentum 6-1</th>
                             <th title="Di quanto il prezzo di oggi è sopra la media delle ultime 10 chiusure mensili. Valori molto alti: titolo già lontano dalla sua media, più esposto a ritracciamenti">Sopra la media 10 mesi</th>
                             <th title="Data dell'aggiornamento in cui il titolo è entrato in classifica">In classifica dal</th>
+                            <th title="Ultimo segnale della TBO Strategy sul titolo nelle ultime due settimane: Compra oppure Chiusa all'80%">TBO</th>
                         </tr>
                     </thead>
-                    <tbody id="mom-tbody"><tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">Caricamento…</td></tr></tbody>
+                    <tbody id="mom-tbody"><tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted);">Caricamento…</td></tr></tbody>
                 </table>
             </div>
             <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:12px; font-size:0.8em; color:var(--text-muted);">
@@ -1378,13 +1380,12 @@
             <details style="margin-top:16px;">
                 <summary style="cursor:pointer; color:var(--accent); font-weight:700; font-size:0.88em;">Che cosa dice il test sui dati, e i suoi limiti</summary>
                 <div style="font-size:0.88em; color:#ddd; line-height:1.7; margin-top:10px;">
-                    <p style="margin:0 0 10px;">Ho verificato la regola su un campione di 400 azioni americane ed europee estratte a caso tra le più scambiate, con i dati mensili disponibili su TradingView. Ogni mese si forma un portafoglio con i titoli in classifica, lo si tiene per 3, 6 o 12 mesi, e si confronta con l'insieme di tutti i titoli del campione.</p>
-                    <p style="margin:0 0 10px;">Con una tenuta di 3-6 mesi i titoli in classifica hanno fatto in media <strong>tra il 3,5% e il 5% l'anno in più</strong> dell'universo. Il risultato è statisticamente significativo ma al limite (t ≈ 2): non è un margine schiacciante. La regola senza il filtro del trend fa un po' peggio e ha cadute più profonde.</p>
+                    <div id="mom-test"><p style="margin:0 0 10px;">La verifica storica su tutto l'universo è in aggiornamento: i numeri compariranno qui appena pronti.</p></div>
                     <p style="margin:0 0 6px;"><strong style="color:#fff;">I limiti, da tenere presenti:</strong></p>
                     <ul style="margin:0 0 10px; padding-left:20px;">
-                        <li>Il vantaggio non è costante: ci sono stati anni interi sotto l'universo, in particolare tra il 2009 e il 2017, e secondo gli studi sul momentum i cambi bruschi di mercato, come i forti rimbalzi dopo un crollo, sono le fasi in cui questa strategia soffre di più.</li>
-                        <li>Il campione contiene solo società quotate oggi: mancano quelle fallite o uscite di borsa, e questo tende a migliorare i numeri del passato.</li>
-                        <li>Il test non sconta commissioni, tasse e differenze tra prezzo di acquisto e di vendita, che con una rotazione ogni pochi mesi non sono trascurabili.</li>
+                        <li>Il vantaggio non è costante: ci sono stati anni interi sotto l'universo (si vedono nei numeri per periodo e anno per anno), e secondo gli studi sul momentum i cambi bruschi di mercato, come i forti rimbalzi dopo un crollo, sono le fasi in cui questa strategia soffre di più.</li>
+                        <li>L'universo contiene solo società quotate oggi: mancano quelle fallite o uscite di borsa, e questo tende a migliorare i numeri del passato, soprattutto quelli dei primi anni.</li>
+                        <li>Il test sconta un costo dello 0,2% a ogni acquisto e a ogni vendita, ma non le tasse: con una rotazione ogni pochi mesi il conto reale può essere più alto.</li>
                         <li>Riguarda il portafoglio di tutti i titoli in classifica: un singolo titolo può andare molto peggio della media.</li>
                     </ul>
                     <p style="margin:0;">I risultati passati non dicono nulla di certo su quelli futuri.</p>
@@ -2609,7 +2610,7 @@
         }
         async function loadTbo() {
             tboData = await fetchJson('tbo_signals.json');
-            renderTbo();
+            renderTbo(); if (momData) renderMomentum();
             if (tboData && tboData.segnali) {
                 prezziTboExt().then(renderTbo);
                 if (tboData.segnali.some(r => r.ext)) setTimeout(() => caricaFvExt().then(renderTbo), 2500);
@@ -2620,11 +2621,45 @@
         }
         // === CLASSIFICA MOMENTUM (momentum.json, aggiornato ogni sabato da scripts/compute_momentum.py) ===
         // Momentum 12-1 tra i titoli sopra la media delle ultime 10 chiusure mensili: il 20% migliore per regione.
-        let momData = null, momTutti = false;
-        async function loadMomentum() { momData = await fetchJson('momentum.json'); renderMomentum(); }
+        let momData = null, momTutti = false, momTest = null;
+        async function loadMomentum() {
+            momData = await fetchJson('momentum.json'); renderMomentum(); if (tboData) renderTbo();
+            momTest = await fetchJson('momentum_test.json'); renderMomTest();
+        }
+        // chiave del titolo come nel resto del sito: ticker per i titoli seguiti, chiaveExt per gli altri
+        const chiaveTbo = r => r.cat ? null : r.ext ? chiaveExt(r.tv, r.t) : r.t;
+        // ultimo segnale TBO (Compra o Chiusa all'80%) per ogni titolo, tra quelli del file serale (ultime due settimane)
+        function tboUltimi() {
+            const u = {};
+            for (const r of (tboData && tboData.segnali) || []) {
+                if (r.k !== 'c' && r.k !== 'x') continue;
+                const k = chiaveTbo(r); if (!k) continue;
+                if (!u[k] || r.d > u[k].d) u[k] = { k: r.k, d: r.d };
+            }
+            return u;
+        }
+        const momChiavi = () => new Set(((momData && momData.titoli) || []).map(r => r.k));
+        function renderMomTest() {
+            const box = document.getElementById('mom-test'); if (!box || !momTest || !momTest.regole) return;
+            const T = momTest.regole.trend, S = momTest.regole.senza_filtro, it = n => Number(n).toLocaleString('it-IT');
+            const pc = (x, d = 1) => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%';
+            const pn = (x, d = 1) => x == null ? '—' : x.toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%';
+            const tt = x => x == null || !isFinite(x) ? '—' : x.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+            const giudizio = t => t >= 2.5 ? 'statisticamente solido' : t >= 2 ? 'statisticamente significativo, ma non di molto' : t >= 1.5 ? 'al limite: potrebbe ancora essere in parte frutto del caso' : 'non distinguibile dal caso';
+            const h6 = T.h6, colore = x => x > 0 ? '#4CC38A' : x < 0 ? '#F0716A' : '#ddd';
+            const riga = (nome, x) => `<tr><td>${nome}</td><td class="mono-font" style="font-weight:800; color:${colore(x.extra_annuo)};">${pc(x.extra_annuo)}</td><td class="mono-font">${tt(x.t)}</td><td class="mono-font">${pn(x.cagr)} <span style="color:var(--text-muted);">/ ${pn(x.cagr_bench)}</span></td><td class="mono-font">${pc(x.maxdd, 0)} <span style="color:var(--text-muted);">/ ${pc(x.maxdd_bench, 0)}</span></td><td class="mono-font">${x.anni_sopra} su ${x.anni}</td></tr>`;
+            const anni = Object.entries(h6.per_anno || {});
+            box.innerHTML = `<p style="margin:0 0 10px;">Ho verificato la regola su <strong>${it(momTest.titoli)} azioni</strong> (${it(momTest.titoli_usa)} americane e ${it(momTest.titoli_europa)} europee: tutto l'universo della classifica), con le chiusure mensili rettificate dal ${h6.dal.slice(0, 4)} a oggi. Ogni mese si forma un portafoglio con i titoli in classifica, in media ${it(momTest.in_portafoglio_medio)}, lo si tiene per 3, 6 o 12 mesi e lo si confronta con tutti i titoli dell'universo con lo stesso peso. Se in un mese il filtro del trend non trova titoli, quella parte resta in liquidità.</p>
+                <p style="margin:0 0 10px;">Con la tenuta di 6 mesi i titoli in classifica hanno fatto in media <strong style="color:${colore(h6.extra_annuo)};">${pc(h6.extra_annuo)} l'anno</strong> rispetto all'universo, dopo i costi. Il risultato è ${giudizio(h6.t)} (t = ${tt(h6.t)}; sopra 2 si considera di solito significativo). Senza il filtro del trend, la stessa regola fa ${pc(S.h6.extra_annuo)} l'anno (t = ${tt(S.h6.t)}).</p>
+                <div class="screener-table-wrap" style="margin:10px 0;"><table class="screener-table"><thead><tr><th>Tenuta</th><th title="Differenza media annua rispetto a tutti i titoli dell'universo con lo stesso peso, dopo i costi">In più all'anno</th><th title="t di Newey-West: quanto il risultato è lontano dallo zero rispetto alla sua variabilità; sopra 2 di solito si considera significativo">t</th><th>Rendimento annuo <span style="font-weight:400;">classifica / universo</span></th><th>Ribasso massimo <span style="font-weight:400;">classifica / universo</span></th><th>Anni sopra l'universo</th></tr></thead><tbody>
+                ${riga('3 mesi', T.h3)}${riga('6 mesi', T.h6)}${riga('12 mesi', T.h12)}${riga('<span style="color:var(--text-muted);">6 mesi, senza filtro</span>', S.h6)}</tbody></table></div>
+                <p style="margin:0 0 10px;"><strong style="color:#fff;">Per periodo</strong> (tenuta 6 mesi): ${h6.sottoperiodi.map(x => `${x.da}-${x.a} ${pc(x.extra_annuo)} l'anno`).join(' · ')}. <strong style="color:#fff;">Per regione:</strong> ${Object.entries(T.regioni).map(([r, x]) => `${r === 'USA' ? 'Stati Uniti' : 'Europa'} ${pc(x.extra_annuo)} (t = ${tt(x.t)})`).join(', ')}, ciascuna confrontata con il proprio mercato.</p>
+                ${anni.length ? `<details style="margin:0 0 12px;"><summary style="cursor:pointer; color:var(--accent); font-weight:700;">Anno per anno, rispetto all'universo</summary><div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">${anni.map(([a, v]) => `<span class="mono-font" style="padding:4px 8px; border-radius:6px; border:1px solid var(--border-glass); font-size:0.85em; color:${colore(v)};">${a} ${pc(v)}</span>`).join('')}</div></details>` : ''}
+                <p style="margin:0 0 10px; font-size:0.92em; color:var(--text-muted);">Verifica aggiornata al ${new Date(momTest.aggiornato + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })}; nel ${h6.dal.slice(0, 4)} i titoli con dati erano ${it(momTest.titoli_2000)}, oggi ${it(momTest.titoli_oggi)}. Costo dello 0,2% a ogni acquisto e a ogni vendita.</p>`;
+        }
         function renderMomentum() {
             const tbody = document.getElementById('mom-tbody'); if (!tbody) return;
-            const vuotoM = t => `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">${t}</td></tr>`;
+            const vuotoM = t => `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted);">${t}</td></tr>`;
             if (!momData || !Array.isArray(momData.titoli)) { tbody.innerHTML = vuotoM('Classifica non ancora disponibile.'); return; }
             const reg = document.getElementById('mom-reg').value, soloNuovi = document.getElementById('mom-nuovi').checked;
             const R = (momData.regioni || {})[reg] || {}, it = n => Number(n).toLocaleString('it-IT');
@@ -2637,8 +2672,12 @@
                 sint.style.display = '';
                 sint.innerHTML = `<div class="l">${reg === 'USA' ? 'Stati Uniti' : 'Europa'}, oggi</div>Su <strong style="color:#fff;">${it(R.universo)}</strong> titoli esaminati, <strong style="color:#fff;">${it(R.in_trend)}</strong> sono in trend (${quota}%) e <strong style="color:#fff;">${it(R.in_classifica)}</strong> sono in classifica. ${quota < 35 ? 'Pochi titoli in trend: è una fase di mercato debole, in cui il filtro tiene fuori gran parte delle azioni.' : quota > 65 ? 'Molti titoli in trend: il mercato è in una fase di forza diffusa.' : ''}`;
             } else sint.style.display = 'none';
+            const tboU = tboUltimi(), soloTbo = document.getElementById('mom-tbo').checked;
             let righe = momData.titoli.filter(r => r.r === reg);
+            const conTbo = righe.filter(r => tboU[r.k]), nC = conTbo.filter(r => tboU[r.k].k === 'c').length, nX = conTbo.length - nC;
+            if (R.universo && tboData && tboData.segnali) sint.innerHTML += ` <span style="display:block; margin-top:6px;">Incrocio con la TBO: ${conTbo.length ? `<strong style="color:#fff;">${it(conTbo.length)}</strong> ${conTbo.length === 1 ? 'titolo in classifica ha' : 'titoli in classifica hanno'} avuto un segnale nelle ultime due settimane (${nC} Compra, ${nX} chiusur${nX === 1 ? 'a' : 'e'} all'80%).` : 'nessun titolo in classifica ha avuto un segnale nelle ultime due settimane.'}</span>`;
             if (soloNuovi) righe = righe.filter(r => r.dal === momData.aggiornato);
+            if (soloTbo) righe = righe.filter(r => tboU[r.k]);
             const mostra = momTutti ? righe : righe.slice(0, 25);
             tbody.innerHTML = mostra.length ? mostra.map(r => {
                 const conFv = !r.x, clic = conFv ? `apriTitolo('${esc(r.k)}')` : `window.open('https://it.tradingview.com/chart/?symbol=${encodeURIComponent(r.tv || '')}', '_blank', 'noopener')`;
@@ -2649,8 +2688,9 @@
                 <td class="mono-font" style="font-weight:800; white-space:nowrap;">${pcm(r.s)}</td>
                 <td class="mono-font" style="white-space:nowrap; color:${r.m6 < 0 ? '#F0716A' : '#ddd'};">${pcm(r.m6)}</td>
                 <td class="mono-font" style="white-space:nowrap; color:${r.d > 40 ? '#E8A055' : '#ddd'};">${pcm(r.d)}</td>
-                <td style="white-space:nowrap; color:var(--text-muted);">${r.dal ? giornoM(r.dal) : '—'}</td></tr>`;
-            }).join('') : vuotoM(soloNuovi ? 'Nessuna nuova entrata in questo aggiornamento.' : 'Nessun titolo in classifica per questa regione.');
+                <td style="white-space:nowrap; color:var(--text-muted);">${r.dal ? giornoM(r.dal) : '—'}</td>
+                <td style="white-space:nowrap;">${tboU[r.k] ? `<span class="scr-badge ${tboU[r.k].k === 'c' ? 'buy' : 'watch'}" style="white-space:nowrap;">${tboU[r.k].k === 'c' ? 'COMPRA' : 'CHIUSA 80%'}</span><div style="font-size:0.75rem; color:var(--text-muted); margin-top:3px;">${new Date(tboU[r.k].d + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}</div>` : '<span style="color:var(--text-muted);">—</span>'}</td></tr>`;
+            }).join('') : vuotoM(soloTbo ? 'Nessun titolo in classifica ha avuto un segnale TBO nelle ultime due settimane.' : soloNuovi ? 'Nessuna nuova entrata in questo aggiornamento.' : 'Nessun titolo in classifica per questa regione.');
             document.getElementById('mom-note').textContent = righe.length ? `${it(mostra.length)} di ${it(righe.length)} titoli · tocca un titolo per il fair value` : '';
             const more = document.getElementById('mom-more');
             more.textContent = righe.length > 25 ? (momTutti ? 'Mostra solo i primi 25' : 'Mostra tutta la classifica') : '';
@@ -2694,6 +2734,7 @@
             const num = x => x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' });
             const pcs = x => (x >= 0 ? '+' : '−') + Math.abs(x).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
             renderTboContesto();
+            const inMom = momChiavi();
             tbody.innerHTML = mostra.length ? mostra.map(r => {
                 const da = r.p > 0 && r.p0 > 0 ? (r.p / r.p0 - 1) * 100 : null;
                 const apri = r.cat ? (String(r.tv || '').split(':')[1] || r.t) : r.e.altro ? (chiaveExt(r.tv, r.t) || r.t) : r.t, idR = r.t + '|' + r.d + '|' + r.k, aperto = tboDettagli.has(idR);
@@ -2701,7 +2742,7 @@
                 const clic = r.cat ? `window.open('https://it.tradingview.com/chart/?symbol=${encodeURIComponent(r.tv || '')}', '_blank', 'noopener')` : `apriTitolo('${esc(apri)}')`;
                 return `<tr onclick="${clic}" style="cursor:pointer;" title="${r.cat ? 'Apri il grafico su TradingView' : r.e.altro ? 'Non è tra i titoli che seguo: apri l\'analisi del fair value' : 'Apri l\'analisi del fair value'}">
                 <td style="white-space:nowrap;">${giorno(r.d)}</td>
-                <td><div class="scr-ticker">${esc(r.e.altro ? apri : r.t)}${!r.e.altro && inPortafoglio(r.t) ? ' ' + HELD_TAG : ''}</div><div class="scr-name" style="font-size:0.84rem;">${esc(r.e.name)}${r.cat ? ` <span style="color:var(--text-muted);">· ${r.cat === 'Indici' ? 'indice' : 'materia prima'}</span>` : ''}</div><div class="tbo-prec-mob">${tboChipPrecedenti(r, idR, aperto)}</div></td>
+                <td><div class="scr-ticker">${esc(r.e.altro ? apri : r.t)}${!r.e.altro && inPortafoglio(r.t) ? ' ' + HELD_TAG : ''}${inMom.has(chiaveTbo(r)) ? ' <span class="scr-badge" style="font-size:0.68em; background:rgba(110,168,254,0.14); color:#8DB8FF; border:1px solid rgba(110,168,254,0.4);" title="Il titolo è anche nella Classifica Momentum">MOMENTUM</span>' : ''}</div><div class="scr-name" style="font-size:0.84rem;">${esc(r.e.name)}${r.cat ? ` <span style="color:var(--text-muted);">· ${r.cat === 'Indici' ? 'indice' : 'materia prima'}</span>` : ''}</div><div class="tbo-prec-mob">${tboChipPrecedenti(r, idR, aperto)}</div></td>
                 <td><span class="scr-badge ${r.k === 'c' ? 'buy' : 'watch'}" style="white-space:nowrap;">${r.k === 'c' ? 'COMPRA' : 'CHIUSA ALL\'80%'}</span></td>
                 <td class="mono-font" style="white-space:nowrap;">${num(r.p0)}${r.e.curr ? ' ' + r.e.curr : ''}</td>
                 <td class="mono-font" style="white-space:nowrap; font-weight:800; color:${da == null ? 'var(--text-muted)' : da >= 0 ? '#4CC38A' : '#F0716A'};">${da == null ? '—' : pcs(da) + segnoRitardo(r.e.ex || String(r.tv || '').split(':')[0])}</td>
