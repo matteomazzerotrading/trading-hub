@@ -11,7 +11,9 @@ cambia: TradingView paga gli acquisti con la liquidità del portafoglio.
 Uso: python scripts/integra_operazioni.py TICKER SIMBOLO_YAHOO DATA_INGRESSO SALTO_USD
   DATA_INGRESSO  primo giorno dello storico che già comprende il titolo
   SALTO_USD      di quanto è salito quel giorno il valore TradingView per l'aggiunta del titolo (prima/dopo)
-Per i titoli in euro il cambio è quello fisso che TradingView applica, ricavato dal salto.
+Per i titoli in euro si usa il cambio EUR/USD di ogni giorno (valutazione a mercato, come portfolio_online.py): il
+valore della posizione al cambio del giorno, la liquidità di ogni operazione al cambio del giorno dell'operazione.
+SALTO_USD serve solo da controllo.
 """
 import sys
 from datetime import date, timedelta
@@ -35,13 +37,23 @@ def main(ticker, simbolo, ingresso, salto):
         imp = o['qty'] * o['price']
         return -(imp + o.get('comm', 0)) if o['side'] == 'buy' else imp - o.get('comm', 0)
 
-    # cambio fisso: il salto è tutta la liquidità netta delle operazioni (fino all'ingresso) più i dividendi
-    netto = sum(flusso(o) for o in ops if o['date'] <= ingresso)
-    div_usd = sum(x['usd'] for x in divs if x['date'] <= ingresso)
-    k = (salto - div_usd) / netto if eur and netto else 1.0
-    print(f'{ticker}: liquidità netta {netto:.2f}, dividendi {div_usd:.2f} $, cambio usato {k:.4f}')
-
     da = (date.fromisoformat(inizio) - timedelta(days=10)).isoformat()
+    fxr = {}
+    if eur:
+        fxdf = yf.download('EURUSD=X', start=da, end=(date.fromisoformat(ingresso) + timedelta(days=5)).isoformat(),
+                           interval='1d', auto_adjust=False, progress=False)
+        fxr = {i.strftime('%Y-%m-%d'): float(v) for i, v in fxdf['Close'].squeeze().dropna().items()}
+
+    def cambio(g):                        # nella serie Yahoo la riga del giorno dopo è la chiusura del giorno
+        if not eur:
+            return 1.0
+        k_ = sorted(x for x in fxr if x > g)
+        return fxr[k_[0]] if k_ else fxr[max(fxr)]
+
+    netto = sum(flusso(o) * cambio(o['date']) for o in ops if o['date'] <= ingresso)
+    div_usd = sum(x['usd'] for x in divs if x['date'] <= ingresso)
+    print(f'{ticker}: liquidità netta {netto:.2f} $, dividendi {div_usd:.2f} $ (salto indicato {salto})')
+
     df = yf.download(simbolo, start=da, end=ingresso, interval='1d', auto_adjust=False, progress=False)
     c = {i.strftime('%Y-%m-%d'): float(v) for i, v in df['Close'].squeeze().dropna().items()}
     if not c:
@@ -59,11 +71,11 @@ def main(ticker, simbolo, ingresso, salto):
             agg.append(0.0)
             continue
         q = sum((o['qty'] if o['side'] == 'buy' else -o['qty']) for o in ops if o['date'] <= g)
-        liq = sum(flusso(o) for o in ops if o['date'] <= g) * k + sum(x['usd'] for x in divs if x['date'] <= g)
+        liq = sum(flusso(o) * cambio(o['date']) for o in ops if o['date'] <= g) + sum(x['usd'] for x in divs if x['date'] <= g)
         pr = chiusura(g)
         if q and pr is None:
             sys.exit(f'Manca il prezzo di {simbolo} al {g}')
-        agg.append((q * pr * k if q else 0.0) + liq)
+        agg.append((q * pr * cambio(g) if q else 0.0) + liq)
 
     # rendimento: il rapporto giornaliero di TradingView (r = guadagno del giorno / (valore del giorno prima +
     # versamento)) si corregge per l'effetto del titolo e si concatena in avanti dal primo acquisto; i giorni prima

@@ -3652,7 +3652,7 @@
                 sem: P.dallInizio ? 'Rendimento semplice: guadagno totale diviso per il capitale versato netto. Non tiene conto di quanto a lungo il capitale è rimasto investito.' : 'Rendimento semplice: guadagno del periodo diviso per il capitale impiegato (valore a inizio periodo più versamenti netti del periodo). Non tiene conto di quando sono arrivati i versamenti.',
                 value: 'Valore del portafoglio, liquidità e versamenti compresi. La linea tratteggiata è il capitale versato netto: la distanza tra le due linee è il guadagno o la perdita.'
             };
-            if (note) note.textContent = P.conPerf ? NOTE[mode] + ' Dati giornalieri di TradingView sull\'intero portafoglio, liquidità e piani di accumulo compresi.' : 'Valore del portafoglio, versamenti compresi.';
+            if (note) note.textContent = P.conPerf ? NOTE[mode] + ' Valori di fine giornata dell\'intero portafoglio a prezzi e cambio di mercato, liquidità e piani di accumulo compresi.' : 'Valore del portafoglio, versamenti compresi.';
         }
 
         // === STORICO DEL FAIR VALUE (fv_history.json, scritto dal calcolo serale) ===
@@ -4147,8 +4147,8 @@
             const prezzi = await prezziPortLive((pd.positions || []).map(sim).concat(FX));
             if (prezzi[FX]) portFxOggi = prezzi[FX].c;
             const fx = prezzi[FX] && snap.eurusd ? prezzi[FX].c / snap.eurusd : 1;
-            // le azioni in euro sono valutate al cambio fissato all'acquisto: si muove solo il prezzo; le obbligazioni in euro seguono il cambio del giorno
-            const fxPos = p => p.curr === 'EUR' && p.type === 'bond' ? fx : 1;
+            // valutazione a mercato: tutti i titoli in euro (azioni e obbligazioni) seguono il cambio del giorno
+            const fxPos = p => p.curr === 'EUR' ? fx : 1;
             // variazione di un titolo dalla fotografia: prezzo attuale su prezzo della fotografia (le chiusure vere della sera).
             // Così non conta a che ora o con che data è stata scritta la fotografia, né quante sedute sono passate.
             // Se il rapporto è fuori scala (unità diverse, per esempio pence e sterline) vale la regola per data: se la seduta
@@ -4159,7 +4159,7 @@
                 if (r > 0.8 && r < 1.25) return r;
                 return (q.t && q.c1 > 0 && giornoRoma(q.t) > snap.date) ? q.c / q.c1 : 1;
             };
-            // valore di adesso = totale TradingView della fotografia + variazione di ciascuna posizione da allora. Si somma
+            // valore di adesso = totale a mercato della fotografia + variazione di ciascuna posizione da allora. Si somma
             // solo la variazione (non i valori), così liquidità e arrotondamenti dei valori per posizione non spostano il totale
             let d = 0, ferme = 0;
             for (const p of pd.positions || []) {

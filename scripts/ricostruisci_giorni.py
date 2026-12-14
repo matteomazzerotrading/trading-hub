@@ -5,7 +5,7 @@ fatta a mercato aperto). Uso: python scripts/ricostruisci_giorni.py 2026-11-27 2
 Metodo: si parte dalla fotografia TradingView più recente (valore di ogni posizione) e si torna indietro con le
 chiusure di mercato (Yahoo). Per ogni giorno D il punto di riferimento è il primo punto successivo dello storico
 (valore V_N): V(D) = V_N − Σ valore_i(N) × (1 − prezzo_i(D) / prezzo_i(N)), con le obbligazioni in euro anche al
-cambio di quei giorni e le azioni in euro senza cambio (TradingView le conta al cambio fissato all'acquisto).
+cambio di quei giorni, come le azioni in euro (valutazione a mercato, come portfolio_online.py).
 Guadagno e rendimento del giorno seguono la stessa variazione. Funziona solo se tra D e la fotografia non ci sono
 operazioni (stesse quantità): altrimenti il giorno viene saltato.
 """
@@ -68,7 +68,7 @@ def main(giorni):
         t = p['ticker']
         pa, pb = prezzo(t, a), prezzo(t, b)
         r = pa / pb if pa and pb else 1.0
-        if p.get('type') == 'bond' and p.get('curr') == 'EUR':
+        if p.get('curr') == 'EUR':
             r *= cambio(a) / cambio(b)
         return r
 
