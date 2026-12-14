@@ -115,7 +115,12 @@ def main():
                 continue
             pr = ultimo(chiusure[t], g)
             if pr is None:
-                sys.exit(f'Manca il prezzo di {t} al {g}')
+                # nessuna chiusura ancora (serie che parte dopo l'acquisto): prezzo dell'ultima operazione fino a g
+                fatte = [o for o in ops if o['ticker'] == t and o['date'] <= g]
+                if not fatte:
+                    sys.exit(f'Manca il prezzo di {t} al {g}')
+                pr = fatte[-1]['price']
+                print(f'{t} al {g}: nessuna chiusura, prezzo dell\'operazione {pr}')
             o = next(o for o in ops if o['ticker'] == t)
             tot += q * pr * (cambio(g) if valuta(o) == 'EUR' else 1)
         return tot
