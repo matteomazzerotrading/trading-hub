@@ -98,4 +98,8 @@ def main(giorni):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    main(sys.argv[1:])
+    if sys.argv[1] == 'tutto':           # tutto lo storico a mercato: vedi ricostruisci_storico.py
+        import ricostruisci_storico
+        ricostruisci_storico.main()
+    else:
+        main(sys.argv[1:])
