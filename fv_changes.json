@@ -1,12 +1,47 @@
 {
- "aggiornato": "2026-12-15T16:07:57.474Z",
+ "aggiornato": "2026-12-15T21:46:00.183Z",
  "cambi": [
   {
    "data": "2026-12-15",
    "t": "MO",
    "nome": "Altria Group",
+   "da": "banda",
+   "a": "sotto"
+  },
+  {
+   "data": "2026-12-15",
+   "t": "TSCO",
+   "nome": "Tesco",
    "da": "sotto",
    "a": "banda"
+  },
+  {
+   "data": "2026-12-15",
+   "t": "ZTS",
+   "nome": "Zoetis",
+   "da": "banda",
+   "a": "sotto"
+  },
+  {
+   "data": "2026-12-15",
+   "t": "CLX",
+   "nome": "Clorox",
+   "da": "banda",
+   "a": "sotto"
+  },
+  {
+   "data": "2026-12-15",
+   "t": "ONON",
+   "nome": "On Holding",
+   "da": "premio_dubbio",
+   "a": "premio_sostenuto"
+  },
+  {
+   "data": "2026-12-15",
+   "t": "ETN",
+   "nome": "Eaton",
+   "da": "sopra",
+   "a": "premio_sostenuto"
   },
   {
    "data": "2026-12-15",
@@ -42,20 +77,6 @@
    "nome": "Illumina",
    "da": "premio_sostenuto",
    "a": "sopra"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "CLX",
-   "nome": "Clorox",
-   "da": "sotto",
-   "a": "banda"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "ONON",
-   "nome": "On Holding",
-   "da": "premio_sostenuto",
-   "a": "premio_dubbio"
   },
   {
    "data": "2026-12-14",
@@ -1006,141 +1027,64 @@
  "cambi_altri": [
   {
    "data": "2026-12-15",
-   "t": "A3M.MC",
-   "nome": "Atresmedia Corporacion de Medios de Comunicacion SA",
-   "da": "molto_sotto_declino",
-   "a": "banda"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "AGS.BR",
-   "nome": "ageas SA/NV",
-   "da": "sopra",
-   "a": "premio_sostenuto"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "AIN",
-   "nome": "Albany International Corp.",
-   "da": "premio_dubbio",
-   "a": "banda"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "ALMA.HE",
-   "nome": "Alma Media Oyj",
-   "da": "equa_declino",
-   "a": "banda"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "ASHM.L",
-   "nome": "Ashmore Group plc",
+   "t": "TOWN",
+   "nome": "TowneBank",
    "da": "banda",
-   "a": "equa_declino"
+   "a": "sotto"
   },
   {
    "data": "2026-12-15",
-   "t": "IRDM",
-   "nome": "Iridium Communications",
+   "t": "BRKR",
+   "nome": "Bruker",
    "da": "sotto",
    "a": "banda"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "KVYO",
-   "nome": "Klaviyo, Inc. Class A",
-   "da": "premio_dubbio",
-   "a": "equita"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "NGVT",
-   "nome": "Ingevity, Corp.",
-   "da": "banda",
-   "a": "sotto"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "OVV",
-   "nome": "Ovintiv",
-   "da": "banda",
-   "a": "sotto"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "SGHC",
-   "nome": "Super Group (SGHC) Limited",
-   "da": "equa_declino",
-   "a": "banda"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "VCT.PA",
-   "nome": "Vicat SA",
-   "da": "banda",
-   "a": "sotto"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "VID.MC",
-   "nome": "Vidrala SA",
-   "da": "sotto",
-   "a": "banda"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "CAF.MC",
-   "nome": "Construcciones y Auxiliar de Ferrocarriles, S.A.",
-   "da": "sotto",
-   "a": "banda"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "CAST.ST",
-   "nome": "Castellum AB",
-   "da": "banda",
-   "a": "sotto"
   },
   {
    "data": "2026-12-15",
    "t": "CATE.ST",
    "nome": "Catena AB",
+   "da": "sotto",
+   "a": "banda"
+  },
+  {
+   "data": "2026-12-15",
+   "t": "CHH",
+   "nome": "Choice Hotels",
    "da": "banda",
    "a": "sotto"
   },
   {
    "data": "2026-12-15",
-   "t": "CCC.L",
-   "nome": "Computacenter Plc",
-   "da": "sotto",
-   "a": "banda"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "CFG",
-   "nome": "Citizens Financial Group",
+   "t": "CNM",
+   "nome": "Core & Main",
    "da": "banda",
    "a": "sotto"
   },
   {
    "data": "2026-12-15",
-   "t": "CUBI",
-   "nome": "Customers Bancorp, Inc.",
-   "da": "sotto",
+   "t": "DKS",
+   "nome": "Dick's Sporting Goods",
+   "da": "banda",
+   "a": "sotto"
+  },
+  {
+   "data": "2026-12-15",
+   "t": "ENS",
+   "nome": "EnerSys",
+   "da": "premio_dubbio",
+   "a": "premio_sostenuto"
+  },
+  {
+   "data": "2026-12-15",
+   "t": "EPAC",
+   "nome": "Enerpac Tool Group",
+   "da": "sopra",
    "a": "banda"
   },
   {
    "data": "2026-12-15",
-   "t": "ESSITY-A.ST",
-   "nome": "Essity AB Class A",
-   "da": "sotto",
-   "a": "banda"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "FAN.L",
-   "nome": "Volution Group plc",
+   "t": "FBIN",
+   "nome": "Fortune Brands Innovations",
    "da": "banda",
    "a": "sotto"
   },
@@ -1148,22 +1092,15 @@
    "data": "2026-12-15",
    "t": "FRA.DE",
    "nome": "Fraport AG",
-   "da": "banda",
-   "a": "sotto"
+   "da": "sotto",
+   "a": "banda"
   },
   {
    "data": "2026-12-15",
    "t": "HOLN.SW",
    "nome": "Holcim Ltd",
-   "da": "banda",
-   "a": "equa_declino"
-  },
-  {
-   "data": "2026-12-15",
-   "t": "HPE",
-   "nome": "Hewlett Packard Enterprise",
-   "da": "premio_sostenuto",
-   "a": "premio_dubbio"
+   "da": "equa_declino",
+   "a": "banda"
   }
  ]
 }
