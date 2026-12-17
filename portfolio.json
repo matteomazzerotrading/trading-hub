@@ -1,41 +1,41 @@
 {
   "_comment": "Dati da TradingView — Directa Investments + Unicredit. Posizioni e allocazione aggiornate il 2026-11-19.",
-  "updated": "17 Dic 2026",
+  "updated": "18 Dic 2026",
   "summary": {
-    "total_value_usd": 15435.8,
-    "cash_usd": 132.67,
-    "unrealized_pl_usd": -1615.23,
-    "unrealized_pl_pct": -9.55,
+    "total_value_usd": 15427.09,
+    "cash_usd": 121.48,
+    "unrealized_pl_usd": -1612.75,
+    "unrealized_pl_pct": -9.53,
     "realized_pl_usd": 625.34,
     "dividends_usd": 165.73,
-    "total_pl_usd": -669.2,
-    "total_pl_pct": -3.82,
-    "annualized_return_pct": -2.52
+    "total_pl_usd": -677.91,
+    "total_pl_pct": -3.87,
+    "annualized_return_pct": -2.56
   },
   "periods": {
     "1M": {
-      "pl_usd": -510.15,
-      "pl_pct": -3.2
+      "pl_usd": -507.66,
+      "pl_pct": -3.19
     },
     "3M": {
-      "pl_usd": -415.27,
-      "pl_pct": -2.62
+      "pl_usd": -412.78,
+      "pl_pct": -2.6
     },
     "6M": {
-      "pl_usd": -728.33,
-      "pl_pct": -4.5
+      "pl_usd": -725.84,
+      "pl_pct": -4.49
     },
     "YTD": {
-      "pl_usd": -1002.2,
-      "pl_pct": -6.06
+      "pl_usd": -999.71,
+      "pl_pct": -6.05
     },
     "1Y": {
-      "pl_usd": -876.12,
-      "pl_pct": -5.32
+      "pl_usd": -873.63,
+      "pl_pct": -5.3
     },
     "ALL": {
-      "pl_usd": -669.2,
-      "pl_pct": -3.82
+      "pl_usd": -666.71,
+      "pl_pct": -3.8
     }
   },
   "history": [
@@ -488,17 +488,17 @@
     {"date": "2026-12-14", "value": 15498.27, "perf": -3.43, "pl": -606.73, "source": "tradingview"},
     {"date": "2026-12-15", "value": 15242.94, "perf": -5.03, "pl": -862.06, "source": "tradingview"},
     {"date": "2026-12-16", "value": 15230.07, "perf": -5.11, "pl": -874.93, "source": "tradingview"},
-    {"date": "2026-12-17", "value": 15435.8, "perf": -3.82, "pl": -669.2, "source": "tradingview"}
+    {"date": "2026-12-17", "value": 15427.09, "perf": -3.87, "pl": -677.91, "source": "tradingview"}
   ],
   "allocation": [
     {
       "label": "Azioni",
-      "value_usd": 11843.1,
+      "value_usd": 11844.85,
       "pct": 77.39
     },
     {
       "label": "Obbligazioni",
-      "value_usd": 2504.89,
+      "value_usd": 2505.62,
       "pct": 16.37
     },
     {
@@ -571,8 +571,8 @@
       "avg_price": 59.42,
       "curr": "EUR",
       "fx_buy": 1.15656,
-      "alloc_pct": 4.38,
-      "unrealized_pl": 121.05
+      "alloc_pct": 4.39,
+      "unrealized_pl": 121.44
     },
     {
       "ticker": "IT0005480980",
@@ -585,7 +585,7 @@
       "curr": "EUR",
       "fx_buy": 1.13284,
       "alloc_pct": 4.34,
-      "unrealized_pl": -4.44
+      "unrealized_pl": -4.06
     },
     {
       "ticker": "PFE",
@@ -622,7 +622,7 @@
       "curr": "EUR",
       "fx_buy": 1.17486,
       "alloc_pct": 3.96,
-      "unrealized_pl": -77.02
+      "unrealized_pl": -76.67
     },
     {
       "ticker": "PDD",
@@ -661,6 +661,19 @@
       "unrealized_pl": 23.98
     },
     {
+      "ticker": "SAP",
+      "name": "SAP SE",
+      "exchange": "XETR",
+      "type": "stock",
+      "class": "Azioni",
+      "qty": 3,
+      "avg_price": 166.4,
+      "curr": "EUR",
+      "fx_buy": 1.17312,
+      "alloc_pct": 3.86,
+      "unrealized_pl": 4.51
+    },
+    {
       "ticker": "BSX",
       "name": "Boston Scientific",
       "exchange": "NYSE",
@@ -671,19 +684,6 @@
       "curr": "USD",
       "alloc_pct": 3.85,
       "unrealized_pl": 23.01
-    },
-    {
-      "ticker": "SAP",
-      "name": "SAP SE",
-      "exchange": "XETR",
-      "type": "stock",
-      "class": "Azioni",
-      "qty": 3,
-      "avg_price": 166.4,
-      "curr": "EUR",
-      "fx_buy": 1.17312,
-      "alloc_pct": 3.85,
-      "unrealized_pl": 4.16
     },
     {
       "ticker": "US912810SZ21",
@@ -708,7 +708,7 @@
       "curr": "EUR",
       "fx_buy": 1.17312,
       "alloc_pct": 3.35,
-      "unrealized_pl": -117.35
+      "unrealized_pl": -117.06
     },
     {
       "ticker": "QCOM",
@@ -745,7 +745,7 @@
       "curr": "EUR",
       "fx_buy": 1.07811,
       "alloc_pct": 2.89,
-      "unrealized_pl": -31.98
+      "unrealized_pl": -31.72
     },
     {
       "ticker": "BLDR",
@@ -770,7 +770,7 @@
       "curr": "EUR",
       "fx_buy": 1.09643,
       "alloc_pct": 2.69,
-      "unrealized_pl": 41.4
+      "unrealized_pl": 41.63
     },
     {
       "ticker": "RACE",
@@ -783,7 +783,7 @@
       "curr": "EUR",
       "fx_buy": 1.16149,
       "alloc_pct": 2.55,
-      "unrealized_pl": -8.31
+      "unrealized_pl": -8.08
     },
     {
       "ticker": "CE",
@@ -884,56 +884,56 @@
   ],
   "snapshot": {
     "date": "2026-12-17",
-    "eurusd": 1.0723,
+    "eurusd": 1.07292,
     "summary": {
-      "total_value_usd": 15435.8,
-      "cash_usd": 132.67,
-      "unrealized_pl_usd": -1615.23,
-      "unrealized_pl_pct": -9.55,
+      "total_value_usd": 15427.09,
+      "cash_usd": 121.48,
+      "unrealized_pl_usd": -1612.75,
+      "unrealized_pl_pct": -9.53,
       "realized_pl_usd": 625.34,
       "dividends_usd": 165.73,
-      "total_pl_usd": -669.2,
-      "total_pl_pct": -3.82,
-      "annualized_return_pct": -2.52
+      "total_pl_usd": -677.91,
+      "total_pl_pct": -3.87,
+      "annualized_return_pct": -2.56
     },
     "periods": {
       "1M": {
-        "pl_usd": -510.15,
-        "pl_pct": -3.2
+        "pl_usd": -507.66,
+        "pl_pct": -3.19
       },
       "3M": {
-        "pl_usd": -415.27,
-        "pl_pct": -2.62
+        "pl_usd": -412.78,
+        "pl_pct": -2.6
       },
       "6M": {
-        "pl_usd": -728.33,
-        "pl_pct": -4.5
+        "pl_usd": -725.84,
+        "pl_pct": -4.49
       },
       "YTD": {
-        "pl_usd": -1002.2,
-        "pl_pct": -6.06
+        "pl_usd": -999.71,
+        "pl_pct": -6.05
       },
       "1Y": {
-        "pl_usd": -876.12,
-        "pl_pct": -5.32
+        "pl_usd": -873.63,
+        "pl_pct": -5.3
       },
       "ALL": {
-        "pl_usd": -669.2,
-        "pl_pct": -3.82
+        "pl_usd": -666.71,
+        "pl_pct": -3.8
       }
     },
     "unrealized_base": 16918.3547468,
     "tradingview": {
       "summary": {
-        "total_value_usd": 15326.45,
-        "cash_usd": 132.67,
-        "unrealized_pl_usd": -1403.9,
-        "unrealized_pl_pct": -8.39,
+        "total_value_usd": 15315.25,
+        "cash_usd": 121.48,
+        "unrealized_pl_usd": -1415.09,
+        "unrealized_pl_pct": -8.46,
         "realized_pl_usd": 625.34,
         "dividends_usd": 165.73,
-        "total_pl_usd": -778.55,
-        "total_pl_pct": -4.5,
-        "annualized_return_pct": -2.52
+        "total_pl_usd": -789.75,
+        "total_pl_pct": -4.57,
+        "annualized_return_pct": -2.56
       },
       "periods": {
         "1M": {
@@ -989,14 +989,14 @@
       },
       "DIA": {
         "price": 78.2,
-        "value_usd": 670.83,
-        "unrealized_pl": 121.05,
+        "value_usd": 671.22,
+        "unrealized_pl": 121.44,
         "qty": 8
       },
       "IT0005480980": {
         "price": 61.98,
-        "value_usd": 664.61,
-        "unrealized_pl": -4.44,
+        "value_usd": 665.0,
+        "unrealized_pl": -4.06,
         "qty": 10
       },
       "PFE": {
@@ -1013,8 +1013,8 @@
       },
       "IT0005425233": {
         "price": 56.54,
-        "value_usd": 606.28,
-        "unrealized_pl": -77.02,
+        "value_usd": 606.63,
+        "unrealized_pl": -76.67,
         "qty": 10
       },
       "PDD": {
@@ -1035,17 +1035,17 @@
         "unrealized_pl": 23.98,
         "qty": 22
       },
+      "SAP": {
+        "price": 183.34,
+        "value_usd": 590.13,
+        "unrealized_pl": 4.51,
+        "qty": 3
+      },
       "BSX": {
         "price": 45.34,
         "value_usd": 589.42,
         "unrealized_pl": 23.01,
         "qty": 13
-      },
-      "SAP": {
-        "price": 183.34,
-        "value_usd": 589.79,
-        "unrealized_pl": 4.16,
-        "qty": 3
       },
       "US912810SZ21": {
         "price": 53.42,
@@ -1055,8 +1055,8 @@
       },
       "EL": {
         "price": 159.35,
-        "value_usd": 512.61,
-        "unrealized_pl": -117.35,
+        "value_usd": 512.91,
+        "unrealized_pl": -117.06,
         "qty": 3
       },
       "QCOM": {
@@ -1073,8 +1073,8 @@
       },
       "TEP": {
         "price": 58.94,
-        "value_usd": 442.41,
-        "unrealized_pl": -31.98,
+        "value_usd": 442.67,
+        "unrealized_pl": -31.72,
         "qty": 7
       },
       "BLDR": {
@@ -1085,14 +1085,14 @@
       },
       "AMP": {
         "price": 12.79,
-        "value_usd": 411.44,
-        "unrealized_pl": 41.4,
+        "value_usd": 411.68,
+        "unrealized_pl": 41.63,
         "qty": 30
       },
       "RACE": {
         "price": 363.35,
-        "value_usd": 389.62,
-        "unrealized_pl": -8.31,
+        "value_usd": 389.85,
+        "unrealized_pl": -8.08,
         "qty": 1
       },
       "CE": {
