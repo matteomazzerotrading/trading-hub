@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Trading Hub come app: movimento e superfici in stile One UI (Samsung).
+   Caricato dopo tema.css. Sul telefono e sui tablet (tocco o schermo fino a 900 px):
+   titolo grande che si ritira nella barra in alto, barra in basso con indicatore a pillola,
+   transizioni tra le schede lungo un asse, scheda del titolo come foglio dal basso,
+   risposta alla pressione e superfici più leggere per uno scorrimento fluido.
+   ========================================================================== */
+:root {
+    --oui: cubic-bezier(.22, .25, 0, 1);          /* curva standard di One UI */
+    --oui-esce: cubic-bezier(.4, 0, 1, 1);
+    --oui-molla: cubic-bezier(.3, 1.3, .5, 1);     /* leggero rimbalzo per indicatori e pillole */
+    --r-xl: 26px; --r-l: 20px; --r-m: 14px;
+}
+html { -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, .vista-testa h1 { text-wrap: balance; }
+p, .q-nota, .sch-sub { text-wrap: pretty; }
+
+/* ---------- transizioni tra le viste: dissolvenza lungo l'asse della barra in basso ---------- */
+::view-transition-old(root) { animation: ouiEsce 150ms var(--oui-esce) both; }
+::view-transition-new(root) { animation: ouiEntra 380ms var(--oui) both; }
+html[data-dir="avanti"]::view-transition-old(root) { animation-name: ouiEsceSx; }
+html[data-dir="avanti"]::view-transition-new(root) { animation-name: ouiEntraDx; }
+html[data-dir="indietro"]::view-transition-old(root) { animation-name: ouiEsceDx; }
+html[data-dir="indietro"]::view-transition-new(root) { animation-name: ouiEntraSx; }
+@keyframes ouiEsce { to { opacity: 0; transform: scale(.985); } }
+@keyframes ouiEntra { from { opacity: 0; transform: scale(.985) translateY(10px); } }
+@keyframes ouiEsceSx { to { opacity: 0; transform: translateX(-28px); } }
+@keyframes ouiEsceDx { to { opacity: 0; transform: translateX(28px); } }
+@keyframes ouiEntraDx { from { opacity: 0; transform: translateX(36px); } }
+@keyframes ouiEntraSx { from { opacity: 0; transform: translateX(-36px); } }
+
+/* ---------- superfici: i riquadri non tengono uno strato grafico ciascuno ---------- */
+.card { will-change: auto; }
+.nav-titolo { display: none; }
+
+/* ==========================================================================
+   Telefono e tablet
+   ========================================================================== */
+@media (hover: none), (max-width: 900px) {
+    /* --- scorrimento leggero: niente sfocature sotto ai riquadri, niente sfondo da ricalcolare --- */
+    .sfondo i { filter: none; will-change: auto; transition: none; transform: none !important; }
+    .grana { display: none; }
+    .card, .pensiero-card, .kpi-card, .tbo-tg-riga .tbo-telegram, .pac-piano {
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    .card:not(.piatta) {
+        background-image: linear-gradient(180deg, rgba(27, 44, 63, .94), rgba(16, 28, 41, .94));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 10px 26px -16px rgba(0, 0, 0, .7); }
+    .indice { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgb(11, 21, 32); }
+    .container:not(.oggi):not(.primo-in-vista) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+    .screener-table-wrap, .scorri-x, .indice, .cmdk-lista, .cassetto-corpo { overscroll-behavior-x: contain; }
+
+    /* --- forme più morbide, come le schede di One UI --- */
+    .card { border-radius: var(--r-xl); }
+    .scheda { border-radius: var(--r-xl) !important; }
+    .pac-piano, .tbo-tg-riga .tbo-telegram, .avviso-segnali { border-radius: var(--r-l); }
+    .schede-mobile tbody tr { border-radius: var(--r-l); }
+    .screener-filter-btn, .perf-period-btn, .sch-btn { min-height: 40px; }
+
+    /* --- barra in alto: piena, con filetto solo quando la pagina scorre --- */
+    .navbar { height: 58px; background: rgb(11, 21, 32); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: transparent; transition: border-color 200ms, background-color 200ms; }
+    body.scorso .navbar { border-bottom-color: var(--border-glass); background: rgb(13, 24, 36); }
+    .navbar-logo { position: relative; min-width: 0; }
+    .navbar-logo > span:not(.nav-titolo) { transition: opacity 220ms var(--oui), transform 320ms var(--oui); }
+    .nav-titolo { display: block; position: absolute; left: 42px; top: 50%; max-width: calc(100vw - 170px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        font-family: var(--f-display); font-weight: 700; font-size: 1.12rem; letter-spacing: -0.01em; color: #F4F6F9;
+        opacity: 0; transform: translateY(calc(-50% + 10px)); transition: opacity 220ms var(--oui), transform 320ms var(--oui); pointer-events: none; }
+    body.titolo-in-barra .navbar-logo > span:not(.nav-titolo) { opacity: 0; transform: translateY(-10px); }
+    body.titolo-in-barra .nav-titolo { opacity: 1; transform: translateY(-50%); }
+
+    /* --- titolo grande della vista: spazio in alto per leggere, contenuto più in basso per toccare --- */
+    .vista-testa { min-height: 24vh; display: flex; flex-direction: column; justify-content: flex-end; margin: 0 auto 22px; padding-top: 18px; }
+    .vista-testa h1 { font-size: 2.45em; line-height: 1.02; }
+    .vista-testa p { font-size: 1rem; line-height: 1.5; }
+
+    /* --- barra in basso: pillola dietro l'icona attiva che scivola da una voce all'altra --- */
+    .tabbar { padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: rgba(13, 24, 36, .94); border-top: 1px solid rgba(148, 178, 209, .1);
+        box-shadow: 0 -10px 30px -18px rgba(0, 0, 0, .8); user-select: none; -webkit-user-select: none; }
+    .tabbar a { min-height: 58px; gap: 4px; font-size: 11.5px; font-weight: 500; color: #8FA0B2; transition: color 200ms var(--oui); }
+    .tabbar a.active { color: #F2F5F8; font-weight: 600; }
+    .tabbar a.active::before { display: none; }
+    .tabbar a svg { position: relative; z-index: 1; transition: transform 360ms var(--oui-molla); }
+    .tabbar a.active svg { transform: none; color: var(--accent-2); }
+    .tabbar a.active svg :is(path, rect, circle, polyline) { fill: currentColor; fill-opacity: .16; }
+    .tabbar a:active svg { transform: scale(.86); transition-duration: 120ms; }
+    .tab-pill { position: absolute; z-index: 0; top: 10px; left: 0; width: 60px; height: 32px; border-radius: 16px; pointer-events: none;
+        background: rgba(217, 174, 87, .17); box-shadow: inset 0 0 0 1px rgba(217, 174, 87, .22);
+        transform: translateX(var(--tx, 0px)); transition: transform 420ms var(--oui-molla), opacity 200ms; opacity: 0; }
+    .tab-pill.pronta { opacity: 1; }
+    .tabbar a::after { content: ""; position: absolute; top: 4px; left: 50%; width: 60px; height: 32px; margin-left: -30px; border-radius: 16px; background: rgba(255, 255, 255, .07); opacity: 0; transform: scale(.7); transition: opacity 160ms, transform 260ms var(--oui); pointer-events: none; }
+    .tabbar a:active::after { opacity: 1; transform: none; }
+
+    /* --- risposta alla pressione: le superfici toccate si abbassano appena --- */
+    .tessera, .mkt-card, .schede-mobile tbody tr, .pac-piano, .tbo-tg-riga .tbo-telegram, .segnali-lista tbody tr, .faq-question,
+    .sch-btn, .screener-filter-btn, .perf-period-btn, .oggi-periodi button, .indice a, .cmdk-voce, .nav-cerca, .nav-hamburger, .cassetto-chiudi, .div-box > summary {
+        transition: transform 220ms var(--oui), background-color 180ms, border-color 180ms, color 180ms; }
+    .tessera:active, .mkt-card:active, .schede-mobile tbody tr:active, .pac-piano:active, .tbo-tg-riga .tbo-telegram:active { transform: scale(.97); transition-duration: 110ms; }
+    .sch-btn:active, .screener-filter-btn:active, .perf-period-btn:active, .indice a:active, .nav-cerca:active, .nav-hamburger:active, .cassetto-chiudi:active { transform: scale(.94); transition-duration: 110ms; }
+    .segnali-lista tbody tr:active, .cmdk-voce:active, .div-box > summary:active, .faq-question:active { background-color: rgba(255, 255, 255, .05); }
+    /* sul tocco gli effetti pensati per il mouse restano fermi */
+    .mkt-card:hover, .tbo-tg-riga .tbo-telegram:hover, .btn-primary:hover, .fv-search-btn:hover { transform: none; }
+    .tessera:hover::after { width: 0; }
+    .tessera:hover svg, .segnali-lista tbody tr:hover .vai { transform: none; }
+    .segnali-lista tbody tr:hover, .screener-table tbody tr:hover, .pers-table tbody tr:hover { background: none; }
+
+    /* --- ricerca a tutto schermo, che sale dal basso --- */
+    .cmdk { padding: 0; align-items: stretch; }
+    .cmdk-box { width: 100%; height: 100dvh; border-radius: 0; border: 0; display: flex; flex-direction: column; animation: cmdkSu 380ms var(--oui) both; }
+    .cmdk-lista { flex: 1; max-height: none; }
+    .cmdk-piede { display: none; }
+    .cmdk-campo { padding-top: env(safe-area-inset-top); }
+    @keyframes cmdkSu { from { transform: translateY(40px); opacity: 0; } }
+
+    /* --- avvisi: pillola in basso al centro --- */
+    #toast-container { left: 16px; right: 16px; align-items: center; }
+    .toast { border-radius: 999px; }
+}
+
+/* ---------- scheda del titolo: foglio che sale dal basso, da trascinare giù per chiudere ---------- */
+@media (max-width: 700px) {
+    .cassetto { inset: auto 0 0 0; width: 100vw; height: 94dvh; border: 0; border-top: 1px solid var(--border-forte); border-radius: var(--r-xl) var(--r-xl) 0 0;
+        box-shadow: 0 -24px 60px -20px rgba(0, 0, 0, .8); overflow: hidden; transform: translateY(var(--trascina, 0px)); }
+    .cassetto[open] { animation: foglioSu 440ms var(--oui) backwards; }   /* senza effetto dopo la fine: il trascinamento muove lo stile */
+    .cassetto.chiude { animation: foglioGiu 240ms var(--oui-esce) both; }
+    .cassetto.libero { transition: transform 320ms var(--oui); }
+    .cassetto::backdrop { background: rgba(3, 7, 11, .6); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .cassetto.chiude::backdrop { animation: sfondoVia 240ms ease both; }
+    .cassetto-testa { position: relative; padding: 22px 16px 12px; border-bottom: 0; touch-action: none; cursor: grab; }
+    .cassetto-testa::before { content: ""; position: absolute; top: 9px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: rgba(233, 238, 243, .28); }
+    .cassetto-corpo { padding-top: 4px; }
+    @keyframes foglioSu { from { transform: translateY(100%); } }
+    @keyframes foglioGiu { from { transform: translateY(var(--trascina, 0px)); } to { transform: translateY(100%); } }
+    @keyframes sfondoVia { to { opacity: 0; } }
+}
+
+/* ---------- filetti sottili sugli schermi ad alta densità ---------- */
+@media (min-resolution: 2dppx) and (max-width: 900px) {
+    .tabbar { border-top-width: .5px; }
+    body.scorso .navbar { border-bottom-width: .5px; }
+}
+
+/* ---------- titolo grande che sfuma mentre si scorre (solo dove il browser lo calcola da sé) ---------- */
+@supports (animation-timeline: view()) {
+    @media (hover: none), (max-width: 900px) {
+        .vista-testa > * { animation: testaVia linear both; animation-timeline: view(); animation-range: exit 10% exit 90%; }
+        @keyframes testaVia { to { opacity: 0; transform: translateY(-12px) scale(.97); } }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+    .vista-testa > * { animation: none !important; }
+    .tab-pill { transition: none; }
+}

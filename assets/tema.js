@@ -94,7 +94,7 @@
     }
     function mostra(v, o = {}) {
         if (!VISTE[v]) v = 'oggi';
-        const vai = () => { if (o.el) { if (o.el.tagName === 'DETAILS') o.el.open = true; scrollTo(0, Math.max(0, o.el.getBoundingClientRect().top + scrollY - 84)); } else if (!o.resta) scrollTo(0, 0); };
+        const vai = () => { if (o.el) { if (o.el.tagName === 'DETAILS') o.el.open = true; scrollTo(0, Math.max(0, o.el.getBoundingClientRect().top + scrollY - 84)); } else if (!o.resta) scrollTo(0, typeof window.posizioneVista === 'function' ? window.posizioneVista(v) : 0); };
         if (v === vistaOra) { vai(); return; }
         const cambia = () => { applica(v); vai(); };
         if (o.subito || calmo() || !vistaOra) { cambia(); return; }
