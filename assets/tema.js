@@ -242,7 +242,7 @@
     });
 
     // ---------------------------------------------------------------- OGGI: il valore del portafoglio
-    const PERIODI = [['1M', '1 mese', 1], ['3M', '3 mesi', 3], ['YTD', "Dall'anno", 0], ['1A', '1 anno', 12], ['ALL', 'Tutto', -1]];
+    const PERIODI = [['1M', '1 mese', 1], ['3M', '3 mesi', 3], ['YTD', 'YTD', 0], ['1A', '1 anno', 12], ['ALL', 'Tutto', -1]];
     let periodo = '1M';
     try { const p = localStorage.getItem('mm_oggi_periodo'); if (PERIODI.some(x => x[0] === p)) periodo = p; } catch (e) {}
     const N = 140;                      // punti della linea, ricampionati, per animare il passaggio da un periodo all'altro
@@ -347,7 +347,7 @@
         const def = PERIODI.find(x => x[0] === periodo), vP = def[0] === 'ALL' && ult.perf != null ? { pct: ult.perf } : variazione(ini, ult);
         testoVariazione(pen, ult, `dal ${giorno(pen.d)}`);
         const el = $('#oggi-var');
-        if (el && vP.pct != null) el.insertAdjacentHTML('beforeend', `<span class="quando">${def[0] === 'ALL' ? "dall'inizio" : def[1].toLowerCase()}: <strong class="${vP.pct >= 0 ? 'pos' : 'neg'}" style="font-weight:600">${pcs(vP.pct)}</strong></span>`);
+        if (el && vP.pct != null) el.insertAdjacentHTML('beforeend', `<span class="quando">${def[0] === 'ALL' ? "dall'inizio" : def[0] === 'YTD' ? 'da inizio anno' : def[1].toLowerCase()}: <strong class="${vP.pct >= 0 ? 'pos' : 'neg'}" style="font-weight:600">${pcs(vP.pct)}</strong></span>`);
         animaValore(ult.v, primaVolta ? 1300 : 600);
         posPunto(sub.length - 1);
         const ax = $('#oggi-assi'); if (ax) ax.innerHTML = `<span>${escH(giorno(ini.d, { day: 'numeric', month: 'short', year: periodo === 'ALL' || periodo === '1A' ? 'numeric' : undefined }))}</span><span>${ult.live ? 'adesso' : escH(giorno(ult.d, { day: 'numeric', month: 'short' }))}</span>`;
@@ -573,6 +573,13 @@
         });
         const vis = $$('a:not([hidden])', nav); if (!att) att = vis[0];
         vis.forEach(a => a.classList.toggle('attiva', a === att));
+        // la voce attiva resta in vista nella riga che scorre di lato
+        if (att && att !== nav._att) {
+            nav._att = att;
+            const l = att.offsetLeft, r = l + att.offsetWidth;
+            if (l < nav.scrollLeft + 8 || r > nav.scrollLeft + nav.clientWidth - 8)
+                nav.scrollTo({ left: Math.max(0, l - (nav.clientWidth - att.offsetWidth) / 2), behavior: calmo() ? 'auto' : 'smooth' });
+        }
     }
 
     // ---------------------------------------------------------------- avanzamento della lettura, sotto la barra in alto

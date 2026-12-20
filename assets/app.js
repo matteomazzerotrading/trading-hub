@@ -151,8 +151,35 @@
         dlg.addEventListener('touchcancel', fine);
     }
 
+    // ------------------------------------------------------------ selettori a segmenti con pillola che scivola
+    const SEG = ['#perf-mode-btns', '#perf-period-btns', '#bench-idx-btns', '#bench-per-btns', '#diario-filtri'];
+    function segPill(g) {
+        let p = g.querySelector(':scope > .seg-pill');
+        if (!p) { p = document.createElement('span'); p.className = 'seg-pill'; p.setAttribute('aria-hidden', 'true'); g.prepend(p); }
+        const a = g.querySelector(':scope > .active');
+        if (!a || !g.offsetWidth || getComputedStyle(g).position !== 'relative') { p.classList.remove('pronta'); p.style.opacity = '0'; g.classList.remove('seg-viva'); return; }
+        p.style.width = a.offsetWidth + 'px'; p.style.transform = `translateX(${a.offsetLeft}px)`; p.style.opacity = '1';
+        g.classList.add('seg-viva');
+        if (!p.classList.contains('pronta')) requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('pronta')));
+        // la scelta resta visibile se la riga scorre di lato
+        const l = a.offsetLeft, r = l + a.offsetWidth;
+        if (l < g.scrollLeft || r > g.scrollLeft + g.clientWidth) g.scrollTo({ left: Math.max(0, l - 24), behavior: 'smooth' });
+    }
+    function preparaSeg() {
+        SEG.forEach(q => {
+            const g = $(q); if (!g || g.dataset.seg) return;
+            g.dataset.seg = '1'; g.classList.add('seg');
+            const ok = rr => rr.some(r => r.type === 'attributes' ? r.target.classList.contains('perf-period-btn')
+                : [...r.addedNodes, ...r.removedNodes].some(n => !(n.classList && n.classList.contains('seg-pill'))));
+            new MutationObserver(rr => { if (ok(rr)) segPill(g); }).observe(g, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+            if (window.ResizeObserver) new ResizeObserver(() => segPill(g)).observe(g);
+            g.addEventListener('click', e => { if (e.target.closest('.perf-period-btn')) vibra(5); });
+            segPill(g);
+        });
+    }
+
     // ------------------------------------------------------------ avvio
-    const avvia = () => { muoviPill(); aggiornaScorrimento(); };
+    const avvia = () => { muoviPill(); aggiornaScorrimento(); preparaSeg(); $$('.seg').forEach(segPill); };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(avvia);
     window.addEventListener('load', avvia);
     avvia();
