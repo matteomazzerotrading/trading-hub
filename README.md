@@ -7,7 +7,7 @@ Sito personale di **Matteo Mazzero**: il mio portafoglio reale, il fair value di
 
 ## Cosa c'è sul sito
 
-* **Editoriale:** l'ultimo video del canale e il pensiero della settimana, con l'archivio dei precedenti.
+* **Editoriale:** l'ultimo video del canale e "Il punto sui mercati", un riassunto automatico delle notizie aggiornato più volte al giorno, con le mie operazioni degli ultimi 14 giorni.
 * **Il mio portafoglio:** posizioni reali, allocazione e andamento.
 * **Fair value e screener:** per ogni titolo fair value pavimento, banda, fair value di mercato e storico, potenziale ed esito del modello. I valori sono calcolati con il mio indicatore "FAIR VALUE (dati realizzati)" di TradingView; la spiegazione è nel Glossario del sito.
 * **Una pagina per titolo:** cartella `titoli/`, pensata per i motori di ricerca.
@@ -21,8 +21,7 @@ Sito personale di **Matteo Mazzero**: il mio portafoglio reale, il fair value di
 | Fair value, pagine dei titoli, sitemap | `data.json`, `titoli/`, `sitemap.xml` | Ogni sera dei giorni di borsa (workflow *Compute Fair Value*) |
 | Prezzi salvati | `data.json` | Ogni 2 ore nei giorni di borsa (workflow *Update Prices*) |
 | Ultimo video | `latest_video.json` | Ogni 6 ore (workflow *Update YouTube*) |
-| Pensiero della settimana | `pensiero.json` | A mano: basta modificare testo e data |
-| Archivio dei pensieri | `pensieri.json` | Da solo, quando cambia `pensiero.json` (workflow *Archivia Pensiero*) |
+| Il punto sui mercati | `riassunto.json` | Da solo, più volte al giorno nei giorni di Borsa (task programmato di Claude con le notizie pubbliche) |
 | Portafoglio | `portfolio.json` | Ogni sera dei giorni di borsa, con `scripts/portfolio_online.py`; `history` è lo storico giornaliero (valore, rendimento %, profitto) |
 | Pattern Scanner | `patterns.json`, `patterns_detail.json` | Ogni sera dei giorni di borsa (workflow *Compute Patterns*) |
 | Storico del fair value | `fv_history.json` | Con i fair value: ricalcolo a ogni fine trimestre degli ultimi 6 anni (`scripts/fv_history.mjs`) |

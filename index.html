@@ -524,7 +524,7 @@
         .pensiero-text { flex: 1; font-size: 1.0em; line-height: 1.75; color: #d0d0d0; font-style: italic; white-space: pre-wrap; word-break: break-word; }
         .pensiero-week { font-size:0.82rem; color: var(--text-muted); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-glass); }
     </style>
-    <link rel="stylesheet" href="assets/tema.css?v=8">
+    <link rel="stylesheet" href="assets/tema.css?v=9">
     <link rel="stylesheet" href="assets/app.css?v=2">
 </head>
 <body>
@@ -702,24 +702,26 @@
                 <div id="yt-meta" class="yt-meta"></div>
             </div>
 
-            <!-- Pensiero della settimana -->
+            <!-- Il punto sui mercati: riassunto automatico delle notizie (riassunto.json, scritto più volte al giorno da un task programmato) -->
             <div>
-                <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Il mio pensiero della settimana</div>
-                <div class="pensiero-card">
-                    <div class="pensiero-author">
-                        <div class="pensiero-avatar">MM</div>
-                        <div class="pensiero-byline">
-                            <strong>Matteo Mazzero</strong>
-                            Appassionato di finanza · Investitore
-                        </div>
+                <div class="riass-etichetta"><span>Il punto sui mercati</span><span id="riass-quando"></span></div>
+                <div class="pensiero-card riass-card" id="riass-card" aria-live="polite">
+                    <div class="riass-testa">
+                        <span class="riass-momento" id="riass-momento">Notizie del giorno</span>
+                        <span class="riass-auto">Riassunto automatico</span>
                     </div>
-                    <!-- PENSIERO: il testo viene caricato da pensiero.json nel repo GitHub (modifica quel file) -->
-                    <div class="pensiero-text" id="pensiero-text">Caricamento...</div>
-                    <div class="pensiero-week" id="pensiero-week"></div>
+                    <h3 class="riass-titolo" id="riass-titolo">Carico il riassunto…</h3>
+                    <p class="riass-testo" id="riass-testo"></p>
+                    <ul class="riass-notizie" id="riass-notizie"></ul>
+                    <div class="riass-mie" id="riass-mie" hidden>
+                        <div class="riass-sotto">Le mie ultime operazioni</div>
+                        <div id="riass-mie-lista"></div>
+                    </div>
+                    <div class="riass-piede">Scritto da un'intelligenza artificiale (Claude) a partire da notizie pubbliche, con i link alle fonti, e aggiornato più volte al giorno. Racconta cosa succede sui mercati: non è un consiglio d'investimento.</div>
                 </div>
-                <details class="pensieri-archivio" id="pensieri-archivio" style="display:none;">
-                    <summary>Pensieri precedenti</summary>
-                    <div id="pensieri-lista"></div>
+                <details class="pensieri-archivio" id="riass-archivio" style="display:none;">
+                    <summary>I giorni precedenti</summary>
+                    <div id="riass-archivio-lista"></div>
                 </details>
             </div>
 
@@ -4389,56 +4391,76 @@
             document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); cb(); } catch(e) {} document.body.removeChild(ta);
         }
 
-        // === PENSIERO DELLA SETTIMANA — letto da pensiero.json su GitHub (uguale su tutti i dispositivi) ===
-        async function loadPensiero() {
-            const el = document.getElementById('pensiero-text');
-            const weekEl = document.getElementById('pensiero-week');
-            try {
-                const r = await fetch(DATA_BASE + 'pensiero.json?v=' + Date.now(), { cache: 'no-store' });
-                if (!r.ok) throw new Error('HTTP ' + r.status);
-                const p = await r.json();
-                if (p.testo && el) el.textContent = String(p.testo).trim();
-                if (p.data && weekEl) {
-                    const d = new Date(p.data + 'T12:00:00');
-                    if (!isNaN(d)) weekEl.innerText = 'Pubblicato il ' + d.toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'});
-                }
-            } catch(e) {
-                // Fallback: resta il testo scritto in index.html
-                if (el) el.textContent = el.textContent.trim();
-            }
-            // Archivio: pensieri.json viene aggiornato da solo ogni volta che cambia pensiero.json
-            try {
-                const r = await fetch(DATA_BASE + 'pensieri.json?v=' + Date.now(), { cache: 'no-store' });
-                if (!r.ok) return;
-                const corrente = el ? el.textContent.trim() : '';
-                const vecchi = ((await r.json()).pensieri || []).filter(x => x.testo && String(x.testo).trim() !== corrente);
-                if (!vecchi.length) return;
-                const lista = document.getElementById('pensieri-lista');
-                lista.innerHTML = '';
-                vecchi.slice(0, 30).forEach(x => {
-                    const d = new Date(x.data + 'T12:00:00');
-                    const box = document.createElement('div'); box.className = 'pensiero-vecchio';
-                    const dt = document.createElement('span'); dt.className = 'data';
-                    dt.textContent = isNaN(d) ? '' : d.toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'});
-                    box.appendChild(dt); box.appendChild(document.createTextNode(String(x.testo).trim()));
-                    lista.appendChild(box);
-                });
-                document.getElementById('pensieri-archivio').style.display = '';
-            } catch(e) {}
+        // === IL PUNTO SUI MERCATI: riassunto automatico delle notizie (riassunto.json) e mie operazioni recenti ===
+        // Il testo lo scrive più volte al giorno un task programmato (Claude) con le notizie pubbliche e i link alle fonti;
+        // le operazioni degli ultimi 14 giorni le prende il sito da portfolio.json, così sono sempre quelle vere.
+        const riassData = iso => new Date(iso + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+        function riassQuando(iso) {
+            const d = new Date(iso); if (isNaN(d)) return '';
+            const ora = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
+            const g = x => x.toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+            const oggi = new Date(), ieri = new Date(Date.now() - 864e5);
+            if (g(d) === g(oggi)) return 'aggiornato oggi alle ' + ora;
+            if (g(d) === g(ieri)) return 'aggiornato ieri alle ' + ora;
+            return 'aggiornato ' + d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Rome' }) + ' alle ' + ora;
         }
-
-        // === DATA PENSIERO AUTOMATICA ===
-        function initPensieroWeek() {
+        async function loadRiassunto() {
+            const $r = id => document.getElementById(id);
+            let R = null;
             try {
-                const now = new Date();
-                const day = now.getDay(); // 0=dom, 1=lun...
-                const diffToMonday = (day === 0) ? -6 : 1 - day;
-                const monday = new Date(now);
-                monday.setDate(now.getDate() + diffToMonday);
-                const weekStr = 'Settimana del ' + monday.toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'});
-                const el = document.getElementById('pensiero-week');
-                if (el) el.innerText = weekStr;
-            } catch(e) {}
+                const r = await fetch(DATA_BASE + 'riassunto.json?v=' + Date.now(), { cache: 'no-store' });
+                if (r.ok) R = await r.json();
+            } catch (e) {}
+            if (R && R.titolo) {
+                $r('riass-titolo').textContent = R.titolo;
+                $r('riass-testo').textContent = R.testo || '';
+                if (R.momento) $r('riass-momento').textContent = R.momento;
+                $r('riass-quando').textContent = R.aggiornato ? riassQuando(R.aggiornato) : '';
+                const lista = $r('riass-notizie'); lista.innerHTML = '';
+                (R.notizie || []).slice(0, 7).forEach(n => {
+                    const li = document.createElement('li');
+                    li.appendChild(document.createTextNode(String(n.testo || '').trim() + ' '));
+                    (n.fonti || (n.url ? [{ nome: n.fonte, url: n.url }] : [])).slice(0, 2).forEach(f => {
+                        if (!/^https:\/\//.test(f.url || '')) return;
+                        const a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
+                        a.className = 'riass-fonte'; a.textContent = f.nome || new URL(f.url).hostname.replace(/^www\./, '');
+                        li.appendChild(a);
+                    });
+                    lista.appendChild(li);
+                });
+                const vecchi = (R.storico || []).filter(x => x && x.titolo).slice(0, 10);
+                if (vecchi.length) {
+                    $r('riass-archivio-lista').innerHTML = vecchi.map(x => `<div class="pensiero-vecchio"><span class="data">${esc(x.data ? new Date(x.data + 'T12:00:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }) : '')}${x.momento ? ' · ' + esc(x.momento) : ''}</span><strong style="color:#fff;">${esc(x.titolo)}</strong>\n${esc(x.testo || '')}</div>`).join('');
+                    $r('riass-archivio').style.display = '';
+                }
+            } else {
+                $r('riass-titolo').textContent = 'Il primo riassunto della giornata arriva a breve.';
+            }
+            // operazioni degli ultimi 14 giorni (stesso titolo, lato e giorno = una riga sola)
+            for (let i = 0; i < 40 && !portfolioData; i++) await new Promise(r => setTimeout(r, 250));
+            if (!portfolioData) return;
+            const da = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10), gruppi = new Map();
+            for (const o of (portfolioData.operazioni || [])) {
+                if (!o.date || o.date < da || !(o.qty > 0)) continue;
+                const k = o.date + '|' + o.ticker + '|' + o.side, g = gruppi.get(k) || { ...o, qty: 0, tot: 0 };
+                g.qty += o.qty; g.tot += o.qty * (o.price || 0); gruppi.set(k, g);
+            }
+            const ops = [...gruppi.values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+            if (!ops.length) return;
+            const pos = t => (portfolioData.positions || []).find(p => p.ticker === t);
+            const note = (R && R.operazioni) || {};
+            const giorni = iso => { const n = Math.round((new Date(new Date().toISOString().slice(0, 10)) - new Date(iso)) / 864e5); return n <= 0 ? 'oggi' : n === 1 ? 'ieri' : n + ' giorni fa'; };
+            $r('riass-mie-lista').innerHTML = ops.map(o => {
+                const p = pos(o.ticker), bond = p && p.type === 'bond', nome = (p && p.name) || o.ticker;
+                const pr = o.qty ? o.tot / o.qty : 0, val = o.curr === 'EUR' ? ' €' : o.curr ? ' $' : '';
+                const qta = bond ? `nominale ${(o.qty * 100).toLocaleString('it-IT')}` : `${o.qty.toLocaleString('it-IT')} ${o.qty === 1 ? 'azione' : 'azioni'}`;
+                const nota = note[o.ticker] ? `<div class="riass-op-nota">${esc(note[o.ticker])}</div>` : '';
+                const apri = p && !bond ? ` role="button" tabindex="0" onclick="apriTitolo('${esc(o.ticker)}')"` : '';
+                return `<div class="riass-op"${apri}><span class="riass-op-lato ${o.side === 'sell' ? 'v' : 'a'}">${o.side === 'sell' ? 'Venduto' : 'Comprato'}</span>
+                    <div class="riass-op-info"><div><b>${esc(nome)}</b>${bond ? '' : ` <span class="riass-op-tk">${esc(o.ticker)}</span>`}</div>
+                    <div class="riass-op-sub">${qta} a ${pr.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${val} · ${riassData(o.date)}, ${giorni(o.date)}</div>${nota}</div></div>`;
+            }).join('');
+            $r('riass-mie').hidden = false;
         }
 
         // === ULTIMO VIDEO YOUTUBE ===
@@ -4524,8 +4546,7 @@
             await loadRemoteData();
             renderWatchlist();
             loadLatestYouTubeVideo();
-            initPensieroWeek();
-            loadPensiero();
+            loadRiassunto();
             // Su smartphone testi d'esempio più corti, così non vengono tagliati
             if (window.innerWidth <= 600) {
                 const fvI = document.getElementById('fvInput'); if (fvI) fvI.placeholder = 'es. AAPL';

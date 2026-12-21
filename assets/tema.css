@@ -745,3 +745,34 @@ body[data-vista] .indice:not(.vista-on) { display: none; }
     #cal-div-base.seg, #cal-div-vista.seg { width: 100%; }
     .cal-div-scelte { width: 100%; }
 }
+
+/* ---------- il punto sui mercati (riassunto automatico) ---------- */
+.riass-etichetta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: .82rem; color: var(--text-muted); margin-bottom: 12px; }
+.riass-etichetta span:last-child { font-size: .95em; }
+.riass-card { gap: 0; }
+.riass-testa { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.riass-momento { font-size: .74rem; font-weight: 600; color: var(--accent); background: rgba(217, 174, 87, .1); border: 1px solid rgba(217, 174, 87, .25); padding: 3px 10px; border-radius: 999px; }
+.riass-auto { font-size: .72rem; color: var(--text-muted); }
+.riass-titolo { font-family: var(--f-text); font-size: 1.28em; line-height: 1.3; font-weight: 700; color: #fff; margin: 14px 0 8px; text-wrap: balance; }
+.riass-testo { margin: 0; color: #DCE3EA; line-height: 1.65; }
+.riass-testo:empty { display: none; }
+.riass-notizie { list-style: none; margin: 14px 0 0; padding: 0; }
+.riass-notizie li { position: relative; padding: 10px 0 10px 16px; border-top: 1px solid var(--border-glass); color: #C9D2DC; font-size: .92em; line-height: 1.55; }
+.riass-notizie li::before { content: ''; position: absolute; left: 2px; top: 18px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.riass-fonte { display: inline-block; margin-left: 4px; font-size: .82em; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(217, 174, 87, .35); }
+.riass-fonte + .riass-fonte { margin-left: 8px; }
+.riass-fonte:hover { border-bottom-color: var(--accent); }
+.riass-mie { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-glass); }
+.riass-sotto { font-size: .8rem; color: var(--text-muted); margin-bottom: 6px; }
+.riass-op { display: flex; gap: 12px; align-items: flex-start; padding: 8px 6px; border-radius: 12px; transition: background-color .18s; }
+.riass-op[role="button"] { cursor: pointer; }
+.riass-op[role="button"]:hover, .riass-op[role="button"]:focus-visible { background: rgba(255, 255, 255, .04); }
+.riass-op-lato { flex: none; min-width: 74px; text-align: center; font-size: .72rem; font-weight: 700; padding: 4px 8px; border-radius: 999px; margin-top: 1px; }
+.riass-op-lato.a { color: var(--brand-green); background: rgba(76, 195, 138, .12); }
+.riass-op-lato.v { color: #F08A8A; background: rgba(240, 138, 138, .12); }
+.riass-op-info { min-width: 0; font-size: .92em; color: #fff; }
+.riass-op-tk { color: var(--text-muted); font-size: .85em; }
+.riass-op-sub { font-size: .84em; color: var(--text-muted); margin-top: 2px; }
+.riass-op-nota { font-size: .86em; color: #C9D2DC; margin-top: 4px; line-height: 1.5; }
+.riass-piede { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-glass); font-size: .76rem; line-height: 1.55; color: var(--text-muted); }
+@media (hover: none), (max-width: 900px) { .riass-op[role="button"]:active { background: rgba(255, 255, 255, .06); } }
