@@ -717,7 +717,7 @@
                         <div class="riass-sotto">Le mie ultime operazioni</div>
                         <div id="riass-mie-lista"></div>
                     </div>
-                    <div class="riass-piede">Scritto da un'intelligenza artificiale (Claude) a partire da notizie pubbliche, con i link alle fonti, e aggiornato più volte al giorno. Racconta cosa succede sui mercati: non è un consiglio d'investimento.</div>
+                    <div class="riass-piede">Contenuto generato automaticamente a partire dalle notizie disponibili online, con i link alle fonti, e aggiornato più volte al giorno. Racconta cosa succede sui mercati: non è un consiglio d'investimento.</div>
                 </div>
                 <details class="pensieri-archivio" id="riass-archivio" style="display:none;">
                     <summary>I giorni precedenti</summary>
@@ -4392,7 +4392,7 @@
         }
 
         // === IL PUNTO SUI MERCATI: riassunto automatico delle notizie (riassunto.json) e mie operazioni recenti ===
-        // Il testo lo scrive più volte al giorno un task programmato (Claude) con le notizie pubbliche e i link alle fonti;
+        // Il testo è generato automaticamente più volte al giorno da un task programmato, dalle notizie pubbliche con i link alle fonti;
         // le operazioni degli ultimi 14 giorni le prende il sito da portfolio.json, così sono sempre quelle vere.
         const riassData = iso => new Date(iso + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
         function riassQuando(iso) {

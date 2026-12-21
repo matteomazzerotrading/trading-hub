@@ -21,7 +21,7 @@ Sito personale di **Matteo Mazzero**: il mio portafoglio reale, il fair value di
 | Fair value, pagine dei titoli, sitemap | `data.json`, `titoli/`, `sitemap.xml` | Ogni sera dei giorni di borsa (workflow *Compute Fair Value*) |
 | Prezzi salvati | `data.json` | Ogni 2 ore nei giorni di borsa (workflow *Update Prices*) |
 | Ultimo video | `latest_video.json` | Ogni 6 ore (workflow *Update YouTube*) |
-| Il punto sui mercati | `riassunto.json` | Da solo, più volte al giorno nei giorni di Borsa (task programmato di Claude con le notizie pubbliche) |
+| Il punto sui mercati | `riassunto.json` | Da solo, più volte al giorno nei giorni di Borsa (generato automaticamente dalle notizie disponibili online) |
 | Portafoglio | `portfolio.json` | Ogni sera dei giorni di borsa, con `scripts/portfolio_online.py`; `history` è lo storico giornaliero (valore, rendimento %, profitto) |
 | Pattern Scanner | `patterns.json`, `patterns_detail.json` | Ogni sera dei giorni di borsa (workflow *Compute Patterns*) |
 | Storico del fair value | `fv_history.json` | Con i fair value: ricalcolo a ogni fine trimestre degli ultimi 6 anni (`scripts/fv_history.mjs`) |
