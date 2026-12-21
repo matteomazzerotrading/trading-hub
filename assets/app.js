@@ -152,7 +152,7 @@
     }
 
     // ------------------------------------------------------------ selettori a segmenti con pillola che scivola
-    const SEG = ['#perf-mode-btns', '#perf-period-btns', '#bench-idx-btns', '#bench-per-btns', '#diario-filtri'];
+    const SEG = ['#perf-mode-btns', '#perf-period-btns', '#bench-idx-btns', '#bench-per-btns', '#diario-filtri', '#cal-div-base', '#cal-div-vista'];
     function segPill(g) {
         let p = g.querySelector(':scope > .seg-pill');
         if (!p) { p = document.createElement('span'); p.className = 'seg-pill'; p.setAttribute('aria-hidden', 'true'); g.prepend(p); }

@@ -524,7 +524,7 @@
         .pensiero-text { flex: 1; font-size: 1.0em; line-height: 1.75; color: #d0d0d0; font-style: italic; white-space: pre-wrap; word-break: break-word; }
         .pensiero-week { font-size:0.82rem; color: var(--text-muted); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-glass); }
     </style>
-    <link rel="stylesheet" href="assets/tema.css?v=7">
+    <link rel="stylesheet" href="assets/tema.css?v=8">
     <link rel="stylesheet" href="assets/app.css?v=2">
 </head>
 <body>
@@ -758,12 +758,30 @@
             <div class="pac-testa"><h3 id="pac-titolo">Piani di accumulo</h3><span id="pac-sintesi"></span></div>
             <div id="pac-corpo"></div>
         </section>
-        <details class="card div-box" id="div-box" style="display:none; margin-bottom:30px; padding:0;" ontoggle="if (this.open) proiezioneDividendi()">
+        <details class="card div-box" id="div-box" style="display:none; margin-bottom:30px; padding:0;" ontoggle="if (this.open) { proiezioneDividendi(); caricaCalDiv(); }">
             <summary style="cursor:pointer; padding:18px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; list-style:none;">
-                <span style="font-weight:700; color:#fff;">Dividendi e cedole incassati, proiezione 2027</span>
+                <span style="font-weight:700; color:#fff;">Dividendi e cedole: in arrivo, incassati, proiezione 2027</span>
                 <span id="div-sintesi" class="mono-font" style="font-size:0.9em; color:var(--brand-green);"></span>
             </summary>
             <div style="padding:0 20px 20px;">
+                <div class="cal-div" id="cal-div">
+                    <div class="cal-div-testa">
+                        <div class="cal-div-tit">In arrivo nei prossimi 12 mesi</div>
+                        <div class="cal-div-scelte">
+                            <div style="display:flex; gap:6px;" id="cal-div-base" role="group" aria-label="Ordina per data">
+                                <button type="button" class="perf-period-btn active" data-v="stacco" onclick="setCalDiv('base','stacco',this)">Data di stacco</button>
+                                <button type="button" class="perf-period-btn" data-v="pagamento" onclick="setCalDiv('base','pagamento',this)">Data di pagamento</button>
+                            </div>
+                            <div style="display:flex; gap:6px;" id="cal-div-vista" role="group" aria-label="Vista">
+                                <button type="button" class="perf-period-btn active" data-v="elenco" onclick="setCalDiv('vista','elenco',this)">Elenco</button>
+                                <button type="button" class="perf-period-btn" data-v="calendario" onclick="setCalDiv('vista','calendario',this)">Calendario</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="cal-div-corpo"><div class="cal-vuoto">Carico le date…</div></div>
+                    <p class="cal-nota">Importi lordi, con le quantità di oggi (posizioni e quote dei piani di accumulo). Gli annunciati arrivano dai dati pubblici di TradingView; le stime ripetono l'ultimo dividendo alla stessa cadenza e possono cambiare. Per le cedole stacco e pagamento cadono nella data della cedola. Il dividendo spetta a chi possiede il titolo il giorno prima della data di stacco.</p>
+                </div>
+                <div style="font-size:0.8rem; color:var(--text-muted); margin:22px 0 8px;">Incassati</div>
                 <div class="mini-kpi" id="div-periodi"></div>
                 <div style="font-size:0.8rem; color:var(--text-muted); margin:18px 0 8px;">Proiezione per il 2027</div>
                 <div class="mini-kpi" id="div-proiezione"><div><div class="l">Calcolo</div><div class="v" style="font-size:1em;">…</div></div></div>
@@ -3435,6 +3453,7 @@
             try { renderPortfolio(); } catch (e) {}
             try { renderPerfChart(); } catch (e) {}
             if (divProiezioneFatta) { divProiezioneFatta = false; proiezioneDividendi(); }
+            try { renderCalDiv(); } catch (e) {}
             if (portLive) aggiornaPortLive();
         }
         function aggiornaSelValuta() {
@@ -4123,6 +4142,141 @@
                     <span class="mono-font" style="width:78px; text-align:right;">${dUsdP(x.annuo)}</span><span class="mono-font" style="width:52px; text-align:right; color:var(--text-muted);">${x.y.toLocaleString('it-IT', { maximumFractionDigits: x.cedola ? 2 : 1 })}%</span></div>`).join('');
         }
 
+        // === PROSSIMI DIVIDENDI E CEDOLE: elenco e calendario, per data di stacco o di pagamento ===
+        // Dividendi dai dati pubblici di TradingView (date ex e di pagamento annunciate, ultimo dividendo e frequenza):
+        // gli annunciati come sono, i successivi stimati ripetendo l'ultimo importo alla stessa cadenza. Cedole dal
+        // calendario delle obbligazioni (bond_terms). Quantità di oggi: posizioni e quote dei piani di accumulo.
+        let calDiv = null, calDivCarica = false, calDivBase = 'stacco', calDivVista = 'elenco', calDivMese = null, calDivGiorno = null;
+        const calIso = d => d.toISOString().slice(0, 10);
+        const calTs = t => t ? new Date(t * 1000).toISOString().slice(0, 10) : null;
+        const calPiu = (iso, mesi, giorni) => { const d = new Date(iso + 'T12:00:00Z'); if (mesi) d.setUTCMonth(d.getUTCMonth() + mesi); if (giorni) d.setUTCDate(d.getUTCDate() + giorni); return calIso(d); };
+        // una data stimata che cade di sabato o domenica va al venerdì prima (stacco) o al lunedì dopo (pagamento)
+        const feriale = (iso, verso) => { const d = new Date(iso + 'T12:00:00Z'); while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() + verso); return calIso(d); };
+        async function caricaCalDiv() {
+            if (calDiv || calDivCarica || !portfolioData) return;
+            calDivCarica = true;
+            const posseduti = [];
+            for (const p of (portfolioData.positions || [])) if (p.type !== 'bond' && p.exchange && p.qty > 0) posseduti.push({ sim: p.exchange + ':' + p.ticker, t: p.ticker, n: p.name, q: p.qty, apri: true });
+            for (const pi of pacPiani()) for (const s of (pi.strumenti || [])) if (s.tv && s.quote > 0) posseduti.push({ sim: s.tv, t: s.ticker, n: s.nome, q: s.quote, pac: true });
+            const cols = ['currency', 'dividends_yield_current', 'dividend_ex_date_upcoming', 'dividend_payment_date_upcoming', 'dividend_amount_upcoming',
+                'dividend_ex_date_recent', 'dividend_payment_date_recent', 'dividend_amount_recent', 'dps_common_stock_prim_issue_fy', 'dividends_per_share_fq', 'close'];
+            const dati = {};
+            try {
+                const r = await fetch('https://scanner.tradingview.com/global/scan', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, signal: AbortSignal.timeout(12000),
+                    body: JSON.stringify({ symbols: { tickers: posseduti.map(x => x.sim).concat('FX_IDC:EURUSD', 'FX_IDC:GBPUSD') }, columns: cols }) });
+                for (const x of ((await r.json()).data || [])) dati[x.s] = Object.fromEntries(cols.map((c, i) => [c, x.d[i]]));
+            } catch (e) {}
+            calDivCarica = false;
+            const fx = (dati['FX_IDC:EURUSD'] && dati['FX_IDC:EURUSD'].close) || (portfolioData.snapshot && portfolioData.snapshot.eurusd) || 1.1;
+            const gbp = (dati['FX_IDC:GBPUSD'] && dati['FX_IDC:GBPUSD'].close) || 1.27;
+            const oggi = calIso(new Date()), fine = calPiu(oggi, 12), ev = [];
+            const inUsd = (v, c) => c === 'EUR' ? v * fx : c === 'GBP' ? v * gbp : c === 'GBX' ? v / 100 * gbp : v;
+            let conDati = 0;
+            for (const h of posseduti) {
+                const d = dati[h.sim]; if (!d) continue; conDati++;
+                const c = d.currency || 'USD', ann = [];
+                const exU = calTs(d.dividend_ex_date_upcoming), payU = calTs(d.dividend_payment_date_upcoming);
+                const exR = calTs(d.dividend_ex_date_recent), payR = calTs(d.dividend_payment_date_recent);
+                if ((exU || payU) && d.dividend_amount_upcoming > 0) ann.push({ ex: exU, pay: payU, amt: d.dividend_amount_upcoming });
+                if (exR && d.dividend_amount_recent > 0 && (exR !== exU)) ann.push({ ex: exR, pay: payR, amt: d.dividend_amount_recent });
+                const pushEv = (x, stima) => {
+                    if (!((x.ex && x.ex >= oggi) || (x.pay && x.pay >= oggi))) return;
+                    if ((x.ex || x.pay) > fine) return;
+                    ev.push({ t: h.t, n: h.n, q: h.q, apri: h.apri, pac: h.pac, ex: x.ex, pay: x.pay, ps: x.amt, curr: c,
+                        amt: x.amt * h.q, usd: inUsd(x.amt * h.q, c), stima });
+                };
+                ann.forEach(x => pushEv(x, false));
+                // stime: stessa cadenza dell'ultimo dividendo, solo per chi paga ancora (rendimento corrente > 0)
+                if (!(d.dividends_yield_current > 0) || !ann.length) continue;
+                const r = d.dividends_per_share_fq > 0 && d.dps_common_stock_prim_issue_fy > 0 ? d.dps_common_stock_prim_issue_fy / d.dividends_per_share_fq : 1;
+                const n = r >= 3 ? 4 : r >= 1.6 ? 2 : 1, passo = 12 / n;          // annuale, semestrale o trimestrale (un taglio del dividendo alza il rapporto: resta trimestrale)
+                const ult = ann.filter(x => x.ex).sort((a, b) => b.ex.localeCompare(a.ex))[0]; if (!ult) continue;
+                const rif = ann.find(x => x.ex && x.pay), gap = rif ? Math.round((new Date(rif.pay) - new Date(rif.ex)) / 864e5) : null;
+                for (let k = 1; k <= n + 1; k++) {
+                    const ex = feriale(calPiu(ult.ex, passo * k), -1); if (ex > fine) break;
+                    pushEv({ ex, pay: gap != null && gap >= 0 && gap < 120 ? feriale(calPiu(ex, 0, gap), 1) : null, amt: ult.amt }, true);
+                }
+            }
+            for (const x of cedoleObbligazioni(fine, fx)) if (x.date >= oggi) {
+                const pos = (portfolioData.positions || []).find(p => p.ticker === x.ticker);
+                ev.push({ t: x.label, n: pos ? pos.name : x.label, ex: x.date, pay: x.date, curr: x.curr, amt: x.amount, usd: x.usd, cedola: true, rate: x.rate });
+            }
+            calDiv = { ev, fx, conDati, oggi };
+            renderCalDiv();
+        }
+        function setCalDiv(chiave, val, btn) {
+            if (chiave === 'base') calDivBase = val; else calDivVista = val;
+            btn.parentNode.querySelectorAll('.perf-period-btn').forEach(b => b.classList.toggle('active', b === btn));
+            try { localStorage.setItem('mm_caldiv', JSON.stringify({ b: calDivBase, v: calDivVista })); } catch (e) {}
+            calDivGiorno = null; renderCalDiv();
+        }
+        try { const s = JSON.parse(localStorage.getItem('mm_caldiv') || '{}'); if (s.b === 'pagamento') calDivBase = 'pagamento'; if (s.v === 'calendario') calDivVista = 'calendario'; } catch (e) {}
+        function calDivMuovi(delta) { const [y, m] = calDivMese.split('-').map(Number), d = new Date(Date.UTC(y, m - 1 + delta, 1)); calDivMese = calIso(d).slice(0, 7); calDivGiorno = null; renderCalDiv(); }
+        function calDivScegli(g) { calDivGiorno = calDivGiorno === g ? null : g; renderCalDiv(); }
+        function renderCalDiv() {
+            const corpo = document.getElementById('cal-div-corpo'); if (!corpo) return;
+            document.querySelectorAll('#cal-div-base .perf-period-btn').forEach(b => b.classList.toggle('active', b.dataset.v === calDivBase));
+            document.querySelectorAll('#cal-div-vista .perf-period-btn').forEach(b => b.classList.toggle('active', b.dataset.v === calDivVista));
+            if (!calDiv) { corpo.innerHTML = `<div class="cal-vuoto">${calDivCarica ? 'Carico le date…' : 'Date non disponibili ora: riprova tra poco.'}</div>`; return; }
+            const fx = calDiv.fx, oggi = calDiv.oggi, chiave = x => calDivBase === 'stacco' ? (x.ex || x.pay) : (x.pay || x.ex);
+            const val = x => inEuro() ? (x.curr === 'EUR' ? x.amt : x.usd / fx) : x.usd;
+            const L = calDiv.ev.filter(x => chiave(x) >= oggi && (calDivBase === 'stacco' ? true : !!x.pay || x.cedola)).sort((a, b) => chiave(a).localeCompare(chiave(b)) || (a.stima - b.stima));
+            const sim = c => c === 'EUR' ? '€' : c === 'GBP' ? '£' : c === 'GBX' ? 'p' : '$';
+            const num = (v, d = 2) => v.toLocaleString('it-IT', { minimumFractionDigits: Math.min(d, 2), maximumFractionDigits: d });
+            const dV = v => `<span style="white-space:nowrap;">${dUsd(v)}</span>`;
+            const breve = iso => new Date(iso + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
+            const riga = x => {
+                const k = chiave(x), g = new Date(k + 'T12:00:00');
+                const altra = x.cedola ? (x.rate ? num(x.rate) + '% annuo lordo' : '') : calDivBase === 'stacco'
+                    ? (x.pay ? 'pagamento ' + breve(x.pay) : 'pagamento da annunciare') : (x.ex ? 'stacco ' + breve(x.ex) : '');
+                const dett = x.cedola ? '' : `${num(x.ps, x.ps < 0.1 ? 4 : 2)} ${sim(x.curr)} × ${num(x.q, Number.isInteger(x.q) ? 0 : 2)}${x.pac ? ' quote' : ''}`;
+                const tag = x.cedola ? '<span class="cal-tag ced">Cedola</span>' : x.stima ? '<span class="cal-tag stima" title="Non ancora annunciato: stessa cadenza e importo dell\'ultimo dividendo">Stima</span>' : '<span class="cal-tag ann">Annunciato</span>';
+                return `<div class="cal-riga${x.stima ? ' stimata' : ''}${x.cedola ? ' cedola' : ''}"${x.apri ? ` role="button" tabindex="0" onclick="apriTitolo('${esc(x.t)}')"` : ''}>
+                    <div class="cal-g"><b>${g.getDate()}</b><span>${g.toLocaleDateString('it-IT', { weekday: 'short' }).replace('.', '')}</span></div>
+                    <div class="cal-info"><div class="cal-nome">${esc(x.n || x.t)} <span class="cal-tk">${esc(x.cedola ? '' : x.t)}</span>${tag}</div>
+                        <div class="cal-sub">${[altra, dett].filter(Boolean).join(' · ')}</div></div>
+                    <div class="cal-imp mono-font">${x.stima ? '≈ ' : ''}${dV(val(x))}</div></div>`;
+            };
+            const meseNome = ym => new Date(ym + '-15T12:00:00').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+            const tot = f => L.filter(f).reduce((a, x) => a + val(x), 0);
+            const tra3 = calPiu(oggi, 3);
+            const sintesi = `<div class="mini-kpi cal-kpi">
+                <div><div class="l">${calDivBase === 'stacco' ? 'Prossimo stacco' : 'Prossimo pagamento'}</div><div class="v">${L[0] ? breve(chiave(L[0])) : '—'}</div><div class="s">${L[0] ? esc(L[0].cedola ? L[0].t : L[0].n) + ' · ' + dV(val(L[0])) + (L[0].stima ? ' (stima)' : '') : 'nessuno nei prossimi 12 mesi'}</div></div>
+                <div><div class="l">Nei prossimi 3 mesi</div><div class="v" style="color:var(--brand-green);">${dV(tot(x => chiave(x) <= tra3))}</div><div class="s">${L.filter(x => chiave(x) <= tra3).length} tra dividendi e cedole, lordi</div></div>
+                <div><div class="l">Nei prossimi 12 mesi</div><div class="v">${dV(tot(() => true))}</div><div class="s">di cui annunciati ${dV(tot(x => !x.stima))}</div></div></div>`;
+            let html = '';
+            if (calDivVista === 'elenco') {
+                if (!L.length) html = '<div class="cal-vuoto">Nessun dividendo o cedola nei prossimi 12 mesi.</div>';
+                let mese = '';
+                for (const x of L) {
+                    const ym = chiave(x).slice(0, 7);
+                    if (ym !== mese) { mese = ym; html += `<div class="cal-mese"><span>${meseNome(ym)}</span><span class="mono-font">${dUsd(tot(y => chiave(y).startsWith(ym)))}</span></div>`; }
+                    html += riga(x);
+                }
+            } else {
+                if (!calDivMese || calDivMese < oggi.slice(0, 7)) calDivMese = (L[0] ? chiave(L[0]) : oggi).slice(0, 7);
+                const [y, m] = calDivMese.split('-').map(Number), primo = new Date(Date.UTC(y, m - 1, 1)), giorni = new Date(Date.UTC(y, m, 0)).getUTCDate();
+                const vuoti = (primo.getUTCDay() + 6) % 7, delMese = L.filter(x => chiave(x).startsWith(calDivMese)), perGiorno = {};
+                delMese.forEach(x => (perGiorno[+chiave(x).slice(8)] = perGiorno[+chiave(x).slice(8)] || []).push(x));
+                const minM = oggi.slice(0, 7), maxM = calPiu(oggi, 12).slice(0, 7);
+                let celle = '';
+                for (let i = 0; i < vuoti; i++) celle += '<span class="cal-cella vuota"></span>';
+                for (let g = 1; g <= giorni; g++) {
+                    const iso = `${calDivMese}-${String(g).padStart(2, '0')}`, e = perGiorno[g] || [];
+                    const punti = e.slice(0, 3).map(x => `<i class="${x.cedola ? 'ced' : x.stima ? 'stima' : 'ann'}"></i>`).join('');
+                    celle += `<button type="button" class="cal-cella${e.length ? ' piena' : ''}${iso === oggi ? ' oggi' : ''}${iso < oggi ? ' passata' : ''}${calDivGiorno === g ? ' scelta' : ''}"${e.length ? ` onclick="calDivScegli(${g})"` : ' disabled'} aria-label="${g} ${meseNome(calDivMese)}${e.length ? ', ' + e.length + ' tra dividendi e cedole' : ''}"><b>${g}</b><span class="cal-punti">${punti}</span></button>`;
+                }
+                const scelti = calDivGiorno ? (perGiorno[calDivGiorno] || []) : delMese;
+                html = `<div class="cal-griglia-testa"><button type="button" class="cal-nav" onclick="calDivMuovi(-1)" ${calDivMese <= minM ? 'disabled' : ''} aria-label="Mese precedente">‹</button>
+                    <div class="cal-titolo-mese"><span>${meseNome(calDivMese)}</span><span class="mono-font">${dUsd(delMese.reduce((a, x) => a + val(x), 0))}</span></div>
+                    <button type="button" class="cal-nav" onclick="calDivMuovi(1)" ${calDivMese >= maxM ? 'disabled' : ''} aria-label="Mese successivo">›</button></div>
+                    <div class="cal-griglia">${['L', 'M', 'M', 'G', 'V', 'S', 'D'].map(x => `<span class="cal-gs">${x}</span>`).join('')}${celle}</div>
+                    <div class="cal-legenda"><span><i class="ann"></i>annunciato</span><span><i class="stima"></i>stima</span><span><i class="ced"></i>cedola</span></div>
+                    <div class="cal-sotto">${calDivGiorno ? '' : `<div class="cal-mese"><span>Nel mese</span></div>`}${scelti.length ? scelti.map(riga).join('') : '<div class="cal-vuoto">Niente in questo mese. Usa le frecce per gli altri mesi.</div>'}</div>`;
+            }
+            corpo.innerHTML = sintesi + html;
+        }
+
         // === VALORE DEL PORTAFOGLIO IN MOVIMENTO ===
         // Stesso calcolo della stima serale (scripts/portfolio_online.py): si parte dalla fotografia di TradingView e si
         // rivaluta ogni posizione con il prezzo di adesso (e il cambio, per i titoli in euro). I prezzi sono quelli
@@ -4416,6 +4570,6 @@
 
     </script>
     <script src="assets/tema.js?v=10"></script>
-    <script src="assets/app.js?v=2"></script>
+    <script src="assets/app.js?v=3"></script>
 </body>
 </html>
