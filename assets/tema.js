@@ -547,7 +547,21 @@
     // ---------------------------------------------------------------- Indice MM: il mio portafoglio come se fosse un titolo
     // Base 100 all'apertura del portafoglio; si muove solo con il rendimento (TWR, al netto di versamenti e prelievi),
     // sempre in euro al cambio di ogni giorno, così il "prezzo" non dipende dalla valuta scelta sul sito.
-    const NOME_MM = 'MM 40';      // 30 posizioni + 2 piani di accumulo = 32, arrotondato alla decina successiva
+    // Nome come FTSE MIB 40: MM + il numero di posizioni (titoli e obbligazioni, più ogni ETF o fondo dei piani di accumulo),
+    // arrotondato alla decina più vicina e a metà verso il basso: fino a 45 resta MM 40, da 46 diventa MM 50.
+    let NOME_MM = 'MM 40';
+    function aggiornaNomeMM() {
+        let n = 0;
+        try { n = ((portfolioData && portfolioData.positions) || []).length; } catch (e) {}
+        try { if (typeof pacPiani === 'function') pacPiani().forEach(p => (p.strumenti || []).forEach(x => { if (x.quote > 0) n++; })); } catch (e) {}
+        if (!n) return;
+        const nome = 'MM ' + Math.max(10, Math.ceil((n - 5) / 10) * 10);
+        if (nome === NOME_MM) return;
+        NOME_MM = nome;
+        $$('#nastro-pista .nastro-voce.mm .tk, .cap-mm .tk').forEach(el => el.textContent = nome);
+        if ($('#mm-scheda')) { const t = $('#cassetto-titolo'); if (t) t.textContent = nome; }
+        requestAnimationFrame(velocitaNastro);
+    }
     const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     function serieMM() {
         if (typeof perfPointsUsd !== 'function') return [];
@@ -751,6 +765,7 @@
     // MM: l'indice del portafoglio (base 100, in euro) e la variazione dall'ultima chiusura
     function nastroMM() {
         preparaNastro();
+        aggiornaNomeMM();
         const S = serieMM(); if (S.length < 2) return;
         const ult = S[S.length - 1], pen = S[S.length - 2];
         scriviVoce('MM', numIt(ult.i, 2), (ult.i / pen.i - 1) * 100);
