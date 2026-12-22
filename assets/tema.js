@@ -547,7 +547,7 @@
     // ---------------------------------------------------------------- Indice MM: il mio portafoglio come se fosse un titolo
     // Base 100 all'apertura del portafoglio; si muove solo con il rendimento (TWR, al netto di versamenti e prelievi),
     // sempre in euro al cambio di ogni giorno, così il "prezzo" non dipende dalla valuta scelta sul sito.
-    const NOME_MM = 'Indice MM';
+    const NOME_MM = 'MM 40';      // 30 posizioni + 2 piani di accumulo = 32, arrotondato alla decina successiva
     const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     function serieMM() {
         if (typeof perfPointsUsd !== 'function') return [];
@@ -607,7 +607,7 @@
         const inizio = tutta[0].d.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
         box.innerHTML = `
             <div class="mm-testa">
-                <div class="mm-marchio"><b class="tk">MM</b><div><div class="mm-nome">${escH(NOME_MM)}</div><div class="mm-sotto">Il rendimento del mio portafoglio personale, in euro · base 100 a ${escH(inizio)}</div></div></div>
+                <div class="mm-marchio"><b class="tk">MM</b><div><div class="mm-nome">${escH(NOME_MM)}</div><div class="mm-sotto">L'indice del mio portafoglio personale, in euro · base 100 a ${escH(inizio)}</div></div></div>
                 <div class="mm-prezzo"><span class="v">${ult.i.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span><span class="c ${cl(dGiorno)}">${sg(dGiorno)}</span><span class="q">${escH(quando)}</span></div>
             </div>
             <div class="oggi-periodi mm-periodi" role="group" aria-label="Periodo">${PER_MM.map(([k, n]) => `<button type="button" data-p="${k}" aria-pressed="${k === perMM}">${n}</button>`).join('')}</div>
@@ -622,7 +622,7 @@
                 <div><div class="l">Volatilità annua</div><div class="v">${vol(rDay) == null ? '—' : (vol(rDay) * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'}</div><div class="s">S&amp;P 500 in euro: ${vol(rSpx) == null ? '—' : (vol(rSpx) * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'}</div></div>
                 <div><div class="l">Giornate in rialzo</div><div class="v">${rDay.length ? Math.round(pos / rDay.length * 100) + '%' : '—'}</div><div class="s">${pos} su ${rDay.length} sedute</div></div>
             </div>
-            <p class="mm-nota">L'${escH(NOME_MM)} misura il rendimento del mio portafoglio personale al netto di versamenti e prelievi (rendimento ponderato per il tempo), in euro al cambio di ogni giorno, dividendi e cedole compresi. Gli indici di confronto sono convertiti in euro allo stesso modo e non comprendono i dividendi. Non è un fondo né uno strumento acquistabile: è solo il modo in cui misuro i miei risultati.</p>
+            <p class="mm-nota">${escH(NOME_MM)} misura il rendimento del mio portafoglio personale al netto di versamenti e prelievi (rendimento ponderato per il tempo), in euro al cambio di ogni giorno, dividendi e cedole compresi. Gli indici di confronto sono convertiti in euro allo stesso modo e non comprendono i dividendi. Non è un fondo né uno strumento acquistabile: è solo il modo in cui misuro i miei risultati.</p>
             <a href="#portafoglio" class="sch-btn mm-vai">Vai al mio portafoglio</a>`;
         $('.mm-periodi', box).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; perMM = b.dataset.p; renderMM(); });
         $('.mm-vai', box).addEventListener('click', e => { e.preventDefault(); if (dlg && dlg.open) dlg.close(); setTimeout(() => { location.hash = 'portafoglio'; }, 60); });
@@ -711,11 +711,11 @@
         ['NYSE:BRK.B', 'Berkshire', 2], ['MIL:RACE', 'Ferrari', 2], ['XETR:SAP', 'SAP', 2], ['NYSE:JPM', 'JPMorgan', 2], ['NASDAQ:AMZN', 'Amazon', 2]];
     const numIt = (v, d) => v.toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d });
     function voceHtml(k, nome, mm) {
-        return `<${mm ? 'a href="#portafoglio"' : 'span'} class="nastro-voce${mm ? ' mm' : ''}" data-k="${escH(k)}">${mm ? '<b class="tk">MM</b>' : ''}<span class="n">${escH(nome)}</span><span class="p">—</span><span class="c"></span></${mm ? 'a' : 'span'}>`;
+        return `<${mm ? 'a href="#portafoglio"' : 'span'} class="nastro-voce${mm ? ' mm' : ''}" data-k="${escH(k)}">${mm ? `<b class="tk">${escH(NOME_MM)}</b>` : ''}<span class="n">${escH(nome)}</span><span class="p">—</span><span class="c"></span></${mm ? 'a' : 'span'}>`;
     }
     function preparaNastro() {
         const pista = $('#nastro-pista'); if (!pista || pista.dataset.pronto) return; pista.dataset.pronto = '1';
-        const giro = `<div class="nastro-giro">${voceHtml('MM', NOME_MM, true)}${NASTRO.map(([s, n]) => voceHtml(s, n)).join('')}</div>`;
+        const giro = `<div class="nastro-giro">${voceHtml('MM', 'Matteo Mazzero', true)}${NASTRO.map(([s, n]) => voceHtml(s, n)).join('')}</div>`;
         pista.innerHTML = giro + giro.replace('class="nastro-giro"', 'class="nastro-giro" aria-hidden="true"').replace(/<a href/g, '<a tabindex="-1" href');
         pista.addEventListener('click', e => { const a = e.target.closest('.nastro-voce.mm'); if (!a) return; e.preventDefault(); window.apriSchedaMM(); });
         requestAnimationFrame(velocitaNastro);
