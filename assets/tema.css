@@ -828,3 +828,42 @@ body[data-vista] .indice:not(.vista-on) { display: none; }
     .yt-blocco .yt-etichetta { margin: 0 0 12px; }
     .yt-blocco .yt-title { margin-top: 12px; font-size: 1.05em; }
 }
+
+/* ---------- Indice MM: scheda nel pannello ---------- */
+.cassetto.mm #cassetto-pagina { display: none; }
+.mm-scheda { padding: 22px 24px 30px; }
+.mm-testa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 24px; }
+.mm-marchio { display: flex; gap: 12px; align-items: center; }
+.mm-marchio .tk, .cap-mm .tk { font-family: var(--f-display); font-weight: 800; color: var(--accent-ink, #1b1407); background: var(--accent); border-radius: 8px; letter-spacing: .02em; }
+.mm-marchio .tk { font-size: 1.05rem; padding: 8px 9px; }
+.mm-nome { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; color: #fff; line-height: 1.1; }
+.mm-sotto { font-size: .82rem; color: var(--text-muted); margin-top: 3px; }
+.mm-prezzo { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.mm-prezzo .v { font-family: var(--f-display); font-weight: 800; font-size: 2.6rem; letter-spacing: -0.03em; color: #F4F6F9; font-variant-numeric: tabular-nums; }
+.mm-prezzo .c { font-weight: 700; font-size: 1.05rem; }
+.mm-prezzo .q { font-size: .8rem; color: var(--text-muted); width: 100%; }
+.mm-scheda .su { color: var(--brand-green); } .mm-scheda .giu { color: #F0716A; }
+.mm-periodi { margin-top: 20px; }
+.mm-periodi button[aria-pressed="true"] { background: var(--accent); }
+.mm-graf { position: relative; height: 240px; margin-top: 16px; }
+.mm-graf svg { width: 100%; height: 100%; overflow: visible; }
+.mm-graf path { fill: none; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; opacity: .8; }
+.mm-graf path.mm { stroke: var(--accent); stroke-width: 3; opacity: 1; filter: drop-shadow(0 4px 10px rgba(217, 174, 87, .35)); }
+.mm-graf .base { stroke: rgba(148, 178, 209, .35); stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
+.mm-assi { display: flex; justify-content: space-between; font-size: .78em; color: #7F91A4; margin-top: 6px; }
+.mm-legenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 16px; }
+.mm-legenda > div { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .035); border: 1px solid var(--border-glass); font-size: .88em; color: #C9D2DC; }
+.mm-legenda > div.mm-io { border-color: rgba(217, 174, 87, .45); background: rgba(217, 174, 87, .08); color: #fff; }
+.mm-legenda i { width: 14px; height: 3px; border-radius: 2px; flex: none; }
+.mm-legenda span { flex: 1; }
+.mm-legenda b { font-variant-numeric: tabular-nums; }
+.mm-kpi { margin-top: 18px; }
+.mm-nota { font-size: .8rem; line-height: 1.6; color: var(--text-muted); margin: 18px 0 14px; }
+.mm-vai { display: inline-flex; }
+.cap-testa { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.cap-testa .cap-titolo { margin: 0; }
+.cap-mm { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid rgba(217, 174, 87, .4); background: rgba(217, 174, 87, .08); color: #fff; font: 500 .86rem var(--f-text); cursor: pointer; transition: background-color .2s, transform .2s; }
+.cap-mm .tk { font-size: .74rem; padding: 3px 6px; border-radius: 999px; }
+.cap-mm:hover { background: rgba(217, 174, 87, .16); }
+.cap-mm:active { transform: scale(.96); }
+@media (max-width: 700px) { .mm-scheda { padding: 18px 16px 28px; } .mm-prezzo .v { font-size: 2.2rem; } .mm-prezzo .q { text-align: left; } .mm-graf { height: 200px; } }

@@ -544,6 +544,103 @@
         $('#cassetto-pagina').addEventListener('click', e => { e.preventDefault(); chiudiCassetto(); location.hash = 'analizza'; });
     }
 
+    // ---------------------------------------------------------------- Indice MM: il mio portafoglio come se fosse un titolo
+    // Base 100 all'apertura del portafoglio; si muove solo con il rendimento (TWR, al netto di versamenti e prelievi),
+    // sempre in euro al cambio di ogni giorno, così il "prezzo" non dipende dalla valuta scelta sul sito.
+    const NOME_MM = 'Indice MM';
+    const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    function serieMM() {
+        if (typeof perfPointsUsd !== 'function') return [];
+        let pts = []; try { pts = perfPointsUsd().filter(p => p.perf != null); } catch (e) { return []; }
+        if (!pts.length) return [];
+        const fx = pts.map(p => { try { return p.live ? fxOra() : fxAl(isoD(p.d)); } catch (e) { return 1; } });
+        let I = 1 + pts[0].perf / 100; const out = [{ d: pts[0].d, iso: isoD(pts[0].d), i: 100 * I, live: !!pts[0].live }];
+        for (let k = 1; k < pts.length; k++) {
+            I *= (1 + pts[k].perf / 100) / (1 + pts[k - 1].perf / 100) * (fx[k - 1] / fx[k]);
+            out.push({ d: pts[k].d, iso: isoD(pts[k].d), i: 100 * I, live: !!pts[k].live });
+        }
+        return out;
+    }
+    // un indice di confronto in euro, letto nelle stesse date (chiusura dell'ultima seduta fino a quel giorno)
+    function serieIndice(S, date) {
+        const usd = S.valuta === 'USD';
+        return date.map(iso => {
+            let lo = 0, hi = S.d.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (S.d[m] <= iso) { r = m; lo = m + 1; } else hi = m - 1; }
+            if (r < 0) return null;
+            let fx = 1; if (usd) { try { fx = fxAl(iso); } catch (e) { fx = 1; } }
+            return S.c[r] / (usd ? fx : 1);
+        });
+    }
+    const PER_MM = [['1M', '1 mese', 1], ['3M', '3 mesi', 3], ['YTD', 'YTD', 0], ['1A', '1 anno', 12], ['ALL', 'Tutto', -1]];
+    let perMM = '1A';
+    const COL_IDX = { sp500: '#6FA8DC', ftsemib: '#4CC38A', msciworld: '#B48EE0' };
+    function renderMM() {
+        const box = $('#mm-scheda'); if (!box) return;
+        const tutta = serieMM();
+        if (tutta.length < 3) { box.innerHTML = '<p class="mm-nota">I dati del portafoglio non sono ancora arrivati: riprova tra un momento.</p>'; return; }
+        const ult = tutta[tutta.length - 1], pen = tutta[tutta.length - 2];
+        const def = PER_MM.find(x => x[0] === perMM);
+        let i0 = 0;
+        if (def[2] !== -1) {
+            const da = new Date(ult.d); if (def[2] === 0) { da.setMonth(0); da.setDate(0); } else da.setMonth(da.getMonth() - def[2]);
+            for (let k = 0; k < tutta.length; k++) { if (tutta[k].d <= da) i0 = k; else break; }
+        }
+        const T = tutta.slice(i0), date = T.map(p => p.iso);
+        const B = (typeof benchDati !== 'undefined' && benchDati && benchDati.serie) || {};
+        const linee = [{ k: 'mm', nome: NOME_MM, col: 'var(--accent)', v: T.map(p => p.i) }]
+            .concat(Object.entries(B).map(([k, S]) => ({ k, nome: S.nome, col: COL_IDX[k] || '#C3CEDA', v: serieIndice(S, date) })));
+        // ogni linea in base 100 al primo giorno del periodo
+        linee.forEach(l => { const b = l.v.find(x => x > 0); l.r = l.v.map(x => (x > 0 && b ? x / b * 100 : null)); const last = [...l.r].reverse().find(x => x != null); l.rend = last != null ? last / 100 - 1 : null; });
+        const vals = linee.flatMap(l => l.r.filter(x => x != null)), lo = Math.min(...vals), hi = Math.max(...vals), sp = hi - lo || 1;
+        const W = 1000, Hh = 260, P = 10, X = j => (T.length > 1 ? j / (T.length - 1) : 1) * W, Y = v => P + (1 - (v - lo) / sp) * (Hh - 2 * P);
+        const path = l => { let d = '', su = false; l.r.forEach((v, j) => { if (v == null) { su = false; return; } d += (su ? ' L' : ' M') + X(j).toFixed(1) + ',' + Y(v).toFixed(1); su = true; }); return d.trim(); };
+        // statistiche del periodo
+        const rDay = T.slice(1).map((p, j) => p.i / T[j].i - 1);
+        let picco = T[0].i, dd = 0; T.forEach(p => { picco = Math.max(picco, p.i); dd = Math.min(dd, p.i / picco - 1); });
+        const vol = a => { if (a.length < 5) return null; const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)) * Math.sqrt(252); };
+        const spx = linee.find(l => l.k === 'sp500'), rSpx = spx ? spx.v.slice(1).map((v, j) => (v && spx.v[j] ? v / spx.v[j] - 1 : null)).filter(x => x != null) : [];
+        const pos = rDay.filter(x => x > 0).length;
+        const sg = (x, d = 2) => x == null ? '—' : (x >= 0 ? '+' : '−') + Math.abs(x * 100).toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%';
+        const cl = x => x == null ? '' : x > 0 ? 'su' : x < 0 ? 'giu' : '';
+        const dGiorno = ult.i / pen.i - 1;
+        const quando = ult.live ? 'stima in tempo reale' : 'chiusura del ' + ult.d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+        const inizio = tutta[0].d.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+        box.innerHTML = `
+            <div class="mm-testa">
+                <div class="mm-marchio"><b class="tk">MM</b><div><div class="mm-nome">${escH(NOME_MM)}</div><div class="mm-sotto">Il rendimento del mio portafoglio personale, in euro · base 100 a ${escH(inizio)}</div></div></div>
+                <div class="mm-prezzo"><span class="v">${ult.i.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span><span class="c ${cl(dGiorno)}">${sg(dGiorno)}</span><span class="q">${escH(quando)}</span></div>
+            </div>
+            <div class="oggi-periodi mm-periodi" role="group" aria-label="Periodo">${PER_MM.map(([k, n]) => `<button type="button" data-p="${k}" aria-pressed="${k === perMM}">${n}</button>`).join('')}</div>
+            <div class="mm-graf"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" x2="${W}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}" class="base"/>
+                ${linee.slice(1).map(l => `<path d="${path(l)}" stroke="${l.col}" class="idx"/>`).join('')}
+                <path d="${path(linee[0])}" class="mm"/></svg></div>
+            <div class="mm-assi"><span>${escH(T[0].d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }))}</span><span>${escH(ult.live ? 'adesso' : ult.d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }))}</span></div>
+            <div class="mm-legenda">${linee.map(l => `<div class="${l.k === 'mm' ? 'mm-io' : ''}"><i style="background:${l.col}"></i><span>${escH(l.nome)}</span><b class="${cl(l.rend)}">${sg(l.rend, 1)}</b></div>`).join('')}</div>
+            <div class="mini-kpi mm-kpi">
+                <div><div class="l">Perdita massima dal picco</div><div class="v ${cl(dd)}">${sg(dd, 1)}</div><div class="s">nel periodo scelto</div></div>
+                <div><div class="l">Volatilità annua</div><div class="v">${vol(rDay) == null ? '—' : (vol(rDay) * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'}</div><div class="s">S&amp;P 500 in euro: ${vol(rSpx) == null ? '—' : (vol(rSpx) * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'}</div></div>
+                <div><div class="l">Giornate in rialzo</div><div class="v">${rDay.length ? Math.round(pos / rDay.length * 100) + '%' : '—'}</div><div class="s">${pos} su ${rDay.length} sedute</div></div>
+            </div>
+            <p class="mm-nota">L'${escH(NOME_MM)} misura il rendimento del mio portafoglio personale al netto di versamenti e prelievi (rendimento ponderato per il tempo), in euro al cambio di ogni giorno, dividendi e cedole compresi. Gli indici di confronto sono convertiti in euro allo stesso modo e non comprendono i dividendi. Non è un fondo né uno strumento acquistabile: è solo il modo in cui misuro i miei risultati.</p>
+            <a href="#portafoglio" class="sch-btn mm-vai">Vai al mio portafoglio</a>`;
+        $('.mm-periodi', box).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; perMM = b.dataset.p; renderMM(); });
+        $('.mm-vai', box).addEventListener('click', e => { e.preventDefault(); if (dlg && dlg.open) dlg.close(); setTimeout(() => { location.hash = 'portafoglio'; }, 60); });
+    }
+    window.apriSchedaMM = function () {
+        if (!dlg || typeof dlg.showModal !== 'function') { location.hash = 'portafoglio'; return; }
+        rimetti();
+        const vecchio = $('#mm-scheda'); if (vecchio) vecchio.remove();
+        const box = document.createElement('div'); box.id = 'mm-scheda'; box.className = 'mm-scheda'; corpoC.appendChild(box);
+        dlg.classList.add('mm'); const t = $('#cassetto-titolo'); if (t) t.textContent = NOME_MM;
+        if (typeof caricaBenchmark === 'function' && (typeof benchDati === 'undefined' || !benchDati)) { try { caricaBenchmark().then(renderMM); } catch (e) {} }
+        renderMM();
+        if (!dlg.open) dlg.showModal();
+        if (!(history.state && history.state.foglio)) history.pushState({ foglio: 1 }, '');
+        corpoC.scrollTop = 0;
+    };
+    if (dlg) dlg.addEventListener('close', () => { const b = $('#mm-scheda'); if (b) b.remove(); dlg.classList.remove('mm'); const t = $('#cassetto-titolo'); if (t) t.textContent = 'Scheda del titolo'; });
+
     // ---------------------------------------------------------------- indice della vista: scorciatoie alle parti della pagina
     const INDICI = {
         mercato: [['#mappa', 'Mappa'], ['#screener', 'Screener'], ['#pattern', 'Pattern'], ['#news', 'Notizie'], ['#total-watchlist', 'Watchlist']],
@@ -618,8 +715,9 @@
     }
     function preparaNastro() {
         const pista = $('#nastro-pista'); if (!pista || pista.dataset.pronto) return; pista.dataset.pronto = '1';
-        const giro = `<div class="nastro-giro">${voceHtml('MM', 'Matteo Mazzero', true)}${NASTRO.map(([s, n]) => voceHtml(s, n)).join('')}</div>`;
+        const giro = `<div class="nastro-giro">${voceHtml('MM', NOME_MM, true)}${NASTRO.map(([s, n]) => voceHtml(s, n)).join('')}</div>`;
         pista.innerHTML = giro + giro.replace('class="nastro-giro"', 'class="nastro-giro" aria-hidden="true"').replace(/<a href/g, '<a tabindex="-1" href');
+        pista.addEventListener('click', e => { const a = e.target.closest('.nastro-voce.mm'); if (!a) return; e.preventDefault(); window.apriSchedaMM(); });
         requestAnimationFrame(velocitaNastro);
     }
     function velocitaNastro() {
@@ -650,15 +748,14 @@
         NASTRO.forEach(([s, , d]) => { const x = dati[s]; if (x) scriviVoce(s, numIt(x.close, d), x.change); });
         requestAnimationFrame(velocitaNastro);
     }
-    // MM: il valore del portafoglio e la variazione dall'ultima chiusura (stessi dati del grafico del capitale)
+    // MM: l'indice del portafoglio (base 100, in euro) e la variazione dall'ultima chiusura
     function nastroMM() {
         preparaNastro();
-        if (typeof perfPoints !== 'function') return;
-        let pts = []; try { pts = perfPoints(); } catch (e) { return; }
-        if (!pts.length) return;
-        const ult = pts[pts.length - 1], pen = pts[pts.length - 2] || ult, v = variazione(pen, ult);
-        scriviVoce('MM', fmtRaw(ult.v, { dec: 0 }), v.pct);
-        $$('#nastro-pista .nastro-voce.mm').forEach(el => el.title = `Il mio portafoglio${ult.live ? ', stima in tempo reale' : ''}: variazione dall'ultima chiusura`);
+        const S = serieMM(); if (S.length < 2) return;
+        const ult = S[S.length - 1], pen = S[S.length - 2];
+        scriviVoce('MM', numIt(ult.i, 2), (ult.i / pen.i - 1) * 100);
+        $$('#nastro-pista .nastro-voce.mm').forEach(el => el.title = `${NOME_MM}: il rendimento del mio portafoglio, base 100${ult.live ? ', stima in tempo reale' : ''}. Tocca per la scheda.`);
+        if ($('#mm-scheda')) renderMM();
         requestAnimationFrame(velocitaNastro);
     }
     caricaNastro();
@@ -675,6 +772,7 @@
     dopo('renderTboStats', quadro);
     dopo('setValuta', () => { valMostrato = null; disegnaOggi(); nastroMM(); });
     dopo('calculateFV', disegnaScala);
+    dopo('caricaBenchmark', nastroMM);
     window.addEventListener('load', () => {
         preparaGrafico();
         try { caricaVerifica().then(quadro); } catch (e) {}

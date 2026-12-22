@@ -524,7 +524,7 @@
         .pensiero-text { flex: 1; font-size: 1.0em; line-height: 1.75; color: #d0d0d0; font-style: italic; white-space: pre-wrap; word-break: break-word; }
         .pensiero-week { font-size:0.82rem; color: var(--text-muted); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-glass); }
     </style>
-    <link rel="stylesheet" href="assets/tema.css?v=11">
+    <link rel="stylesheet" href="assets/tema.css?v=12">
     <link rel="stylesheet" href="assets/app.css?v=2">
 </head>
 <body>
@@ -731,7 +731,7 @@
         </div>
         <div id="valuta-nota" style="display:none; margin:-14px 0 16px; font-size:0.82rem; color:var(--text-muted); text-align:right;"></div>
         <div class="cap-blocco" id="cap-blocco">
-            <h3 class="cap-titolo">Il mio capitale</h3>
+            <div class="cap-testa"><h3 class="cap-titolo">Il mio capitale</h3><button type="button" class="cap-mm" onclick="apriSchedaMM()"><b class="tk">MM</b>Indice e confronto con i mercati</button></div>
             <p class="oggi-valore" id="oggi-valore" aria-live="polite">&nbsp;</p>
             <p class="oggi-var" id="oggi-var"></p>
             <div class="oggi-periodi" id="oggi-periodi" role="group" aria-label="Periodo del grafico"></div>
@@ -4588,7 +4588,7 @@
         };
 
     </script>
-    <script src="assets/tema.js?v=11"></script>
+    <script src="assets/tema.js?v=12"></script>
     <script src="assets/app.js?v=3"></script>
 </body>
 </html>
