@@ -576,8 +576,8 @@
         return out;
     }
     // un indice di confronto in euro, letto nelle stesse date (chiusura dell'ultima seduta fino a quel giorno)
-    function serieIndice(S, date) {
-        const usd = S.valuta === 'USD';
+    function serieIndice(S, date, locale) {
+        const usd = S.valuta === 'USD' && !locale;
         return date.map(iso => {
             let lo = 0, hi = S.d.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (S.d[m] <= iso) { r = m; lo = m + 1; } else hi = m - 1; }
             if (r < 0) return null;
@@ -602,9 +602,13 @@
         const T = tutta.slice(i0), date = T.map(p => p.iso);
         const B = (typeof benchDati !== 'undefined' && benchDati && benchDati.serie) || {};
         const linee = [{ k: 'mm', nome: NOME_MM, col: 'var(--accent)', v: T.map(p => p.i) }]
-            .concat(Object.entries(B).map(([k, S]) => ({ k, nome: S.nome, col: COL_IDX[k] || '#C3CEDA', v: serieIndice(S, date) })));
+            .concat(Object.entries(B).map(([k, S]) => ({ k, nome: S.nome, col: COL_IDX[k] || '#C3CEDA', v: serieIndice(S, date), loc: S.valuta === 'USD' ? serieIndice(S, date, true) : null })));
         // ogni linea in base 100 al primo giorno del periodo
-        linee.forEach(l => { const b = l.v.find(x => x > 0); l.r = l.v.map(x => (x > 0 && b ? x / b * 100 : null)); const last = [...l.r].reverse().find(x => x != null); l.rend = last != null ? last / 100 - 1 : null; });
+        linee.forEach(l => {
+            const b = l.v.find(x => x > 0); l.r = l.v.map(x => (x > 0 && b ? x / b * 100 : null)); const last = [...l.r].reverse().find(x => x != null); l.rend = last != null ? last / 100 - 1 : null;
+            // gli indici in dollari: anche il rendimento in dollari, quello che si legge di solito
+            if (l.loc) { const a0 = l.loc.find(x => x > 0), a1 = [...l.loc].reverse().find(x => x > 0); l.rendLoc = a0 && a1 ? a1 / a0 - 1 : null; }
+        });
         const vals = linee.flatMap(l => l.r.filter(x => x != null)), lo = Math.min(...vals), hi = Math.max(...vals), sp = hi - lo || 1;
         const W = 1000, Hh = 260, P = 10, X = j => (T.length > 1 ? j / (T.length - 1) : 1) * W, Y = v => P + (1 - (v - lo) / sp) * (Hh - 2 * P);
         const path = l => { let d = '', su = false; l.r.forEach((v, j) => { if (v == null) { su = false; return; } d += (su ? ' L' : ' M') + X(j).toFixed(1) + ',' + Y(v).toFixed(1); su = true; }); return d.trim(); };
@@ -630,13 +634,13 @@
                 ${linee.slice(1).map(l => `<path d="${path(l)}" stroke="${l.col}" class="idx"/>`).join('')}
                 <path d="${path(linee[0])}" class="mm"/></svg></div>
             <div class="mm-assi"><span>${escH(T[0].d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }))}</span><span>${escH(ult.live ? 'adesso' : ult.d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }))}</span></div>
-            <div class="mm-legenda">${linee.map(l => `<div class="${l.k === 'mm' ? 'mm-io' : ''}"><i style="background:${l.col}"></i><span>${escH(l.nome)}</span><b class="${cl(l.rend)}">${sg(l.rend, 1)}</b></div>`).join('')}</div>
+            <div class="mm-legenda">${linee.map(l => `<div class="${l.k === 'mm' ? 'mm-io' : ''}"><i style="background:${l.col}"></i><span>${escH(l.nome)}${l.loc ? '<small>in euro</small>' : ''}</span><b class="${cl(l.rend)}">${sg(l.rend, 1)}${l.rendLoc != null ? `<small>in dollari ${sg(l.rendLoc, 1)}</small>` : ''}</b></div>`).join('')}</div>
             <div class="mini-kpi mm-kpi">
                 <div><div class="l">Perdita massima dal picco</div><div class="v ${cl(dd)}">${sg(dd, 1)}</div><div class="s">nel periodo scelto</div></div>
                 <div><div class="l">Volatilità annua</div><div class="v">${vol(rDay) == null ? '—' : (vol(rDay) * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'}</div><div class="s">S&amp;P 500 in euro: ${vol(rSpx) == null ? '—' : (vol(rSpx) * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'}</div></div>
                 <div><div class="l">Giornate in rialzo</div><div class="v">${rDay.length ? Math.round(pos / rDay.length * 100) + '%' : '—'}</div><div class="s">${pos} su ${rDay.length} sedute</div></div>
             </div>
-            <p class="mm-nota">${escH(NOME_MM)} misura il rendimento del mio portafoglio personale al netto di versamenti e prelievi (rendimento ponderato per il tempo), in euro al cambio di ogni giorno, dividendi e cedole compresi. Gli indici di confronto sono convertiti in euro allo stesso modo e non comprendono i dividendi. Non è un fondo né uno strumento acquistabile: è solo il modo in cui misuro i miei risultati.</p>
+            <p class="mm-nota">${escH(NOME_MM)} misura il rendimento del mio portafoglio personale al netto di versamenti e prelievi (rendimento ponderato per il tempo), in euro al cambio di ogni giorno, dividendi e cedole compresi. Gli indici di confronto sono convertiti in euro allo stesso modo e non comprendono i dividendi: per S&amp;P 500 e MSCI World il rendimento in euro è diverso da quello in dollari che si legge di solito, perché conta anche quanto si è mosso il cambio (è indicato sotto ciascuno). Non è un fondo né uno strumento acquistabile: è solo il modo in cui misuro i miei risultati.</p>
             <a href="#portafoglio" class="sch-btn mm-vai">Vai al mio portafoglio</a>`;
         $('.mm-periodi', box).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; perMM = b.dataset.p; renderMM(); });
         $('.mm-vai', box).addEventListener('click', e => { e.preventDefault(); if (dlg && dlg.open) dlg.close(); setTimeout(() => { location.hash = 'portafoglio'; }, 60); });
