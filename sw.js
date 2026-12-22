@@ -2,13 +2,14 @@
 // La pagina e i dati si prendono sempre dalla rete quando c'è (così l'app è aggiornata quanto il sito);
 // se la rete manca o è lenta si usa l'ultima copia salvata. Prezzi in tempo reale, widget di TradingView e
 // video non passano di qui: senza rete semplicemente non si caricano.
-const VERSIONE = 'th-v14';
+const VERSIONE = 'th-v15';
 const GUSCIO = ['./', 'scripts/fv_engine.js', 'assets/tema.css', 'assets/tema.js', 'assets/app.css', 'assets/app.js', 'favicon.svg', 'manifest.webmanifest', 'icons/icon-192-v2.png'];
 const DATI_HOST = 'raw.githubusercontent.com';
 const STATICI_ESTERNI = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(GUSCIO)).catch(() => {}).then(() => self.skipWaiting()));
+  // cache: 'reload' = dalla rete, non dalla cache del browser, così la nuova versione non riparte da file vecchi
+  e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(GUSCIO.map(u => new Request(u, { cache: 'reload' })))).catch(() => {}).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== VERSIONE).map(n => caches.delete(n)))).then(() => self.clients.claim()));
@@ -33,11 +34,19 @@ async function retePrima(req, ms) {
     throw e;
   }
 }
-// copia salvata subito, aggiornata in sottofondo
+// copia salvata subito, aggiornata in sottofondo. Un file con ?v= vale per quella versione: se la pagina chiede
+// una versione nuova (tema.js?v=15) e la copia salvata è di una vecchia, si va in rete invece di mostrare la vecchia.
 async function copiaPrima(req) {
-  const copia = await dallaCopia(req);
-  const rete = fetch(req).then(r => salva(req, r)).catch(() => null);
-  return copia || (await rete) || Response.error();
+  const u = new URL(req.url), versionato = u.searchParams.has('v');
+  const cache = await caches.open(VERSIONE);
+  const esatta = versionato ? await cache.match(req.url) : null;
+  const copia = versionato ? esatta : await dallaCopia(req);
+  const rete = fetch(req).then(async r => {
+    if (r && (r.ok || r.type === 'opaque')) { await cache.put(chiave(req.url), r.clone()); if (versionato) await cache.put(req.url, r.clone()); }
+    return r;
+  }).catch(() => null);
+  if (copia) return copia;
+  return (await rete) || (await dallaCopia(req)) || Response.error();
 }
 
 self.addEventListener('fetch', e => {
