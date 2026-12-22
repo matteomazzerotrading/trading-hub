@@ -89,7 +89,7 @@
         $$('[data-v]').forEach(a => { const on = a.dataset.v === v; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
         muoviIndicatore();
         requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
-        if (v === 'oggi') requestAnimationFrame(disegnaOggi);
+        if (v === 'portafoglio') requestAnimationFrame(() => { pillPeriodo(); disegnaOggi(); });
         requestAnimationFrame(() => { try { aggiornaIndice(); } catch (e) {} });
     }
     function mostra(v, o = {}) {
@@ -353,7 +353,7 @@
         const ax = $('#oggi-assi'); if (ax) ax.innerHTML = `<span>${escH(giorno(ini.d, { day: 'numeric', month: 'short', year: periodo === 'ALL' || periodo === '1A' ? 'numeric' : undefined }))}</span><span>${ult.live ? 'adesso' : escH(giorno(ult.d, { day: 'numeric', month: 'short' }))}</span>`;
     }
     function disegnaOggi() {
-        if (vistaOra !== 'oggi' || typeof perfPoints !== 'function') return;
+        if (vistaOra !== 'portafoglio' || typeof perfPoints !== 'function') return;
         if (primaVolta && document.getElementById('intro')) { document.addEventListener('mm-intro-fine', disegnaOggi, { once: true }); return; }
         let pts = [];
         try { pts = perfPoints(); } catch (e) { return; }
@@ -607,20 +607,78 @@
         etichette(tb);
     });
 
+    // ---------------------------------------------------------------- il nastro delle quotazioni, con il mio capitale come se fosse un titolo (MM)
+    // Prezzi dallo screener pubblico di TradingView (ritardati), aggiornati ogni minuto mentre la pagina è visibile.
+    const NASTRO = [['SP:SPX', 'S&P 500', 2], ['NASDAQ:NDX', 'Nasdaq 100', 2], ['FTSE:FTSEMIB', 'FTSE MIB', 0], ['TVC:GOLD', 'Oro', 2], ['TVC:USOIL', 'Petrolio WTI', 2],
+        ['FX:EURUSD', 'EUR/USD', 4], ['NASDAQ:NVDA', 'Nvidia', 2], ['NASDAQ:AAPL', 'Apple', 2], ['NASDAQ:MSFT', 'Microsoft', 2], ['NASDAQ:META', 'Meta', 2],
+        ['NYSE:BRK.B', 'Berkshire', 2], ['MIL:RACE', 'Ferrari', 2], ['XETR:SAP', 'SAP', 2], ['NYSE:JPM', 'JPMorgan', 2], ['NASDAQ:AMZN', 'Amazon', 2]];
+    const numIt = (v, d) => v.toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d });
+    function voceHtml(k, nome, mm) {
+        return `<${mm ? 'a href="#portafoglio"' : 'span'} class="nastro-voce${mm ? ' mm' : ''}" data-k="${escH(k)}">${mm ? '<b class="tk">MM</b>' : ''}<span class="n">${escH(nome)}</span><span class="p">—</span><span class="c"></span></${mm ? 'a' : 'span'}>`;
+    }
+    function preparaNastro() {
+        const pista = $('#nastro-pista'); if (!pista || pista.dataset.pronto) return; pista.dataset.pronto = '1';
+        const giro = `<div class="nastro-giro">${voceHtml('MM', 'Matteo Mazzero', true)}${NASTRO.map(([s, n]) => voceHtml(s, n)).join('')}</div>`;
+        pista.innerHTML = giro + giro.replace('class="nastro-giro"', 'class="nastro-giro" aria-hidden="true"').replace(/<a href/g, '<a tabindex="-1" href');
+        requestAnimationFrame(velocitaNastro);
+    }
+    function velocitaNastro() {
+        const g = $('#nastro-pista .nastro-giro'); if (!g || !g.offsetWidth) return;
+        $('#nastro-pista').style.setProperty('--durata', Math.round(g.offsetWidth / 42) + 's');     // circa 42 px al secondo
+    }
+    function scriviVoce(k, prezzo, pct) {
+        $$(`#nastro-pista .nastro-voce[data-k="${CSS.escape(k)}"]`).forEach(el => {
+            $('.p', el).textContent = prezzo;
+            const c = $('.c', el);
+            if (pct == null || !isFinite(pct)) { c.textContent = ''; c.className = 'c'; return; }
+            c.textContent = pcs(pct); c.className = 'c ' + (pct > 0.004 ? 'su' : pct < -0.004 ? 'giu' : '');
+        });
+    }
+    let nastroTs = 0;
+    async function caricaNastro() {
+        preparaNastro();
+        if (document.hidden || Date.now() - nastroTs < 50000) return; nastroTs = Date.now();
+        const dati = {};
+        try {
+            const r = await fetch('https://scanner.tradingview.com/global/scan', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, signal: AbortSignal.timeout(8000),
+                body: JSON.stringify({ symbols: { tickers: NASTRO.map(x => x[0]) }, columns: ['close', 'change'] }) });
+            for (const x of ((await r.json()).data || [])) if (x.d && x.d[0] > 0) dati[x.s] = { close: x.d[0], change: x.d[1] };
+        } catch (e) {}
+        // gli indici e le materie prime che lo screener non restituisce: una richiesta per simbolo
+        await Promise.all(NASTRO.filter(([s]) => !dati[s]).map(([s]) => fetch('https://scanner.tradingview.com/symbol?symbol=' + encodeURIComponent(s) + '&fields=close,change&no_404=true', { signal: AbortSignal.timeout(6000) })
+            .then(r => r.json()).then(j => { if (j && j.close > 0) dati[s] = j; }).catch(() => {})));
+        NASTRO.forEach(([s, , d]) => { const x = dati[s]; if (x) scriviVoce(s, numIt(x.close, d), x.change); });
+        requestAnimationFrame(velocitaNastro);
+    }
+    // MM: il valore del portafoglio e la variazione dall'ultima chiusura (stessi dati del grafico del capitale)
+    function nastroMM() {
+        preparaNastro();
+        if (typeof perfPoints !== 'function') return;
+        let pts = []; try { pts = perfPoints(); } catch (e) { return; }
+        if (!pts.length) return;
+        const ult = pts[pts.length - 1], pen = pts[pts.length - 2] || ult, v = variazione(pen, ult);
+        scriviVoce('MM', fmtRaw(ult.v, { dec: 0 }), v.pct);
+        $$('#nastro-pista .nastro-voce.mm').forEach(el => el.title = `Il mio portafoglio${ult.live ? ', stima in tempo reale' : ''}: variazione dall'ultima chiusura`);
+        requestAnimationFrame(velocitaNastro);
+    }
+    caricaNastro();
+    setInterval(caricaNastro, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) caricaNastro(); });
+
     // ---------------------------------------------------------------- aggancio alle funzioni della pagina
     function dopo(nome, fn) {
         const orig = window[nome]; if (typeof orig !== 'function') return;
         window[nome] = function () { const r = orig.apply(this, arguments); try { if (r && typeof r.then === 'function') r.then(() => fn()); else fn(); } catch (e) {} return r; };
     }
-    dopo('renderPortKpi', () => { preparaGrafico(); disegnaOggi(); });
+    dopo('renderPortKpi', () => { preparaGrafico(); disegnaOggi(); nastroMM(); });
     dopo('renderTbo', () => { quadro(); segnaliOggi(); });
     dopo('renderTboStats', quadro);
-    dopo('setValuta', () => { valMostrato = null; disegnaOggi(); });
+    dopo('setValuta', () => { valMostrato = null; disegnaOggi(); nastroMM(); });
     dopo('calculateFV', disegnaScala);
     window.addEventListener('load', () => {
         preparaGrafico();
         try { caricaVerifica().then(quadro); } catch (e) {}
-        setTimeout(() => { disegnaOggi(); quadro(); segnaliOggi(); }, 50);
+        setTimeout(() => { disegnaOggi(); quadro(); segnaliOggi(); nastroMM(); }, 50);
     });
-    window.addEventListener('resize', () => { pillPeriodo(); if (scorre < 0) posPunto(sub.length - 1); });
+    window.addEventListener('resize', () => { pillPeriodo(); velocitaNastro(); if (scorre < 0) posPunto(sub.length - 1); });
 })();

@@ -524,7 +524,7 @@
         .pensiero-text { flex: 1; font-size: 1.0em; line-height: 1.75; color: #d0d0d0; font-style: italic; white-space: pre-wrap; word-break: break-word; }
         .pensiero-week { font-size:0.82rem; color: var(--text-muted); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-glass); }
     </style>
-    <link rel="stylesheet" href="assets/tema.css?v=9">
+    <link rel="stylesheet" href="assets/tema.css?v=10">
     <link rel="stylesheet" href="assets/app.css?v=2">
 </head>
 <body>
@@ -630,34 +630,36 @@
         <a href="#portafoglio" data-v="portafoglio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9l6.5 4"/><circle cx="12" cy="12" r="9"/></svg><span>Portafoglio</span></a>
     </nav>
 
-    <div class="tradingview-widget-container" style="margin-top: 0;">
-        <div class="tradingview-widget-container__widget"></div>
-        <script type="text/plain" class="tv-lazy" data-src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js">
-        { "symbols": [ { "proName": "SP:SPX", "title": "S&P 500" }, { "proName": "NASDAQ:NDX", "title": "Nasdaq 100" }, { "proName": "FTSE:FTSEMIB", "title": "FTSE MIB" }, { "proName": "TVC:GOLD", "title": "Gold" }, { "proName": "TVC:USOIL", "title": "WTI" }, { "proName": "FX:EURUSD", "title": "EUR/USD" }, { "proName": "NASDAQ:NVDA", "title": "Nvidia" }, { "proName": "NASDAQ:AAPL", "title": "Apple" }, { "proName": "NASDAQ:MSFT", "title": "Microsoft" }, { "proName": "NASDAQ:META", "title": "Meta" }, { "proName": "NYSE:BRK.B", "title": "Berkshire" }, { "proName": "MIL:RACE", "title": "Ferrari" }, { "proName": "XETR:SAP", "title": "SAP" }, { "proName": "NYSE:JPM", "title": "JPMorgan" }, { "proName": "NASDAQ:AMZN", "title": "Amazon" } ], "showSymbolLogo": true, "isTransparent": true, "displayMode": "adaptive", "colorTheme": "dark", "locale": "it" }
-        </script>
+    <!-- nastro delle quotazioni (screener pubblico di TradingView, ritardato), con il mio capitale come titolo "MM" -->
+    <div class="nastro" id="nastro" role="region" aria-label="Quotazioni con ritardo e il mio capitale">
+        <div class="nastro-pista" id="nastro-pista"></div>
     </div>
 
-    <!-- ===== OGGI: il portafoglio adesso, il quadro della sera, i segnali ===== -->
+    <!-- ===== OGGI: il punto sui mercati, il quadro della sera, i segnali ===== -->
     <section class="container oggi" id="oggi-home" aria-labelledby="oggi-titolo">
         <div class="oggi-scena">
-            <div style="min-width:0;">
-                <h1 class="oggi-titolo" id="oggi-titolo">Il mio capitale</h1>
-                <p class="oggi-valore" id="oggi-valore" aria-live="polite">&nbsp;</p>
-                <p class="oggi-var" id="oggi-var"></p>
-                <div class="oggi-periodi" id="oggi-periodi" role="group" aria-label="Periodo del grafico"></div>
-                <div class="oggi-graf" id="oggi-graf" tabindex="0" role="img" aria-label="Valore del portafoglio nel periodo scelto. Scorri sul grafico, o usa le frecce, per vedere ogni giorno.">
-                    <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
-                        <defs>
-                            <linearGradient id="oggi-sfum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9AE57" stop-opacity=".28"/><stop offset="1" stop-color="#D9AE57" stop-opacity="0"/></linearGradient>
-                            <clipPath id="oggi-clip"><rect x="0" y="-20" width="1000" height="240"/></clipPath>
-                        </defs>
-                        <line id="oggi-base" class="base" x1="0" x2="1000" y1="100" y2="100"/>
-                        <g clip-path="url(#oggi-clip)"><path id="oggi-area" fill="url(#oggi-sfum)"/><path id="oggi-linea" class="linea"/></g>
-                    </svg>
-                    <span class="cursore"></span><span class="data"></span><span class="punto ora" id="oggi-punto" style="opacity:0"></span>
+            <div class="oggi-notizie" style="min-width:0;">
+                <!-- Il punto sui mercati: riassunto delle notizie generato automaticamente (riassunto.json, più volte al giorno) -->
+                <div class="riass-etichetta"><h1 class="oggi-titolo" id="oggi-titolo">Il punto sui mercati</h1><span id="riass-quando"></span></div>
+                <div class="pensiero-card riass-card" id="riass-card" aria-live="polite">
+                    <div class="riass-testa">
+                        <span class="riass-momento" id="riass-momento">Notizie del giorno</span>
+                        <span class="riass-auto">Riassunto automatico</span>
+                    </div>
+                    <h2 class="riass-titolo" id="riass-titolo">Carico il riassunto…</h2>
+                    <p class="riass-testo" id="riass-testo"></p>
+                    <ul class="riass-notizie" id="riass-notizie"></ul>
+                    <div class="riass-mie" id="riass-mie" hidden>
+                        <div class="riass-sotto">Le mie ultime operazioni</div>
+                        <div id="riass-mie-lista"></div>
+                    </div>
+                    <div class="riass-piede">Contenuto generato automaticamente a partire dalle notizie disponibili online, con i link alle fonti, e aggiornato più volte al giorno. Racconta cosa succede sui mercati: non è un consiglio d'investimento.</div>
                 </div>
-                <div class="oggi-assi" id="oggi-assi"></div>
-                <p class="oggi-link"><a href="#portfolio">Tutte le posizioni</a><a href="https://www.youtube.com/@investireconmatteomazzero" target="_blank" rel="noopener">Canale YouTube</a><a href="https://t.me/mm_trading_strategy" target="_blank" rel="noopener">Segnali su Telegram</a></p>
+                <details class="pensieri-archivio" id="riass-archivio" style="display:none;">
+                    <summary>I giorni precedenti</summary>
+                    <div id="riass-archivio-lista"></div>
+                </details>
+                <p class="oggi-link"><a href="#portafoglio">Il mio portafoglio</a><a href="https://www.youtube.com/@investireconmatteomazzero" target="_blank" rel="noopener">Canale YouTube</a><a href="https://t.me/mm_trading_strategy" target="_blank" rel="noopener">Segnali su Telegram</a></p>
             </div>
             <aside class="card oggi-quadro inclina" aria-labelledby="oggi-quadro-t">
                 <h2 id="oggi-quadro-t">Il quadro di stasera</h2>
@@ -687,11 +689,11 @@
             <h2 class="section-title"><span>Editoriale</span></h2>
             <a href="https://www.youtube.com/@investireconmatteomazzero" target="_blank" rel="noopener" style="font-size:0.82em; color:var(--accent); text-decoration:none; font-weight:700;">Canale YouTube</a>
         </div>
-        <div class="editorial-grid">
+        <div class="editorial-grid yt-solo">
 
             <!-- YouTube: ultimo video -->
-            <div>
-                <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Ultimo video</div>
+            <div class="yt-blocco">
+                <div class="yt-etichetta">Ultimo video</div>
                 <div class="yt-embed-wrap" id="yt-embed-wrap">
                     <div class="yt-loading" id="yt-loading">
                         <div class="screener-loading-spinner"></div>
@@ -702,28 +704,6 @@
                 <div id="yt-meta" class="yt-meta"></div>
             </div>
 
-            <!-- Il punto sui mercati: riassunto automatico delle notizie (riassunto.json, scritto più volte al giorno da un task programmato) -->
-            <div>
-                <div class="riass-etichetta"><span>Il punto sui mercati</span><span id="riass-quando"></span></div>
-                <div class="pensiero-card riass-card" id="riass-card" aria-live="polite">
-                    <div class="riass-testa">
-                        <span class="riass-momento" id="riass-momento">Notizie del giorno</span>
-                        <span class="riass-auto">Riassunto automatico</span>
-                    </div>
-                    <h3 class="riass-titolo" id="riass-titolo">Carico il riassunto…</h3>
-                    <p class="riass-testo" id="riass-testo"></p>
-                    <ul class="riass-notizie" id="riass-notizie"></ul>
-                    <div class="riass-mie" id="riass-mie" hidden>
-                        <div class="riass-sotto">Le mie ultime operazioni</div>
-                        <div id="riass-mie-lista"></div>
-                    </div>
-                    <div class="riass-piede">Contenuto generato automaticamente a partire dalle notizie disponibili online, con i link alle fonti, e aggiornato più volte al giorno. Racconta cosa succede sui mercati: non è un consiglio d'investimento.</div>
-                </div>
-                <details class="pensieri-archivio" id="riass-archivio" style="display:none;">
-                    <summary>I giorni precedenti</summary>
-                    <div id="riass-archivio-lista"></div>
-                </details>
-            </div>
 
         </div>
     </div>
@@ -750,6 +730,24 @@
             </span>
         </div>
         <div id="valuta-nota" style="display:none; margin:-14px 0 16px; font-size:0.82rem; color:var(--text-muted); text-align:right;"></div>
+        <div class="cap-blocco" id="cap-blocco">
+            <h3 class="cap-titolo">Il mio capitale</h3>
+            <p class="oggi-valore" id="oggi-valore" aria-live="polite">&nbsp;</p>
+            <p class="oggi-var" id="oggi-var"></p>
+            <div class="oggi-periodi" id="oggi-periodi" role="group" aria-label="Periodo del grafico"></div>
+            <div class="oggi-graf" id="oggi-graf" tabindex="0" role="img" aria-label="Valore del portafoglio nel periodo scelto. Scorri sul grafico, o usa le frecce, per vedere ogni giorno.">
+                <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="oggi-sfum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9AE57" stop-opacity=".28"/><stop offset="1" stop-color="#D9AE57" stop-opacity="0"/></linearGradient>
+                        <clipPath id="oggi-clip"><rect x="0" y="-20" width="1000" height="240"/></clipPath>
+                    </defs>
+                    <line id="oggi-base" class="base" x1="0" x2="1000" y1="100" y2="100"/>
+                    <g clip-path="url(#oggi-clip)"><path id="oggi-area" fill="url(#oggi-sfum)"/><path id="oggi-linea" class="linea"/></g>
+                </svg>
+                <span class="cursore"></span><span class="data"></span><span class="punto ora" id="oggi-punto" style="opacity:0"></span>
+            </div>
+            <div class="oggi-assi" id="oggi-assi"></div>
+        </div>
         <div class="kpi-container">
             <div class="kpi-card"><div class="fv-label">Valore totale</div><div class="kpi-val mono-font" id="port-total" style="transition:color 0.6s;">—</div><div id="port-live" style="display:none; font-size:0.8rem; margin-top:5px; color:var(--text-muted); line-height:1.5;"></div></div>
             <div class="kpi-card"><div class="fv-label">Guadagno non realizzato</div><div class="kpi-val mono-font" id="port-unreal">—</div></div>
@@ -4590,7 +4588,7 @@
         };
 
     </script>
-    <script src="assets/tema.js?v=10"></script>
+    <script src="assets/tema.js?v=11"></script>
     <script src="assets/app.js?v=3"></script>
 </body>
 </html>

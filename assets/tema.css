@@ -776,3 +776,52 @@ body[data-vista] .indice:not(.vista-on) { display: none; }
 .riass-op-nota { font-size: .86em; color: #C9D2DC; margin-top: 4px; line-height: 1.5; }
 .riass-piede { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-glass); font-size: .76rem; line-height: 1.55; color: var(--text-muted); }
 @media (hover: none), (max-width: 900px) { .riass-op[role="button"]:active { background: rgba(255, 255, 255, .06); } }
+
+/* ---------- nastro delle quotazioni, con il capitale come titolo MM ---------- */
+.nastro { position: relative; overflow: hidden; border-bottom: 1px solid var(--border-glass); background: rgba(11, 21, 32, .55);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.nastro-pista { display: flex; width: max-content; animation: nastroScorre var(--durata, 60s) linear infinite; will-change: transform; }
+.nastro:hover .nastro-pista, .nastro:focus-within .nastro-pista { animation-play-state: paused; }
+.nastro-giro { display: flex; align-items: center; }
+@keyframes nastroScorre { to { transform: translateX(-50%); } }
+.nastro-voce { display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 22px; white-space: nowrap; font-size: .86rem; color: #C3CEDA; text-decoration: none; border-right: 1px solid rgba(148, 178, 209, .12); }
+.nastro-voce .n { color: #E9EEF3; font-weight: 600; }
+.nastro-voce .p { font-variant-numeric: tabular-nums; }
+.nastro-voce .c { font-variant-numeric: tabular-nums; font-weight: 600; }
+.nastro-voce .c.su { color: var(--brand-green); } .nastro-voce .c.giu { color: #F0716A; }
+.nastro-voce.mm { background: linear-gradient(90deg, rgba(217, 174, 87, .16), rgba(217, 174, 87, .05)); }
+.nastro-voce.mm .tk { font-family: var(--f-display); font-weight: 800; font-size: .8rem; color: var(--accent-ink, #1b1407); background: var(--accent); padding: 2px 6px; border-radius: 6px; letter-spacing: .02em; align-self: center; }
+.nastro-voce.mm .n { color: var(--accent); }
+.nastro-voce.mm:hover .n { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+    .nastro { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
+    .nastro-pista { animation: none; }
+    .nastro-giro[aria-hidden="true"] { display: none; }
+}
+
+/* ---------- home: il punto sui mercati in primo piano ---------- */
+.oggi-scena:has(.oggi-notizie) { align-items: start; }
+.oggi-notizie .riass-etichetta { margin-bottom: 14px; align-items: baseline; }
+.oggi-notizie .riass-etichetta .oggi-titolo { margin: 0; }
+.oggi-notizie .riass-titolo { font-family: var(--f-display); font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.12; letter-spacing: -0.02em; margin: 16px 0 12px; }
+.oggi-notizie .riass-testo { font-size: 1.06em; }
+.oggi-notizie .riass-card { padding: 28px 30px; }
+@media (max-width: 768px) { .oggi-notizie .riass-card { padding: 22px 20px; } }
+
+/* ---------- portafoglio: il capitale in cima ---------- */
+.cap-blocco { margin: 0 0 34px; }
+.cap-titolo { margin: 0 0 8px; font-family: var(--f-text); font-weight: 500; font-size: 1.05em; color: var(--text-muted); }
+.cap-blocco .oggi-valore { font-size: clamp(3rem, 6.4vw, 5.6rem); }
+
+/* ---------- editoriale: il video con titolo e data accanto ---------- */
+.editorial-grid.yt-solo { grid-template-columns: minmax(0, 1fr); }
+.yt-blocco { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto auto 1fr; column-gap: 32px; }
+.yt-blocco .yt-etichetta { grid-column: 2; grid-row: 1; font-size: .82rem; color: var(--text-muted); margin: 6px 0 10px; }
+.yt-blocco .yt-embed-wrap { grid-column: 1; grid-row: 1 / span 3; }
+.yt-blocco .yt-title { grid-column: 2; grid-row: 2; margin-top: 0; font-size: 1.3em; line-height: 1.35; }
+.yt-blocco .yt-meta { grid-column: 2; grid-row: 3; }
+@media (max-width: 768px) {
+    .yt-blocco { display: block; }
+    .yt-blocco .yt-etichetta { margin: 0 0 12px; }
+    .yt-blocco .yt-title { margin-top: 12px; font-size: 1.05em; }
+}
