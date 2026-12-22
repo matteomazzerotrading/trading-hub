@@ -1,15 +1,41 @@
 {
-  "aggiornato": "2026-12-22T18:13:00+01:00",
-  "momento": "Dopo la chiusura europea",
-  "titolo": "Europa in rialzo con le banche, Wall Street frenata dai chip dopo la stretta USA",
-  "testo": "Le Borse europee hanno chiuso in positivo: Milano +0,59% a 50.635 punti, quarto rialzo di fila, con Francoforte +0,59% e Parigi +0,55%. A pesare sui titoli dei semiconduttori è la legge approvata dal Congresso USA che limita l'export di chip avanzati verso la Cina, ora in attesa della firma di Trump. Wall Street è partita in calo, trascinata da Nvidia e dagli altri produttori di chip, mentre il petrolio sale per le tensioni in Medio Oriente.",
+  "aggiornato": "2026-12-22T22:13:00+01:00",
+  "momento": "Dopo la chiusura di Wall Street",
+  "titolo": "I chip interrompono il rialzo di Wall Street: Nasdaq -1,1%, Europa positiva",
+  "testo": "Wall Street ha chiuso in calo dopo quattro sedute positive: S&P 500 -0,4%, Nasdaq -1,1% e Dow Jones quasi invariato, frenati dai semiconduttori dopo il via libera del Congresso alla stretta sull'export di chip verso la Cina. In Europa le Borse avevano chiuso in rialzo, con Milano +0,59% grazie alle banche. Sui mercati pesano anche il calo della fiducia dei consumatori USA e il petrolio in forte salita per le tensioni nel Golfo Persico.",
   "notizie": [
     {
-      "testo": "Piazza Affari chiude a +0,59%. In testa Banco BPM (+3,1%), sostenuto dalle attese su una mossa di Crédit Agricole, poi Azimut, Nexi e Amplifon (+2% circa). In fondo al listino STMicroelectronics (-3,8%) e Technoprobe (-3,4%).",
+      "testo": "A Wall Street l'S&P 500 ha perso lo 0,4% a 7.318 punti, primo calo in cinque sedute; il Nasdaq ha ceduto l'1,1% a 24.746 e il Dow Jones è rimasto poco sotto la parità a 49.781. La maggior parte dei titoli dell'S&P 500 ha comunque chiuso in rialzo.",
+      "fonti": [
+        {
+          "nome": "AP via Newser",
+          "url": "https://newser.com/article/c6868dc9f41bfd4c81ebe09fdf5faa8b/drops-for-nvidia-and-other-chip-stocks-threaten-wall-streets-4-day-winning-streak.html"
+        },
+        {
+          "nome": "Reuters via GV Wire",
+          "url": "https://gvwire.com/2026/12/22/wall-street-retreats-on-chip-export-curbs-nvidia-extends-losses-on-sp-move/"
+        }
+      ]
+    },
+    {
+      "testo": "Il Congresso USA ha approvato la legge che limita l'export verso la Cina di chip avanzati e macchinari per produrli; ora serve la firma di Trump. Nvidia ha perso il 4,6%, AMD il 5,8% e Broadcom il 2,7%; S&P Global ha inoltre abbassato il rating di Nvidia.",
+      "fonti": [
+        {
+          "nome": "AP via Newser",
+          "url": "https://newser.com/article/c6868dc9f41bfd4c81ebe09fdf5faa8b/drops-for-nvidia-and-other-chip-stocks-threaten-wall-streets-4-day-winning-streak.html"
+        },
+        {
+          "nome": "Reuters via GV Wire",
+          "url": "https://gvwire.com/2026/12/22/wall-street-retreats-on-chip-export-curbs-nvidia-extends-losses-on-sp-move/"
+        }
+      ]
+    },
+    {
+      "testo": "Piazza Affari ha chiuso a +0,59%, quarto rialzo di fila. In testa Banco BPM (+3,1%), Azimut e Nexi; in fondo STMicroelectronics (-3,8%) e Technoprobe. Rialzo anche per Francoforte (+0,59%) e Parigi (+0,55%).",
       "fonti": [
         {
           "nome": "ANSA",
-          "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/22/borsa-milano-sale-col-banco-azimut-e-nexi-male-i-tecnologici_5efd469d-c417-4022-baaf-1ac5279e02e1.html"
+          "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/borsa-milano-chiude-in-rialzo-059_224e08ff-08b3-4e85-9959-567606a774ef.html"
         },
         {
           "nome": "Teleborsa",
@@ -18,67 +44,37 @@
       ]
     },
     {
-      "testo": "Il Congresso USA ha approvato un testo che rafforza i controlli sull'export verso la Cina di chip avanzati per l'intelligenza artificiale e dei macchinari per produrli; ora serve la firma del presidente Trump e Pechino minaccia ritorsioni.",
+      "testo": "La fiducia dei consumatori USA del Conference Board è scesa a dicembre a 92,2 punti, da 102,4 di novembre, contro attese intorno a 102. Il rendimento del Treasury decennale è al 5,01%; mercoledì è atteso il dato sui prezzi PCE.",
       "fonti": [
         {
-          "nome": "Borse.it",
-          "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-positiva-per-le-borse-ue-nonostante-la-stretta-usa-sui-chip-a-milano-bene-le-banche"
+          "nome": "Reuters via GV Wire",
+          "url": "https://gvwire.com/2026/12/22/us-consumer-confidence-falls-in-december-as-midterm-elections-euphoria-fizzles/"
         },
         {
-          "nome": "AP / BNN Bloomberg",
-          "url": "https://www.bnnbloomberg.ca/business/international/2026/12/22/drops-for-nvidia-and-other-chip-stocks-threaten-wall-streets-4-day-winning-streak/"
+          "nome": "AP via Newser",
+          "url": "https://newser.com/article/c6868dc9f41bfd4c81ebe09fdf5faa8b/drops-for-nvidia-and-other-chip-stocks-threaten-wall-streets-4-day-winning-streak.html"
         }
       ]
     },
     {
-      "testo": "A Wall Street, dopo l'apertura, l'S&P 500 perdeva lo 0,6% e il Nasdaq l'1,2%, con il Dow Jones quasi invariato. Nvidia cedeva il 4,5%, Broadcom il 3,8% e AMD il 7,3%.",
+      "testo": "Il Brent è salito del 3,6% a 93,90 dollari al barile per gli attacchi a petroliere e infrastrutture nel Golfo Persico; ConocoPhillips +2,2%. In Europa lo spread BTP-Bund si è portato intorno a 105 punti base.",
       "fonti": [
         {
-          "nome": "AP / BNN Bloomberg",
-          "url": "https://www.bnnbloomberg.ca/business/international/2026/12/22/drops-for-nvidia-and-other-chip-stocks-threaten-wall-streets-4-day-winning-streak/"
+          "nome": "AP via Newser",
+          "url": "https://newser.com/article/c6868dc9f41bfd4c81ebe09fdf5faa8b/drops-for-nvidia-and-other-chip-stocks-threaten-wall-streets-4-day-winning-streak.html"
         },
-        {
-          "nome": "Yahoo Finance",
-          "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html"
-        }
-      ]
-    },
-    {
-      "testo": "La fiducia dei consumatori USA del Conference Board è scesa a dicembre a 92,2 punti, contro i 102 attesi. Il rendimento del Treasury a 10 anni resta intorno al 5%.",
-      "fonti": [
-        {
-          "nome": "Borse.it",
-          "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-positiva-per-le-borse-ue-nonostante-la-stretta-usa-sui-chip-a-milano-bene-le-banche"
-        },
-        {
-          "nome": "AP / BNN Bloomberg",
-          "url": "https://www.bnnbloomberg.ca/business/international/2026/12/22/drops-for-nvidia-and-other-chip-stocks-threaten-wall-streets-4-day-winning-streak/"
-        }
-      ]
-    },
-    {
-      "testo": "Lo spread tra BTP e Bund sale a circa 105 punti base, con il rendimento del BTP decennale al 4,28%. In Italia i prezzi alla produzione di novembre sono saliti dello 0,3% sul mese e del 15,2% sull'anno.",
-      "fonti": [
         {
           "nome": "Teleborsa",
           "url": "https://teleborsa.ansa.it/notiziario/finanza/lazionario-europeo-chiude-in-rialzo-nonostante-le-vendite-sui-chip/"
-        },
-        {
-          "nome": "Borse.it",
-          "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-positiva-per-le-borse-ue-nonostante-la-stretta-usa-sui-chip-a-milano-bene-le-banche"
         }
       ]
     },
     {
-      "testo": "Petrolio in rialzo per gli attacchi a petroliere e infrastrutture energetiche nel Golfo Persico: il WTI guadagna oltre il 3% e il Brent sale verso 93 dollari. Oro in calo dello 0,6% a circa 3.613 dollari l'oncia, euro/dollaro stabile a 1,07.",
+      "testo": "Gilead Sciences ha guadagnato il 3,8% dopo l'approvazione accelerata della FDA per una terapia contro il mieloma multiplo.",
       "fonti": [
         {
-          "nome": "Teleborsa",
-          "url": "https://teleborsa.ansa.it/notiziario/finanza/lazionario-europeo-chiude-in-rialzo-nonostante-le-vendite-sui-chip/"
-        },
-        {
-          "nome": "AP / BNN Bloomberg",
-          "url": "https://www.bnnbloomberg.ca/business/international/2026/12/22/drops-for-nvidia-and-other-chip-stocks-threaten-wall-streets-4-day-winning-streak/"
+          "nome": "AP via Newser",
+          "url": "https://newser.com/article/c6868dc9f41bfd4c81ebe09fdf5faa8b/drops-for-nvidia-and-other-chip-stocks-threaten-wall-streets-4-day-winning-streak.html"
         }
       ]
     }
