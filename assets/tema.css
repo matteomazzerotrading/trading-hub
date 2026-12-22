@@ -479,11 +479,14 @@ iframe { color-scheme: normal; }
 }
 
 /* TBO: tre colonne di testo invece di tre scatole */
-.tbo-grid { gap: 40px; margin-bottom: 40px; }
-.tbo-grid .card { background: none; border: 0; box-shadow: none; backdrop-filter: none; border-radius: 0; padding: 18px 0 0 !important; border-top: 1px solid var(--accent) !important; }
+.tbo-grid { gap: 18px; margin-bottom: 36px; }
+.tbo-grid .card { position: relative; overflow: hidden; border-radius: 20px; padding: 26px 24px 24px !important; border: 1px solid var(--border-glass);
+    background: linear-gradient(180deg, rgba(30, 49, 70, .5), rgba(17, 30, 44, .5)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+.tbo-grid .card::before { content: ""; position: absolute; left: 24px; top: 0; width: 34px; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
 .tbo-grid h3 { font-size: 1.15em; margin-bottom: 10px; }
 .tbo-grid p { font-size: .98em; line-height: 1.7; color: #B9C6D3; }
-@media (max-width: 800px) { .tbo-grid { gap: 26px; } }
+@media (max-width: 800px) { .tbo-grid { gap: 14px; } }
+@media (hover: none), (max-width: 900px) { .tbo-grid .card { border-radius: var(--r-xl, 26px); padding: 24px 22px 22px !important; } }
 
 /* link a Telegram: due tessere affiancate, testo e invito uno sotto l'altro sul telefono */
 .tbo-tg-riga { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 6px; }
