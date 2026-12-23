@@ -1,41 +1,41 @@
 {
   "_comment": "Dati da TradingView — Directa Investments + Unicredit. Posizioni e allocazione aggiornate il 2026-11-19.",
-  "updated": "22 Dic 2026",
+  "updated": "23 Dic 2026",
   "summary": {
-    "total_value_usd": 15616.84,
+    "total_value_usd": 15672.55,
     "cash_usd": 126.71,
-    "unrealized_pl_usd": -1428.23,
-    "unrealized_pl_pct": -8.44,
+    "unrealized_pl_usd": -1372.52,
+    "unrealized_pl_pct": -8.11,
     "realized_pl_usd": 625.34,
     "dividends_usd": 165.73,
-    "total_pl_usd": -488.16,
-    "total_pl_pct": -2.69,
+    "total_pl_usd": -432.45,
+    "total_pl_pct": -2.34,
     "annualized_return_pct": -1.86
   },
   "periods": {
     "1M": {
-      "pl_usd": 179.6,
-      "pl_pct": 1.16
+      "pl_usd": 235.31,
+      "pl_pct": 1.52
     },
     "3M": {
-      "pl_usd": -194.63,
-      "pl_pct": -1.24
+      "pl_usd": -138.92,
+      "pl_pct": -0.89
     },
     "6M": {
-      "pl_usd": -412.61,
-      "pl_pct": -2.57
+      "pl_usd": -356.9,
+      "pl_pct": -2.22
     },
     "YTD": {
-      "pl_usd": -821.31,
-      "pl_pct": -4.97
+      "pl_usd": -765.6,
+      "pl_pct": -4.63
     },
     "1Y": {
-      "pl_usd": -776.29,
-      "pl_pct": -4.7
+      "pl_usd": -720.58,
+      "pl_pct": -4.36
     },
     "ALL": {
-      "pl_usd": -488.16,
-      "pl_pct": -2.69
+      "pl_usd": -432.45,
+      "pl_pct": -2.34
     }
   },
   "history": [
@@ -491,28 +491,29 @@
     {"date": "2026-12-17", "value": 15427.09, "perf": -3.87, "pl": -677.91, "source": "tradingview"},
     {"date": "2026-12-18", "value": 15551.72, "perf": -3.1, "pl": -553.28, "source": "tradingview"},
     {"date": "2026-12-21", "value": 15584.61, "perf": -2.89, "pl": -520.39, "source": "tradingview"},
-    {"date": "2026-12-22", "value": 15616.84, "perf": -2.69, "pl": -488.16, "source": "tradingview"}
+    {"date": "2026-12-22", "value": 15616.84, "perf": -2.69, "pl": -488.16, "source": "tradingview"},
+    {"date": "2026-12-23", "value": 15672.55, "perf": -2.34, "pl": -432.45, "source": "online"}
   ],
   "allocation": [
     {
       "label": "Azioni",
-      "value_usd": 12046.11,
-      "pct": 77.77
+      "value_usd": 12111.88,
+      "pct": 77.91
     },
     {
       "label": "Obbligazioni",
-      "value_usd": 2475.54,
-      "pct": 15.98
+      "value_usd": 2462.19,
+      "pct": 15.84
     },
     {
       "label": "ETF/Dr",
-      "value_usd": 625.24,
-      "pct": 4.04
+      "value_usd": 629.16,
+      "pct": 4.05
     },
     {
       "label": "Fund",
-      "value_usd": 343.23,
-      "pct": 2.22
+      "value_usd": 342.6,
+      "pct": 2.2
     }
   ],
   "positions": [
@@ -525,8 +526,8 @@
       "qty": 70,
       "avg_price": 17.44,
       "curr": "USD",
-      "alloc_pct": 6.97,
-      "unrealized_pl": -140.7
+      "alloc_pct": 6.76,
+      "unrealized_pl": -169.4
     },
     {
       "ticker": "BR",
@@ -537,8 +538,8 @@
       "qty": 4,
       "avg_price": 149.68,
       "curr": "USD",
-      "alloc_pct": 5.08,
-      "unrealized_pl": 188.16
+      "alloc_pct": 5.07,
+      "unrealized_pl": 189.24
     },
     {
       "ticker": "TRI",
@@ -549,8 +550,8 @@
       "qty": 7,
       "avg_price": 91.12,
       "curr": "USD",
-      "alloc_pct": 4.55,
-      "unrealized_pl": 66.85
+      "alloc_pct": 4.54,
+      "unrealized_pl": 68.18
     },
     {
       "ticker": "US912810RX81",
@@ -561,8 +562,8 @@
       "qty": 10,
       "avg_price": 73.48,
       "curr": "USD",
-      "alloc_pct": 4.5,
-      "unrealized_pl": -38.2
+      "alloc_pct": 4.47,
+      "unrealized_pl": -40.4
     },
     {
       "ticker": "DIA",
@@ -574,8 +575,8 @@
       "avg_price": 59.42,
       "curr": "EUR",
       "fx_buy": 1.15656,
-      "alloc_pct": 4.4,
-      "unrealized_pl": 131.7
+      "alloc_pct": 4.38,
+      "unrealized_pl": 131.56
     },
     {
       "ticker": "CMCSA",
@@ -586,8 +587,8 @@
       "qty": 25,
       "avg_price": 26.25,
       "curr": "USD",
-      "alloc_pct": 4.35,
-      "unrealized_pl": 17.0
+      "alloc_pct": 4.36,
+      "unrealized_pl": 21.25
     },
     {
       "ticker": "PFE",
@@ -598,8 +599,8 @@
       "qty": 25,
       "avg_price": 27.7,
       "curr": "USD",
-      "alloc_pct": 4.24,
-      "unrealized_pl": -35.75
+      "alloc_pct": 4.25,
+      "unrealized_pl": -31.25
     },
     {
       "ticker": "IT0005480980",
@@ -611,8 +612,8 @@
       "avg_price": 59.06,
       "curr": "EUR",
       "fx_buy": 1.13284,
-      "alloc_pct": 4.22,
-      "unrealized_pl": -15.4
+      "alloc_pct": 4.17,
+      "unrealized_pl": -20.85
     },
     {
       "ticker": "NFLX",
@@ -623,8 +624,8 @@
       "qty": 10,
       "avg_price": 66.0,
       "curr": "USD",
-      "alloc_pct": 4.08,
-      "unrealized_pl": -27.8
+      "alloc_pct": 4.17,
+      "unrealized_pl": -12.5
     },
     {
       "ticker": "PDD",
@@ -635,8 +636,8 @@
       "qty": 7,
       "avg_price": 97.0,
       "curr": "USD",
-      "alloc_pct": 4.04,
-      "unrealized_pl": -53.76
+      "alloc_pct": 4.05,
+      "unrealized_pl": -49.84
     },
     {
       "ticker": "SAP",
@@ -648,20 +649,8 @@
       "avg_price": 166.4,
       "curr": "EUR",
       "fx_buy": 1.17312,
-      "alloc_pct": 3.89,
-      "unrealized_pl": 16.28
-    },
-    {
-      "ticker": "BF.B",
-      "name": "Brown-Forman B",
-      "exchange": "NYSE",
-      "type": "stock",
-      "class": "Azioni",
-      "qty": 22,
-      "avg_price": 26.05,
-      "curr": "USD",
-      "alloc_pct": 3.86,
-      "unrealized_pl": 24.64
+      "alloc_pct": 3.91,
+      "unrealized_pl": 21.98
     },
     {
       "ticker": "BSX",
@@ -672,8 +661,20 @@
       "qty": 13,
       "avg_price": 43.57,
       "curr": "USD",
-      "alloc_pct": 3.85,
-      "unrealized_pl": 29.64
+      "alloc_pct": 3.89,
+      "unrealized_pl": 38.48
+    },
+    {
+      "ticker": "BF.B",
+      "name": "Brown-Forman B",
+      "exchange": "NYSE",
+      "type": "stock",
+      "class": "Azioni",
+      "qty": 22,
+      "avg_price": 26.05,
+      "curr": "USD",
+      "alloc_pct": 3.87,
+      "unrealized_pl": 28.6
     },
     {
       "ticker": "IT0005425233",
@@ -685,8 +686,8 @@
       "avg_price": 58.16,
       "curr": "EUR",
       "fx_buy": 1.17486,
-      "alloc_pct": 3.85,
-      "unrealized_pl": -87.21
+      "alloc_pct": 3.8,
+      "unrealized_pl": -92.42
     },
     {
       "ticker": "US912810SZ21",
@@ -697,8 +698,8 @@
       "qty": 10,
       "avg_price": 56.06,
       "curr": "USD",
-      "alloc_pct": 3.42,
-      "unrealized_pl": -31.4
+      "alloc_pct": 3.4,
+      "unrealized_pl": -31.9
     },
     {
       "ticker": "EL",
@@ -711,7 +712,7 @@
       "curr": "EUR",
       "fx_buy": 1.17312,
       "alloc_pct": 3.27,
-      "unrealized_pl": -123.67
+      "unrealized_pl": -121.71
     },
     {
       "ticker": "QCOM",
@@ -722,8 +723,20 @@
       "qty": 3,
       "avg_price": 164.45,
       "curr": "USD",
-      "alloc_pct": 3.13,
-      "unrealized_pl": -7.98
+      "alloc_pct": 3.17,
+      "unrealized_pl": -0.78
+    },
+    {
+      "ticker": "LULU",
+      "name": "Lululemon",
+      "exchange": "NASDAQ",
+      "type": "stock",
+      "class": "Azioni",
+      "qty": 5,
+      "avg_price": 121.7,
+      "curr": "USD",
+      "alloc_pct": 3.07,
+      "unrealized_pl": -131.15
     },
     {
       "ticker": "TEP",
@@ -735,20 +748,20 @@
       "avg_price": 62.86,
       "curr": "EUR",
       "fx_buy": 1.07811,
-      "alloc_pct": 2.98,
-      "unrealized_pl": -12.48
+      "alloc_pct": 3.02,
+      "unrealized_pl": -5.1
     },
     {
-      "ticker": "LULU",
-      "name": "Lululemon",
-      "exchange": "NASDAQ",
+      "ticker": "BLDR",
+      "name": "Builders FirstSource",
+      "exchange": "NYSE",
       "type": "stock",
       "class": "Azioni",
-      "qty": 5,
-      "avg_price": 121.7,
+      "qty": 9,
+      "avg_price": 69.4,
       "curr": "USD",
-      "alloc_pct": 2.96,
-      "unrealized_pl": -149.95
+      "alloc_pct": 2.72,
+      "unrealized_pl": -202.5
     },
     {
       "ticker": "AMP",
@@ -760,20 +773,8 @@
       "avg_price": 11.25,
       "curr": "EUR",
       "fx_buy": 1.09643,
-      "alloc_pct": 2.74,
-      "unrealized_pl": 54.22
-    },
-    {
-      "ticker": "BLDR",
-      "name": "Builders FirstSource",
-      "exchange": "NYSE",
-      "type": "stock",
-      "class": "Azioni",
-      "qty": 9,
-      "avg_price": 69.4,
-      "curr": "USD",
-      "alloc_pct": 2.71,
-      "unrealized_pl": -205.47
+      "alloc_pct": 2.7,
+      "unrealized_pl": 50.46
     },
     {
       "ticker": "RACE",
@@ -786,7 +787,7 @@
       "curr": "EUR",
       "fx_buy": 1.16149,
       "alloc_pct": 2.65,
-      "unrealized_pl": 12.91
+      "unrealized_pl": 13.45
     },
     {
       "ticker": "CE",
@@ -797,8 +798,8 @@
       "qty": 8,
       "avg_price": 44.91,
       "curr": "USD",
-      "alloc_pct": 2.25,
-      "unrealized_pl": -10.64
+      "alloc_pct": 2.3,
+      "unrealized_pl": -1.44
     },
     {
       "ticker": "SGBS",
@@ -809,8 +810,8 @@
       "qty": 1,
       "avg_price": 394.56,
       "curr": "USD",
-      "alloc_pct": 2.22,
-      "unrealized_pl": -51.33
+      "alloc_pct": 2.2,
+      "unrealized_pl": -51.96
     },
     {
       "ticker": "CPRT",
@@ -821,8 +822,8 @@
       "qty": 10,
       "avg_price": 31.8,
       "curr": "USD",
-      "alloc_pct": 2.17,
-      "unrealized_pl": 17.8
+      "alloc_pct": 2.18,
+      "unrealized_pl": 20.3
     },
     {
       "ticker": "FUN",
@@ -833,8 +834,8 @@
       "qty": 36,
       "avg_price": 19.52,
       "curr": "USD",
-      "alloc_pct": 2.06,
-      "unrealized_pl": -383.4
+      "alloc_pct": 2.08,
+      "unrealized_pl": -379.08
     },
     {
       "ticker": "MSTR",
@@ -845,8 +846,8 @@
       "qty": 5,
       "avg_price": 71.8,
       "curr": "USD",
-      "alloc_pct": 1.99,
-      "unrealized_pl": -51.45
+      "alloc_pct": 1.98,
+      "unrealized_pl": -51.95
     },
     {
       "ticker": "INTU",
@@ -858,7 +859,7 @@
       "avg_price": 307.37,
       "curr": "USD",
       "alloc_pct": 1.79,
-      "unrealized_pl": -29.35
+      "unrealized_pl": -28.37
     },
     {
       "ticker": "ADBE",
@@ -869,8 +870,8 @@
       "qty": 1,
       "avg_price": 486.37,
       "curr": "USD",
-      "alloc_pct": 1.33,
-      "unrealized_pl": -280.48
+      "alloc_pct": 1.32,
+      "unrealized_pl": -281.31
     },
     {
       "ticker": "FMC",
@@ -882,7 +883,7 @@
       "avg_price": 14.75,
       "curr": "USD",
       "alloc_pct": 0.47,
-      "unrealized_pl": -251.02
+      "unrealized_pl": -252.12
     }
   ],
   "snapshot": {
@@ -1148,7 +1149,7 @@
       }
     }
   },
-  "source": "tradingview",
+  "source": "online",
   "dividends": [
     {
       "date": "2026-12-10",
