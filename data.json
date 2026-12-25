@@ -1,6 +1,6 @@
 {
   "_comment": "Aggiorna qui i Fair Value senza toccare index.html. Le chiavi in 'db' fanno override dei valori nell'HTML. I prezzi vengono aggiornati automaticamente dal GitHub Action giornaliero.",
-  "prices_updated": "2026-12-24T20:41:13Z",
+  "prices_updated": "2026-12-25T01:19:57Z",
   "db": {
     "DIA": {
       "name": "DiaSorin",
@@ -11,7 +11,7 @@
       "yf": "DIA.MI",
       "divYield": 1.63,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "30.2",
         "eps": "2.64",
@@ -53,7 +53,7 @@
       "yf": "ERG.MI",
       "divYield": 4.13,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "68.7",
         "eps": "0.35",
@@ -98,7 +98,7 @@
       "yf": "RACE.MI",
       "divYield": 0.94,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "40.5",
         "eps": "9.52",
@@ -134,13 +134,13 @@
     "GOOG": {
       "name": "Alphabet",
       "fv": 108.58,
-      "price": 289.2,
+      "price": 285.5,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "GOOG",
       "divYield": 0.3,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "15.1",
         "eps": "19.15",
@@ -176,13 +176,13 @@
     "MC": {
       "name": "LVMH",
       "fv": 592.94,
-      "price": 373.2,
+      "price": 372.3,
       "curr": "€",
       "ex": "EPA",
       "yf": "MC.PA",
       "divYield": 3.49,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "17.0",
         "eps": "21.95",
@@ -218,13 +218,13 @@
     "ADBE": {
       "name": "Adobe",
       "fv": 291.17,
-      "price": 209.3,
+      "price": 205.06,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ADBE",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "11.5",
         "eps": "18.27",
@@ -260,13 +260,13 @@
     "INTU": {
       "name": "Intuit",
       "fv": 343.82,
-      "price": 284.41,
+      "price": 279.0,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "INTU",
       "divYield": 1.78,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "16.2",
         "eps": "17.50",
@@ -302,13 +302,13 @@
     "QCOM": {
       "name": "Qualcomm",
       "fv": 108.52,
-      "price": 164.86,
+      "price": 164.19,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "QCOM",
       "divYield": 2.2,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "13.0",
         "eps": "12.70",
@@ -350,7 +350,7 @@
       "yf": "STLAM.MI",
       "divYield": 0,
       "videoID": "MpwZcg3J8BE",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "N/D",
         "eps": "N/D",
@@ -397,7 +397,7 @@
       "yf": "SAP.DE",
       "divYield": 1.32,
       "videoID": "Icy8DMAwDYw",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "26.9",
         "eps": "7.04",
@@ -433,13 +433,13 @@
     "AAPL": {
       "name": "Apple Inc.",
       "fv": 117.67,
-      "price": 345.67,
+      "price": 342.43,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AAPL",
       "divYield": 0.31,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "38.5",
         "eps": "8.97",
@@ -475,13 +475,13 @@
     "MSFT": {
       "name": "Microsoft",
       "fv": 190.83,
-      "price": 466.63,
+      "price": 460.21,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MSFT",
       "divYield": 0.81,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "24.4",
         "eps": "19.15",
@@ -519,13 +519,13 @@
     "AMZN": {
       "name": "Amazon",
       "fv": 46.35,
-      "price": 274.21,
+      "price": 273.24,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AMZN",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "22.2",
         "eps": "12.37",
@@ -566,13 +566,13 @@
     "NVDA": {
       "name": "Nvidia",
       "fv": 29.86,
-      "price": 141.83,
+      "price": 140.81,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "NVDA",
       "divYield": 0.37,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "15.2",
         "eps": "9.31",
@@ -614,7 +614,7 @@
       "yf": "A2A.MI",
       "divYield": 4.74,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "MIL:A2A",
       "fv_low": 3.71,
       "fv_high": 16.9,
@@ -652,13 +652,13 @@
     "ADM": {
       "name": "Archer-Daniels",
       "fv": 35.28,
-      "price": 61.89,
+      "price": 61.35,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ADM",
       "divYield": 3.39,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:ADM",
       "fv_low": null,
       "fv_high": 188.27,
@@ -698,13 +698,13 @@
     "ADP": {
       "name": "Auto Data Proc.",
       "fv": 175.65,
-      "price": 317.59,
+      "price": 312.5,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ADP",
       "divYield": 2.18,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NASDAQ:ADP",
       "fv_low": 137.27,
       "fv_high": 215.35,
@@ -740,13 +740,13 @@
     "ADSK": {
       "name": "Autodesk Inc.",
       "fv": 130.64,
-      "price": 218.67,
+      "price": 215.8,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ADSK",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NASDAQ:ADSK",
       "fv_low": null,
       "fv_high": 184.89,
@@ -784,13 +784,13 @@
     "AMAT": {
       "name": "Applied Materials",
       "fv": 97.33,
-      "price": 297.52,
+      "price": 302.12,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AMAT",
       "divYield": 0.68,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NASDAQ:AMAT",
       "fv_low": 88.18,
       "fv_high": 139.46,
@@ -826,13 +826,13 @@
     "AMD": {
       "name": "AMD",
       "fv": 19.02,
-      "price": 481.1,
+      "price": 487.62,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AMD",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NASDAQ:AMD",
       "fv_low": null,
       "fv_high": 49.24,
@@ -870,13 +870,13 @@
     "ASML": {
       "name": "ASML Holding",
       "fv": 306.49,
-      "price": 1344.54,
+      "price": 1365.01,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ASML",
       "divYield": 0.58,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NASDAQ:ASML",
       "fv_low": 165.24,
       "fv_high": 630.66,
@@ -912,13 +912,13 @@
     "AXP": {
       "name": "American Express",
       "fv": 369.58,
-      "price": 306.66,
+      "price": 302.54,
       "curr": "$",
       "ex": "NYSE",
       "yf": "AXP",
       "divYield": 1.21,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:AXP",
       "fv_low": 176.14,
       "fv_high": 565.29,
@@ -954,13 +954,13 @@
     "BAC": {
       "name": "Bank of America",
       "fv": 82.47,
-      "price": 47.45,
+      "price": 46.89,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BAC",
       "divYield": 2.47,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:BAC",
       "fv_low": null,
       "fv_high": 246.1,
@@ -1005,7 +1005,7 @@
       "yf": "BAYN.DE",
       "divYield": 0.2,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "XETR:BAYN",
       "fv_low": 36.32,
       "fv_high": 219.31,
@@ -1044,13 +1044,13 @@
     "BATS": {
       "name": "Brit. Am. Tobacco",
       "fv": 8379.56,
-      "price": 4520,
+      "price": 4564.39,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "BATS.L",
       "divYield": 5.32,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "LSE:BATS",
       "fv_low": 4786.73,
       "fv_high": 9230.2,
@@ -1090,13 +1090,13 @@
     "BC": {
       "name": "Brunswick Corp",
       "fv": 56.28,
-      "price": 72.04,
+      "price": 70.77,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BC",
       "divYield": 2.49,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:BC",
       "fv_low": 31.76,
       "fv_high": 154.97,
@@ -1134,13 +1134,13 @@
     "BNG": {
       "name": "Bunge Global",
       "fv": null,
-      "price": 87.81,
+      "price": 87.41,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BG",
       "divYield": 3.27,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:BG",
       "fv_low": null,
       "fv_high": 298.78,
@@ -1186,7 +1186,7 @@
       "yf": "BRE.MI",
       "divYield": 2.88,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "MIL:BRE",
       "fv_low": 3.81,
       "fv_high": 19.46,
@@ -1224,13 +1224,13 @@
     "BRK.B": {
       "name": "Berkshire Hath.",
       "fv": 381.01,
-      "price": 587.84,
+      "price": 585.42,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BRK-B",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:BRK.B",
       "fv_low": 200.75,
       "fv_high": 539.7,
@@ -1269,13 +1269,13 @@
     "CAT": {
       "name": "Caterpillar",
       "fv": 182.87,
-      "price": 588.78,
+      "price": 586.4,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CAT",
       "divYield": 1.07,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:CAT",
       "fv_low": 135.5,
       "fv_high": 297.32,
@@ -1313,13 +1313,13 @@
     "CE": {
       "name": "Celanese",
       "fv": 147.94,
-      "price": 44.53,
+      "price": 44.73,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CE",
       "divYield": 0.27,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "18.7",
         "eps": "2.38",
@@ -1358,13 +1358,13 @@
     "CNC": {
       "name": "Centene",
       "fv": 164.55,
-      "price": 64.35,
+      "price": 63.93,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CNC",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:CNC",
       "fv_low": null,
       "fv_high": 320.69,
@@ -1402,13 +1402,13 @@
     "COST": {
       "name": "Costco Wholesale",
       "fv": 344.97,
-      "price": 1051.81,
+      "price": 1046.57,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "COST",
       "divYield": 0.55,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NASDAQ:COST",
       "fv_low": 207.25,
       "fv_high": 442.77,
@@ -1450,7 +1450,7 @@
       "yf": "CPR.MI",
       "divYield": 1.43,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "MIL:CPR",
       "fv_low": null,
       "fv_high": 11,
@@ -1490,13 +1490,13 @@
     "CRM": {
       "name": "Salesforce",
       "fv": 117.17,
-      "price": 156.67,
+      "price": 153.8,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CRM",
       "divYield": 1.13,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:CRM",
       "fv_low": 107.37,
       "fv_high": 193.45,
@@ -1532,13 +1532,13 @@
     "CVX": {
       "name": "Chevron",
       "fv": 169.29,
-      "price": 209.73,
+      "price": 208.5,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CVX",
       "divYield": 3.41,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:CVX",
       "fv_low": null,
       "fv_high": 299.3,
@@ -1576,13 +1576,13 @@
     "DDOG": {
       "name": "Datadog",
       "fv": 37.99,
-      "price": 196.83,
+      "price": 195.2,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "DDOG",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NASDAQ:DDOG",
       "fv_low": 11.45,
       "fv_high": 44.83,
@@ -1624,7 +1624,7 @@
       "yf": "ENI.MI",
       "divYield": 4.37,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "MIL:ENI",
       "fv_low": null,
       "fv_high": 82.84,
@@ -1669,7 +1669,7 @@
       "yf": "ENEL.MI",
       "divYield": 4.86,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "MIL:ENEL",
       "fv_low": null,
       "fv_high": 15.43,
@@ -1715,7 +1715,7 @@
       "yf": "G.MI",
       "divYield": 3.57,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "MIL:G",
       "fv_low": 26.4,
       "fv_high": 346.69,
@@ -1751,13 +1751,13 @@
     "IBM": {
       "name": "IBM",
       "fv": 194.53,
-      "price": 284.53,
+      "price": 280.08,
       "curr": "$",
       "ex": "NYSE",
       "yf": "IBM",
       "divYield": 2.41,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:IBM",
       "fv_low": 165.67,
       "fv_high": 314.1,
@@ -1795,13 +1795,13 @@
     "INTC": {
       "name": "Intel",
       "fv": 19.41,
-      "price": 57.07,
+      "price": 58.0,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "INTC",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NASDAQ:INTC",
       "fv_low": null,
       "fv_high": 35.96,
@@ -1841,13 +1841,13 @@
     "IP": {
       "name": "International Paper",
       "fv": 40.43,
-      "price": 30.1,
+      "price": 29.55,
       "curr": "$",
       "ex": "NYSE",
       "yf": "IP",
       "divYield": 6.26,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:IP",
       "fv_low": null,
       "fv_high": 91.19,
@@ -1893,7 +1893,7 @@
       "yf": "ISP.MI",
       "divYield": 7.09,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "MIL:ISP",
       "fv_low": null,
       "fv_high": 75.56,
@@ -1938,7 +1938,7 @@
       "yf": "LDO.MI",
       "divYield": 1.03,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "MIL:LDO",
       "fv_low": null,
       "fv_high": 50.58,
@@ -1978,13 +1978,13 @@
     "LULU": {
       "name": "Lululemon",
       "fv": 170.53,
-      "price": 96.18,
+      "price": 95.47,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "LULU",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "8.5",
         "eps": "11.35",
@@ -2022,13 +2022,13 @@
     "MA": {
       "name": "Mastercard",
       "fv": 259.78,
-      "price": 685.49,
+      "price": 673.37,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MA",
       "divYield": 0.52,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:MA",
       "fv_low": 229.45,
       "fv_high": 299.5,
@@ -2070,7 +2070,7 @@
       "yf": "MONC.MI",
       "divYield": 3.9,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "MIL:MONC",
       "fv_low": 46.98,
       "fv_high": 88.96,
@@ -2106,13 +2106,13 @@
     "OXY": {
       "name": "Occidental Petroleum",
       "fv": 52.9,
-      "price": 52.54,
+      "price": 51.93,
       "curr": "$",
       "ex": "NYSE",
       "yf": "OXY",
       "divYield": 2,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "tv": "NYSE:OXY",
       "fv_low": 15.27,
       "fv_high": 98.89,
@@ -2148,13 +2148,13 @@
     "TTD": {
       "name": "The Trade Desk",
       "fv": 21.71,
-      "price": 15.33,
+      "price": 15.02,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TTD",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "22.2",
         "eps": "0.69",
@@ -2190,13 +2190,13 @@
     "TRI": {
       "name": "Thomson Reuters",
       "fv": 73.09,
-      "price": 102.19,
+      "price": 100.86,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TRI",
       "divYield": 2.51,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "29.4",
         "eps": "3.48",
@@ -2232,13 +2232,13 @@
     "PFE": {
       "name": "Pfizer",
       "fv": 50.52,
-      "price": 26.71,
+      "price": 26.45,
       "curr": "$",
       "ex": "NYSE",
       "yf": "PFE",
       "divYield": 6.5,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "38.2",
         "eps": "0.70",
@@ -2276,13 +2276,13 @@
     "BSX": {
       "name": "Boston Scientific",
       "fv": 26.2,
-      "price": 47.05,
+      "price": 46.53,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BSX",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "19.9",
         "eps": "2.36",
@@ -2321,13 +2321,13 @@
     "BLDR": {
       "name": "Builders FirstSource",
       "fv": 95.23,
-      "price": 46.97,
+      "price": 46.9,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BLDR",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "124.4",
         "eps": "0.38",
@@ -2365,13 +2365,13 @@
     "CPRT": {
       "name": "Copart",
       "fv": 18.9,
-      "price": 34.14,
+      "price": 33.83,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CPRT",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "22.9",
         "eps": "1.49",
@@ -2409,13 +2409,13 @@
     "EL": {
       "name": "EssilorLuxottica",
       "fv": 218.62,
-      "price": 158.75,
+      "price": 158.7,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "EL.PA",
       "divYield": 2.52,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "29.7",
         "eps": "5.35",
@@ -2451,13 +2451,13 @@
     "BR": {
       "name": "Broadridge Financial",
       "fv": 131.74,
-      "price": 198.3,
+      "price": 196.99,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BR",
       "divYield": 1.79,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "21.9",
         "eps": "9.05",
@@ -2493,13 +2493,13 @@
     "BF.B": {
       "name": "Brown-Forman B",
       "fv": 25.49,
-      "price": 27.75,
+      "price": 27.35,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BF-B",
       "divYield": 3.38,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "17.8",
         "eps": "1.56",
@@ -2535,13 +2535,13 @@
     "PDD": {
       "name": "PDD Holdings",
       "fv": 314.67,
-      "price": 90.13,
+      "price": 89.88,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PDD",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "9.8",
         "eps": "9.23",
@@ -2579,13 +2579,13 @@
     "FUN": {
       "name": "Six Flags Entertain.",
       "fv": 35.85,
-      "price": 9.58,
+      "price": 8.99,
       "curr": "$",
       "ex": "NYSE",
       "yf": "FUN",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "N/D",
         "eps": "-9.14",
@@ -2625,13 +2625,13 @@
     "FMC": {
       "name": "FMC Corporation",
       "fv": 34.57,
-      "price": 3.39,
+      "price": 3.29,
       "curr": "$",
       "ex": "NYSE",
       "yf": "FMC",
       "divYield": 9.73,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "N/D",
         "eps": "-33.05",
@@ -2671,13 +2671,13 @@
     "SGBS": {
       "name": "Sprott Gold Miners",
       "fv": null,
-      "price": 347.53,
+      "price": 342.6,
       "curr": "$",
       "ex": "LSE",
       "yf": "SGBS.L",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "N/D",
         "eps": "N/D",
@@ -2713,13 +2713,13 @@
     "NFLX": {
       "name": "Netflix",
       "fv": 3.23,
-      "price": 65.59,
+      "price": 64.75,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "NFLX",
       "divYield": 0,
       "videoID": null,
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "fund": {
         "pe": "19.0",
         "eps": "3.46",
@@ -2797,7 +2797,7 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-03-11"
     },
@@ -2844,14 +2844,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Chimica e materiali",
       "earn_next": "2027-02-25"
     },
     "NOC": {
       "name": "Northrop Grumman",
       "fv": 423.12,
-      "price": 582.24,
+      "price": 578.61,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NOC",
@@ -2889,14 +2889,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-01-26"
     },
     "RTX": {
       "name": "RTX Corp",
       "fv": 87.73,
-      "price": 211.38,
+      "price": 209.39,
       "curr": "$",
       "ex": "NYSE",
       "yf": "RTX",
@@ -2933,14 +2933,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-01-26"
     },
     "LMT": {
       "name": "Lockheed Martin",
       "fv": 556.04,
-      "price": 624.79,
+      "price": 620.56,
       "curr": "$",
       "ex": "NYSE",
       "yf": "LMT",
@@ -2975,14 +2975,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-01-26"
     },
     "GD": {
       "name": "General Dynamics",
       "fv": 262.08,
-      "price": 381.32,
+      "price": 379.17,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GD",
@@ -3017,14 +3017,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-01-27"
     },
     "HWM": {
       "name": "Howmet Aerospace",
       "fv": 4.14,
-      "price": 249.84,
+      "price": 247.61,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HWM",
@@ -3063,14 +3063,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-16"
     },
     "HON": {
       "name": "Honeywell",
       "fv": 256.24,
-      "price": 234.48,
+      "price": 231.82,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "HON",
@@ -3105,14 +3105,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Industria",
       "earn_next": "2027-02-04"
     },
     "BA": {
       "name": "Boeing",
       "fv": 9.19,
-      "price": 162.22,
+      "price": 161.19,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BA",
@@ -3151,14 +3151,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-01-27"
     },
     "UNP": {
       "name": "Union Pacific",
       "fv": 164.21,
-      "price": 290.1,
+      "price": 288.9,
       "curr": "$",
       "ex": "NYSE",
       "yf": "UNP",
@@ -3195,14 +3195,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Trasporti",
       "earn_next": "2027-01-28"
     },
     "UPS": {
       "name": "UPS",
       "fv": 91.57,
-      "price": 115.13,
+      "price": 113.98,
       "curr": "$",
       "ex": "NYSE",
       "yf": "UPS",
@@ -3240,14 +3240,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Trasporti",
       "earn_next": "2027-02-02"
     },
     "FDX": {
       "name": "FedEx",
       "fv": 185.57,
-      "price": 311.5,
+      "price": 309.44,
       "curr": "$",
       "ex": "NYSE",
       "yf": "FDX",
@@ -3286,14 +3286,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Trasporti",
       "earn_next": "2027-02-02"
     },
     "DE": {
       "name": "Deere & Company",
       "fv": 143.96,
-      "price": 641.24,
+      "price": 638.08,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DE",
@@ -3332,14 +3332,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Industria",
       "earn_next": "2027-02-18"
     },
     "KMI": {
       "name": "Kinder Morgan",
       "fv": 28.03,
-      "price": 34.06,
+      "price": 33.58,
       "curr": "$",
       "ex": "NYSE",
       "yf": "KMI",
@@ -3376,14 +3376,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Servizi industriali",
       "earn_next": "2027-01-20"
     },
     "COP": {
       "name": "ConocoPhillips",
       "fv": 124.99,
-      "price": 136.24,
+      "price": 135.37,
       "curr": "$",
       "ex": "NYSE",
       "yf": "COP",
@@ -3420,14 +3420,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Energia",
       "earn_next": "2027-02-04"
     },
     "DVN": {
       "name": "Devon Energy",
       "fv": 25.55,
-      "price": 43.59,
+      "price": 42.86,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DVN",
@@ -3466,14 +3466,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Energia",
       "earn_next": "2027-02-16"
     },
     "SLB": {
       "name": "Schlumberger",
       "fv": 49.94,
-      "price": 47.03,
+      "price": 46.38,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SLB",
@@ -3508,14 +3508,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Servizi industriali",
       "earn_next": "2027-01-22"
     },
     "XOM": {
       "name": "ExxonMobil",
       "fv": 104.16,
-      "price": 160.16,
+      "price": 159.18,
       "curr": "$",
       "ex": "NYSE",
       "yf": "XOM",
@@ -3552,14 +3552,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Energia",
       "earn_next": "2027-02-02"
     },
     "ABBV": {
       "name": "AbbVie",
       "fv": 255.3,
-      "price": 292.62,
+      "price": 290.74,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ABBV",
@@ -3596,14 +3596,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-03"
     },
     "MRK": {
       "name": "Merck & Co",
       "fv": 105.62,
-      "price": 138.86,
+      "price": 137.88,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MRK",
@@ -3640,14 +3640,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-02"
     },
     "LLY": {
       "name": "Eli Lilly",
       "fv": 239.94,
-      "price": 1349.81,
+      "price": 1329.23,
       "curr": "$",
       "ex": "NYSE",
       "yf": "LLY",
@@ -3682,14 +3682,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-10"
     },
     "MDT": {
       "name": "Medtronic",
       "fv": 85.4,
-      "price": 94.26,
+      "price": 93.34,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MDT",
@@ -3724,14 +3724,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-23"
     },
     "BDX": {
       "name": "Becton Dickinson",
       "fv": 173.51,
-      "price": 212.41,
+      "price": 210.63,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BDX",
@@ -3768,14 +3768,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-04"
     },
     "DHR": {
       "name": "Danaher",
       "fv": 108.61,
-      "price": 239.49,
+      "price": 236.64,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DHR",
@@ -3810,14 +3810,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-01-27"
     },
     "TMO": {
       "name": "Thermo Fisher",
       "fv": 304.43,
-      "price": 728.27,
+      "price": 719.78,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TMO",
@@ -3854,14 +3854,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-04"
     },
     "MTD": {
       "name": "Mettler-Toledo",
       "fv": 556.78,
-      "price": 1692.52,
+      "price": 1670.86,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MTD",
@@ -3896,14 +3896,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-11"
     },
     "REGN": {
       "name": "Regeneron Pharma",
       "fv": 713.31,
-      "price": 1049.51,
+      "price": 1043.34,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "REGN",
@@ -3938,14 +3938,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-01-29"
     },
     "GILD": {
       "name": "Gilead Sciences",
       "fv": 157.47,
-      "price": 163.33,
+      "price": 161.97,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "GILD",
@@ -3980,14 +3980,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-04"
     },
     "ISRG": {
       "name": "Intuitive Surgical",
       "fv": 109.33,
-      "price": 438.28,
+      "price": 436.0,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ISRG",
@@ -4022,14 +4022,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-01-26"
     },
     "VRTX": {
       "name": "Vertex Pharma",
       "fv": 279.74,
-      "price": 525.41,
+      "price": 522.31,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "VRTX",
@@ -4066,14 +4066,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-09"
     },
     "ELV": {
       "name": "Elevance Health",
       "fv": 652.17,
-      "price": 387.53,
+      "price": 383.4,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ELV",
@@ -4110,14 +4110,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Servizi sanitari",
       "earn_next": "2027-01-27"
     },
     "UNH": {
       "name": "UnitedHealth",
       "fv": 571.82,
-      "price": 350.35,
+      "price": 346.31,
       "curr": "$",
       "ex": "NYSE",
       "yf": "UNH",
@@ -4154,14 +4154,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Servizi sanitari",
       "earn_next": "2027-01-15"
     },
     "CVS": {
       "name": "CVS Health",
       "fv": 208.31,
-      "price": 80.43,
+      "price": 79.34,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CVS",
@@ -4198,14 +4198,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-02-17"
     },
     "NVO": {
       "name": "Novo Nordisk ADR",
       "fv": 57.61,
-      "price": 39.61,
+      "price": 39.28,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NVO",
@@ -4242,14 +4242,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-03"
     },
     "JPM": {
       "name": "JPMorgan Chase",
       "fv": 556.22,
-      "price": 311.5,
+      "price": 308.99,
       "curr": "$",
       "ex": "NYSE",
       "yf": "JPM",
@@ -4287,14 +4287,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Finanza",
       "earn_next": "2027-01-14"
     },
     "BLK": {
       "name": "BlackRock",
       "fv": 451.8,
-      "price": 1142.03,
+      "price": 1129.72,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BLK",
@@ -4331,14 +4331,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Finanza",
       "earn_next": "2027-01-21"
     },
     "C": {
       "name": "Citigroup",
       "fv": 176.75,
-      "price": 112.22,
+      "price": 111.48,
       "curr": "$",
       "ex": "NYSE",
       "yf": "C",
@@ -4376,14 +4376,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Finanza",
       "earn_next": "2027-01-14"
     },
     "GS": {
       "name": "Goldman Sachs",
       "fv": 1032.91,
-      "price": 819.19,
+      "price": 815.61,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GS",
@@ -4421,14 +4421,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Finanza",
       "earn_next": "2027-01-19"
     },
     "V": {
       "name": "Visa",
       "fv": 200.52,
-      "price": 447.41,
+      "price": 440.76,
       "curr": "$",
       "ex": "NYSE",
       "yf": "V",
@@ -4463,14 +4463,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Finanza",
       "earn_next": "2027-01-28"
     },
     "MCO": {
       "name": "Moody's Corp",
       "fv": 189.11,
-      "price": 485.5,
+      "price": 481.99,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MCO",
@@ -4505,14 +4505,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Servizi alle imprese",
       "earn_next": "2027-02-05"
     },
     "CB": {
       "name": "Chubb",
       "fv": 774.41,
-      "price": 362.98,
+      "price": 360.47,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CB",
@@ -4547,14 +4547,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Finanza",
       "earn_next": "2027-02-02"
     },
     "L": {
       "name": "Loews Corp",
       "fv": 219.89,
-      "price": 106.36,
+      "price": 105.45,
       "curr": "$",
       "ex": "NYSE",
       "yf": "L",
@@ -4589,14 +4589,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Finanza",
       "earn_next": "2027-02-08"
     },
     "RSG": {
       "name": "Republic Services",
       "fv": 134.62,
-      "price": 248.44,
+      "price": 246.42,
       "curr": "$",
       "ex": "NYSE",
       "yf": "RSG",
@@ -4633,14 +4633,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Servizi industriali",
       "earn_next": "2027-02-23"
     },
     "WM": {
       "name": "Waste Management",
       "fv": 150.14,
-      "price": 241.52,
+      "price": 238.9,
       "curr": "$",
       "ex": "NYSE",
       "yf": "WM",
@@ -4678,14 +4678,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Servizi industriali",
       "earn_next": "2027-02-03"
     },
     "PM": {
       "name": "Philip Morris",
       "fv": 143.55,
-      "price": 184.37,
+      "price": 183.87,
       "curr": "$",
       "ex": "NYSE",
       "yf": "PM",
@@ -4720,14 +4720,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-11"
     },
     "PEP": {
       "name": "PepsiCo",
       "fv": 122.12,
-      "price": 141.93,
+      "price": 139.7,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PEP",
@@ -4764,14 +4764,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-10"
     },
     "KO": {
       "name": "Coca-Cola",
       "fv": 44.99,
-      "price": 94.07,
+      "price": 93.59,
       "curr": "$",
       "ex": "NYSE",
       "yf": "KO",
@@ -4808,14 +4808,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-16"
     },
     "AZO": {
       "name": "AutoZone",
       "fv": 2830.77,
-      "price": 3055.06,
+      "price": 2978.76,
       "curr": "$",
       "ex": "NYSE",
       "yf": "AZO",
@@ -4853,14 +4853,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-03-02"
     },
     "MO": {
       "name": "Altria Group",
       "fv": 94.78,
-      "price": 77.42,
+      "price": 76.83,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MO",
@@ -4897,14 +4897,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-04"
     },
     "CL": {
       "name": "Colgate-Palmolive",
       "fv": 83.27,
-      "price": 96.31,
+      "price": 95.81,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CL",
@@ -4941,14 +4941,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Beni di consumo",
       "earn_next": "2027-01-22"
     },
     "PG": {
       "name": "Procter & Gamble",
       "fv": 118.93,
-      "price": 176.49,
+      "price": 175.13,
       "curr": "$",
       "ex": "NYSE",
       "yf": "PG",
@@ -4983,14 +4983,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Beni di consumo",
       "earn_next": "2027-01-22"
     },
     "GIS": {
       "name": "General Mills",
       "fv": 99.75,
-      "price": 30.93,
+      "price": 30.25,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GIS",
@@ -5029,14 +5029,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Beni di consumo",
       "earn_next": "2027-03-24"
     },
     "HD": {
       "name": "Home Depot",
       "fv": 260.27,
-      "price": 332.4,
+      "price": 331.41,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HD",
@@ -5071,14 +5071,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-02-23"
     },
     "ROST": {
       "name": "Ross Stores",
       "fv": 102.6,
-      "price": 193.74,
+      "price": 196.16,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ROST",
@@ -5113,14 +5113,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-03-09"
     },
     "ORLY": {
       "name": "O'Reilly Automotive",
       "fv": 50.03,
-      "price": 89.67,
+      "price": 88.65,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ORLY",
@@ -5158,14 +5158,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-02-10"
     },
     "DG": {
       "name": "Dollar General",
       "fv": 182.86,
-      "price": 139.51,
+      "price": 140.65,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DG",
@@ -5202,14 +5202,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-03-18"
     },
     "MCD": {
       "name": "McDonald's",
       "fv": 182.87,
-      "price": 287.03,
+      "price": 284.84,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MCD",
@@ -5246,14 +5246,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-01-28"
     },
     "NKE": {
       "name": "Nike",
       "fv": 40.21,
-      "price": 33.29,
+      "price": 33.01,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NKE",
@@ -5290,14 +5290,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Beni di consumo",
       "earn_next": "2027-03-25"
     },
     "DIS": {
       "name": "Walt Disney",
       "fv": 63.4,
-      "price": 136.27,
+      "price": 134.94,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DIS",
@@ -5334,14 +5334,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-02-10"
     },
     "VZ": {
       "name": "Verizon",
       "fv": 89.05,
-      "price": 51.29,
+      "price": 50.86,
       "curr": "$",
       "ex": "NYSE",
       "yf": "VZ",
@@ -5379,14 +5379,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Telecomunicazioni",
       "earn_next": "2027-01-26"
     },
     "T": {
       "name": "AT&T",
       "fv": 52.43,
-      "price": 24.44,
+      "price": 24.18,
       "curr": "$",
       "ex": "NYSE",
       "yf": "T",
@@ -5424,14 +5424,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Telecomunicazioni",
       "earn_next": "2027-01-27"
     },
     "CHTR": {
       "name": "Charter Comm.",
       "fv": 529.66,
-      "price": 184.47,
+      "price": 179.18,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CHTR",
@@ -5468,14 +5468,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-01-29"
     },
     "TMUS": {
       "name": "T-Mobile US",
       "fv": 53.36,
-      "price": 172.89,
+      "price": 169.48,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TMUS",
@@ -5513,14 +5513,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Telecomunicazioni",
       "earn_next": "2027-01-28"
     },
     "RCL": {
       "name": "Royal Caribbean",
       "fv": 18.51,
-      "price": 309.44,
+      "price": 309.61,
       "curr": "$",
       "ex": "NYSE",
       "yf": "RCL",
@@ -5559,14 +5559,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-02-04"
     },
     "META": {
       "name": "Meta Platforms",
       "fv": 319.08,
-      "price": 736.89,
+      "price": 730.22,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "META",
@@ -5603,14 +5603,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-03"
     },
     "TSLA": {
       "name": "Tesla",
       "fv": 20.18,
-      "price": 393.52,
+      "price": 394.02,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TSLA",
@@ -5648,14 +5648,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-02-03"
     },
     "AVGO": {
       "name": "Broadcom",
       "fv": 101.95,
-      "price": 398.38,
+      "price": 399.65,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AVGO",
@@ -5690,14 +5690,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-03-11"
     },
     "ORCL": {
       "name": "Oracle",
       "fv": 74.01,
-      "price": 120.04,
+      "price": 117.82,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ORCL",
@@ -5737,14 +5737,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Software e servizi IT",
       "earn_next": "2027-03-15"
     },
     "TXN": {
       "name": "Texas Instruments",
       "fv": 79.15,
-      "price": 293.69,
+      "price": 293.7,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TXN",
@@ -5781,14 +5781,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-01-26"
     },
     "BKNG": {
       "name": "Booking Holdings",
       "fv": 159.2,
-      "price": 153,
+      "price": 151.22,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "BKNG",
@@ -5825,14 +5825,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-02-25"
     },
     "SHOP": {
       "name": "Shopify",
       "fv": 8.04,
-      "price": 179.99,
+      "price": 178.48,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "SHOP",
@@ -5869,14 +5869,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Servizi alle imprese",
       "earn_next": "2027-02-17"
     },
     "CRWD": {
       "name": "CrowdStrike",
       "fv": 20.31,
-      "price": 259.64,
+      "price": 257.07,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CRWD",
@@ -5913,14 +5913,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Software e servizi IT",
       "earn_next": "2027-03-09"
     },
     "FTNT": {
       "name": "Fortinet",
       "fv": 44.35,
-      "price": 202.14,
+      "price": 199.41,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "FTNT",
@@ -5955,14 +5955,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-09"
     },
     "PLTR": {
       "name": "Palantir",
       "fv": 7.72,
-      "price": 208.16,
+      "price": 207.83,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PLTR",
@@ -5999,14 +5999,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-17"
     },
     "PANW": {
       "name": "Palo Alto Networks",
       "fv": 75.47,
-      "price": 500.95,
+      "price": 496.6,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PANW",
@@ -6041,14 +6041,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-23"
     },
     "NEE": {
       "name": "NextEra Energy",
       "fv": 16.2,
-      "price": 83.95,
+      "price": 83.53,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NEE",
@@ -6087,14 +6087,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Utility",
       "earn_next": "2027-01-26"
     },
     "CME": {
       "name": "CME Group",
       "fv": 187.88,
-      "price": 321.96,
+      "price": 319.65,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CME",
@@ -6129,14 +6129,14 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Finanza",
       "earn_next": "2027-02-03"
     },
     "ACN": {
       "name": "Accenture",
       "fv": 249.39,
-      "price": 225.76,
+      "price": 223.89,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ACN",
@@ -6171,7 +6171,7 @@
       },
       "fv_source": "indicatore",
       "fv_updated": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-25",
       "settore": "Software e servizi IT",
       "earn_next": "2027-03-25"
     },
@@ -6219,7 +6219,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Telecomunicazioni",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TEN": {
       "name": "Tenaris",
@@ -6263,7 +6263,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Materie prime",
       "earn_next": "2027-02-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "PRY": {
       "name": "Prysmian",
@@ -6305,7 +6305,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-03-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SRG": {
       "name": "Snam",
@@ -6353,7 +6353,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-03-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TRN": {
       "name": "Terna",
@@ -6400,7 +6400,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-03-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "IG": {
       "name": "Italgas",
@@ -6446,7 +6446,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-03-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "HER": {
       "name": "Hera",
@@ -6491,7 +6491,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-03-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "AMP": {
       "name": "Amplifon",
@@ -6533,7 +6533,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Distribuzione",
       "earn_next": "2027-03-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "REC": {
       "name": "Recordati",
@@ -6617,7 +6617,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Materie prime",
       "earn_next": "2027-04-01",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "STMMI": {
       "name": "STMicroelectronics",
@@ -6663,7 +6663,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-01-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "NEXI": {
       "name": "Nexi",
@@ -6708,12 +6708,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi alle imprese",
       "earn_next": "2027-03-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "IVG": {
       "name": "Iveco Group",
       "fv": 48.09,
-      "price": 14.39,
+      "price": 14.4,
       "curr": "€",
       "ex": "MIL",
       "yf": "IVG.MI",
@@ -6753,7 +6753,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-02-05",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "PIRC": {
       "name": "Pirelli",
@@ -6795,7 +6795,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-03-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SPM": {
       "name": "Saipem",
@@ -6839,7 +6839,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi industriali",
       "earn_next": "2027-03-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "INW": {
       "name": "Inwit",
@@ -6884,7 +6884,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Telecomunicazioni",
       "earn_next": "2027-03-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TGYM": {
       "name": "Technogym",
@@ -6926,7 +6926,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-03-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "REY": {
       "name": "Reply",
@@ -6968,7 +6968,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi alle imprese",
       "earn_next": "2027-03-16",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DLG": {
       "name": "De'Longhi",
@@ -7010,7 +7010,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-01-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SFER": {
       "name": "Salvatore Ferragamo",
@@ -7055,12 +7055,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-03-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "FCT": {
       "name": "Fincantieri",
       "fv": 31.34,
-      "price": 14.37,
+      "price": 14.36,
       "curr": "€",
       "ex": "MIL",
       "yf": "FCT.MI",
@@ -7099,7 +7099,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-03-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ENAV": {
       "name": "Enav",
@@ -7143,7 +7143,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Trasporti",
       "earn_next": "2027-04-21",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "IRE": {
       "name": "Iren",
@@ -7190,7 +7190,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-03-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ACE": {
       "name": "Acea",
@@ -7237,7 +7237,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-03-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DAN": {
       "name": "Danieli",
@@ -7281,7 +7281,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-03-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MARR": {
       "name": "Marr",
@@ -7327,12 +7327,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Distribuzione",
       "earn_next": "2027-03-16",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "OR": {
       "name": "L'Oréal",
       "fv": 347.36,
-      "price": 456,
+      "price": 453.75,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "OR.PA",
@@ -7369,12 +7369,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "RMS": {
       "name": "Hermès",
       "fv": 957.9,
-      "price": 1207,
+      "price": 1193.5,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "RMS.PA",
@@ -7411,12 +7411,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-12",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "AIR": {
       "name": "Airbus",
       "fv": 100.18,
-      "price": 210.2,
+      "price": 210.35,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "AIR.PA",
@@ -7456,7 +7456,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SU": {
       "name": "Schneider Electric",
@@ -7498,12 +7498,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "AI": {
       "name": "Air Liquide",
       "fv": 114.59,
-      "price": 186,
+      "price": 184.88,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "AI.PA",
@@ -7542,12 +7542,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TTE": {
       "name": "TotalEnergies",
       "fv": 143.04,
-      "price": 78.89,
+      "price": 79.03,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "TTE.PA",
@@ -7587,12 +7587,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Energia",
       "earn_next": "2027-02-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SAN": {
       "name": "Sanofi",
       "fv": 185.98,
-      "price": 100.8,
+      "price": 100.66,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "SAN.PA",
@@ -7631,12 +7631,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": null,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "KER": {
       "name": "Kering",
       "fv": 342.88,
-      "price": 151.14,
+      "price": 150.0,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "KER.PA",
@@ -7675,12 +7675,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "RI": {
       "name": "Pernod Ricard",
       "fv": 130.64,
-      "price": 68.08,
+      "price": 68.06,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "RI.PA",
@@ -7719,12 +7719,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "BN": {
       "name": "Danone",
       "fv": 118.85,
-      "price": 66.84,
+      "price": 66.56,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "BN.PA",
@@ -7763,12 +7763,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SAF": {
       "name": "Safran",
       "fv": 240.81,
-      "price": 331.2,
+      "price": 328.9,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "SAF.PA",
@@ -7805,12 +7805,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CAP": {
       "name": "Capgemini",
       "fv": 255.15,
-      "price": 129.75,
+      "price": 128.95,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "CAP.PA",
@@ -7847,12 +7847,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-16",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DSY": {
       "name": "Dassault Systèmes",
       "fv": 25.44,
-      "price": 23.47,
+      "price": 23.46,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "DSY.PA",
@@ -7889,12 +7889,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ML": {
       "name": "Michelin",
       "fv": 60.95,
-      "price": 33.14,
+      "price": 32.94,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "ML.PA",
@@ -7931,12 +7931,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "VIE": {
       "name": "Veolia",
       "fv": 53.86,
-      "price": 36.06,
+      "price": 35.97,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "VIE.PA",
@@ -7975,12 +7975,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ENGI": {
       "name": "Engie",
       "fv": 28.83,
-      "price": 26.61,
+      "price": 26.54,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "ENGI.PA",
@@ -8022,7 +8022,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-03-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ORA": {
       "name": "Orange",
@@ -8067,12 +8067,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Telecomunicazioni",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "PUB": {
       "name": "Publicis",
       "fv": 238.72,
-      "price": 105.75,
+      "price": 104.85,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "PUB.PA",
@@ -8109,12 +8109,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi alle imprese",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "LR": {
       "name": "Legrand",
       "fv": 111.54,
-      "price": 138.05,
+      "price": 137.2,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "LR.PA",
@@ -8151,12 +8151,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SGO": {
       "name": "Saint-Gobain",
       "fv": 141.71,
-      "price": 73.66,
+      "price": 73.16,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "SGO.PA",
@@ -8193,12 +8193,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ADYEN": {
       "name": "Adyen",
       "fv": 648.73,
-      "price": 846.4,
+      "price": 844.6,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "ADYEN.AS",
@@ -8237,12 +8237,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi alle imprese",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "PHIA": {
       "name": "Philips",
       "fv": 30.39,
-      "price": 27.11,
+      "price": 26.98,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "PHIA.AS",
@@ -8282,12 +8282,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi sanitari",
       "earn_next": "2027-02-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "HEIA": {
       "name": "Heineken",
       "fv": 160.67,
-      "price": 82.98,
+      "price": 82.5,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "HEIA.AS",
@@ -8327,12 +8327,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "AD": {
       "name": "Ahold Delhaize",
       "fv": 140.09,
-      "price": 36.52,
+      "price": 36.23,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "AD.AS",
@@ -8371,12 +8371,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "WKL": {
       "name": "Wolters Kluwer",
       "fv": 187.4,
-      "price": 97.88,
+      "price": 97.62,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "WKL.AS",
@@ -8413,12 +8413,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "PRX": {
       "name": "Prosus",
       "fv": null,
-      "price": 34.63,
+      "price": 34.44,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "PRX.AS",
@@ -8458,12 +8458,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-06-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "UMG": {
       "name": "Universal Music Group",
       "fv": 19.31,
-      "price": 18.52,
+      "price": 18.49,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "UMG.AS",
@@ -8500,7 +8500,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi alle imprese",
       "earn_next": "2027-03-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SIE": {
       "name": "Siemens",
@@ -8542,7 +8542,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DTE": {
       "name": "Deutsche Telekom",
@@ -8587,7 +8587,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Telecomunicazioni",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "BAS": {
       "name": "BASF",
@@ -8632,7 +8632,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-02-26",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "BMW": {
       "name": "BMW",
@@ -8678,7 +8678,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-03-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MBG": {
       "name": "Mercedes-Benz",
@@ -8724,7 +8724,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "VOW3": {
       "name": "Volkswagen",
@@ -8770,7 +8770,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-03-16",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ADS": {
       "name": "adidas",
@@ -8815,7 +8815,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-03-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "IFX": {
       "name": "Infineon",
@@ -8857,7 +8857,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DHL": {
       "name": "DHL Group",
@@ -8901,7 +8901,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Trasporti",
       "earn_next": "2027-03-05",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "PUM": {
       "name": "Puma",
@@ -8947,7 +8947,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ZAL": {
       "name": "Zalando",
@@ -8991,7 +8991,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-03-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "HEN3": {
       "name": "Henkel",
@@ -9035,7 +9035,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-03-08",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "BEI": {
       "name": "Beiersdorf",
@@ -9080,7 +9080,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-03-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "P911": {
       "name": "Porsche AG",
@@ -9124,7 +9124,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-03-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SHL": {
       "name": "Siemens Healthineers",
@@ -9168,7 +9168,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ENR": {
       "name": "Siemens Energy",
@@ -9210,7 +9210,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "EOAN": {
       "name": "E.ON",
@@ -9257,7 +9257,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-02-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "RWE": {
       "name": "RWE",
@@ -9304,7 +9304,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-03-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MTX": {
       "name": "MTU Aero Engines",
@@ -9346,7 +9346,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SY1": {
       "name": "Symrise",
@@ -9390,12 +9390,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-03-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ITX": {
       "name": "Inditex",
       "fv": 57.29,
-      "price": 59.7,
+      "price": 59.44,
       "curr": "€",
       "ex": "BME",
       "yf": "ITX.MC",
@@ -9432,12 +9432,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-03-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "IBE": {
       "name": "Iberdrola",
       "fv": 7.9,
-      "price": 23.9,
+      "price": 23.88,
       "curr": "€",
       "ex": "BME",
       "yf": "IBE.MC",
@@ -9480,12 +9480,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-02-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TEF": {
       "name": "Telefónica",
       "fv": 23.75,
-      "price": 3.748,
+      "price": 3.755,
       "curr": "€",
       "ex": "BME",
       "yf": "TEF.MC",
@@ -9525,12 +9525,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Telecomunicazioni",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "REP": {
       "name": "Repsol",
       "fv": 45.54,
-      "price": 27.95,
+      "price": 28.08,
       "curr": "€",
       "ex": "BME",
       "yf": "REP.MC",
@@ -9571,12 +9571,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Energia",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "AENA": {
       "name": "Aena",
       "fv": 40.88,
-      "price": 28.5,
+      "price": 28.34,
       "curr": "€",
       "ex": "BME",
       "yf": "AENA.MC",
@@ -9615,12 +9615,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Trasporti",
       "earn_next": "2027-03-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "AMS": {
       "name": "Amadeus",
       "fv": 106.82,
-      "price": 62.48,
+      "price": 62.98,
       "curr": "€",
       "ex": "BME",
       "yf": "AMS.MC",
@@ -9659,12 +9659,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CLNX": {
       "name": "Cellnex",
       "fv": null,
-      "price": 26.85,
+      "price": 26.89,
       "curr": "€",
       "ex": "BME",
       "yf": "CLNX.MC",
@@ -9703,7 +9703,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi industriali",
       "earn_next": "2027-03-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "NESN": {
       "name": "Nestlé",
@@ -9748,7 +9748,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "NOVN": {
       "name": "Novartis",
@@ -9792,7 +9792,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ABBN": {
       "name": "ABB",
@@ -9834,12 +9834,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-01-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CFR": {
       "name": "Richemont",
       "fv": 179.7,
-      "price": 167,
+      "price": 167.0,
       "curr": "CHF",
       "ex": "SIX",
       "yf": "CFR.SW",
@@ -9876,7 +9876,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-05-14",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SIKA": {
       "name": "Sika",
@@ -9920,12 +9920,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-02-19",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "LONN": {
       "name": "Lonza",
       "fv": 54.03,
-      "price": 715,
+      "price": 715.0,
       "curr": "CHF",
       "ex": "SIX",
       "yf": "LONN.SW",
@@ -9967,12 +9967,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "GIVN": {
       "name": "Givaudan",
       "fv": 3367.62,
-      "price": 4233,
+      "price": 4233.0,
       "curr": "CHF",
       "ex": "SIX",
       "yf": "GIVN.SW",
@@ -10011,12 +10011,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ULVR": {
       "name": "Unilever",
       "fv": 5552.56,
-      "price": 5111,
+      "price": 5126.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "ULVR.L",
@@ -10056,12 +10056,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SHEL": {
       "name": "Shell",
       "fv": 5731.85,
-      "price": 3836,
+      "price": 3821.5,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "SHEL.L",
@@ -10101,12 +10101,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Energia",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "AZN": {
       "name": "AstraZeneca",
       "fv": 8900.9,
-      "price": 13916,
+      "price": 13858.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "AZN.L",
@@ -10145,12 +10145,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "GSK": {
       "name": "GSK",
       "fv": 3309.1,
-      "price": 1929,
+      "price": 1921.5,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "GSK.L",
@@ -10189,12 +10189,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DGE": {
       "name": "Diageo",
       "fv": 2088.84,
-      "price": 1918.5,
+      "price": 1914.5,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "DGE.L",
@@ -10233,12 +10233,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "BP": {
       "name": "BP",
       "fv": 948.11,
-      "price": 561.7,
+      "price": 564.1,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "BP.L",
@@ -10278,12 +10278,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Energia",
       "earn_next": "2027-02-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "RIO": {
       "name": "Rio Tinto",
       "fv": 7888.13,
-      "price": 6072,
+      "price": 6086.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RIO.L",
@@ -10322,12 +10322,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Materie prime",
       "earn_next": "2027-02-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "REL": {
       "name": "RELX",
       "fv": 2711.73,
-      "price": 3332,
+      "price": 3342.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "REL.L",
@@ -10364,12 +10364,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi alle imprese",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "RR": {
       "name": "Rolls-Royce",
       "fv": 370.99,
-      "price": 1500,
+      "price": 1494.4,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RR.L",
@@ -10408,12 +10408,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "RKT": {
       "name": "Reckitt",
       "fv": 7902.71,
-      "price": 5106,
+      "price": 5100.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RKT.L",
@@ -10452,12 +10452,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "BRBY": {
       "name": "Burberry",
       "fv": 1747.94,
-      "price": 984,
+      "price": 981.6,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "BRBY.L",
@@ -10494,12 +10494,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-05-19",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "GLEN": {
       "name": "Glencore",
       "fv": 607.5,
-      "price": 483.1,
+      "price": 485.2,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "GLEN.L",
@@ -10539,12 +10539,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Distribuzione",
       "earn_next": "2027-02-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "NG": {
       "name": "National Grid",
       "fv": null,
-      "price": 1271,
+      "price": 1265.5,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "NG.L",
@@ -10586,12 +10586,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-05-20",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TSCO": {
       "name": "Tesco",
       "fv": 662.79,
-      "price": 537,
+      "price": 534.8,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "TSCO.L",
@@ -10632,12 +10632,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-04-14",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "EXPN": {
       "name": "Experian",
       "fv": 2689.91,
-      "price": 3236,
+      "price": 3264.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "EXPN.L",
@@ -10674,12 +10674,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi alle imprese",
       "earn_next": "2027-05-19",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "AAL": {
       "name": "Anglo American",
       "fv": 1782.77,
-      "price": 3194,
+      "price": 3157.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "AAL.L",
@@ -10718,12 +10718,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Materie prime",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ADI": {
       "name": "Analog Devices",
       "fv": 130.52,
-      "price": 359.32,
+      "price": 362.62,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ADI",
@@ -10760,12 +10760,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MU": {
       "name": "Micron Technology",
       "fv": 174.56,
-      "price": 760.19,
+      "price": 771.03,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MU",
@@ -10805,12 +10805,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-03-30",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "LRCX": {
       "name": "Lam Research",
       "fv": 46.88,
-      "price": 179.05,
+      "price": 181.28,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "LRCX",
@@ -10847,12 +10847,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "KLAC": {
       "name": "KLA",
       "fv": 33.8,
-      "price": 138.6,
+      "price": 140.57,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "KLAC",
@@ -10889,12 +10889,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SNPS": {
       "name": "Synopsys",
       "fv": 129.96,
-      "price": 425.73,
+      "price": 422.41,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "SNPS",
@@ -10931,12 +10931,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CDNS": {
       "name": "Cadence Design",
       "fv": 73.87,
-      "price": 279.62,
+      "price": 278.68,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CDNS",
@@ -10973,12 +10973,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-23",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CSCO": {
       "name": "Cisco",
       "fv": 65.26,
-      "price": 133.23,
+      "price": 131.09,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CSCO",
@@ -11015,12 +11015,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ABNB": {
       "name": "Airbnb",
       "fv": 114.06,
-      "price": 184.62,
+      "price": 183.6,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ABNB",
@@ -11059,12 +11059,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-02-16",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "PYPL": {
       "name": "PayPal",
       "fv": 96.24,
-      "price": 57.17,
+      "price": 56.42,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PYPL",
@@ -11101,12 +11101,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi alle imprese",
       "earn_next": "2027-02-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ZS": {
       "name": "Zscaler",
       "fv": 61.4,
-      "price": 289.42,
+      "price": 287.24,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ZS",
@@ -11145,12 +11145,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-03-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MDB": {
       "name": "MongoDB",
       "fv": null,
-      "price": 282.11,
+      "price": 282.17,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MDB",
@@ -11189,12 +11189,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-03-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TEAM": {
       "name": "Atlassian",
       "fv": 84.86,
-      "price": 128.68,
+      "price": 125.33,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TEAM",
@@ -11233,12 +11233,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "WDAY": {
       "name": "Workday",
       "fv": 109.03,
-      "price": 167.04,
+      "price": 162.77,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "WDAY",
@@ -11275,12 +11275,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-03-01",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MRVL": {
       "name": "Marvell Technology",
       "fv": 17.67,
-      "price": 160.61,
+      "price": 164.58,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MRVL",
@@ -11319,12 +11319,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-03-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ARM": {
       "name": "Arm Holdings",
       "fv": 11.67,
-      "price": 184.79,
+      "price": 187.6,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ARM",
@@ -11361,12 +11361,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "APP": {
       "name": "AppLovin",
       "fv": 36.75,
-      "price": 505.65,
+      "price": 496.49,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "APP",
@@ -11403,12 +11403,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MELI": {
       "name": "MercadoLibre",
       "fv": 1408.38,
-      "price": 1529.8,
+      "price": 1517.36,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MELI",
@@ -11445,12 +11445,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TTWO": {
       "name": "Take-Two Interactive",
       "fv": 78.26,
-      "price": 211.25,
+      "price": 211.3,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TTWO",
@@ -11490,12 +11490,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-08",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "VRSK": {
       "name": "Verisk Analytics",
       "fv": 120.62,
-      "price": 215.45,
+      "price": 212.48,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "VRSK",
@@ -11534,12 +11534,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-23",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CTAS": {
       "name": "Cintas",
       "fv": 67.86,
-      "price": 228.32,
+      "price": 225.12,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CTAS",
@@ -11576,12 +11576,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi alle imprese",
       "earn_next": "2027-03-31",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "PAYX": {
       "name": "Paychex",
       "fv": 91,
-      "price": 112.92,
+      "price": 110.8,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PAYX",
@@ -11618,12 +11618,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-03-31",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "AMGN": {
       "name": "Amgen",
       "fv": 453.75,
-      "price": 476.44,
+      "price": 473.88,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AMGN",
@@ -11662,12 +11662,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "IDXX": {
       "name": "IDEXX Laboratories",
       "fv": 133.32,
-      "price": 732.14,
+      "price": 724.43,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "IDXX",
@@ -11704,12 +11704,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-08",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DXCM": {
       "name": "DexCom",
       "fv": 17.51,
-      "price": 81.62,
+      "price": 80.56,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "DXCM",
@@ -11746,12 +11746,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "BIIB": {
       "name": "Biogen",
       "fv": 364.58,
-      "price": 304.43,
+      "price": 300.63,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "BIIB",
@@ -11790,12 +11790,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MRNA": {
       "name": "Moderna",
       "fv": null,
-      "price": 250.86,
+      "price": 252.12,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MRNA",
@@ -11835,12 +11835,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ALGN": {
       "name": "Align Technology",
       "fv": 119.99,
-      "price": 147.23,
+      "price": 146.45,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ALGN",
@@ -11879,12 +11879,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SBUX": {
       "name": "Starbucks",
       "fv": 46.45,
-      "price": 106.66,
+      "price": 105.4,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "SBUX",
@@ -11923,12 +11923,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-02-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MDLZ": {
       "name": "Mondelez",
       "fv": 57.38,
-      "price": 63.89,
+      "price": 63.27,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MDLZ",
@@ -11968,12 +11968,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-01-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "KDP": {
       "name": "Keurig Dr Pepper",
       "fv": 43.51,
-      "price": 33.41,
+      "price": 33.16,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "KDP",
@@ -12013,12 +12013,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MNST": {
       "name": "Monster Beverage",
       "fv": 20.17,
-      "price": 44.52,
+      "price": 44.4,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MNST",
@@ -12055,12 +12055,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-03-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DLTR": {
       "name": "Dollar Tree",
       "fv": 66.5,
-      "price": 147.31,
+      "price": 148.06,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "DLTR",
@@ -12099,12 +12099,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-03-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ULTA": {
       "name": "Ulta Beauty",
       "fv": 426.85,
-      "price": 612.46,
+      "price": 612.99,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ULTA",
@@ -12141,12 +12141,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-03-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MAR": {
       "name": "Marriott",
       "fv": 148.25,
-      "price": 403.45,
+      "price": 399.05,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MAR",
@@ -12185,12 +12185,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-02-16",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "EBAY": {
       "name": "eBay",
       "fv": 75.69,
-      "price": 98.54,
+      "price": 98.3,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "EBAY",
@@ -12229,12 +12229,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-02-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "PCAR": {
       "name": "Paccar",
       "fv": 42.82,
-      "price": 107.53,
+      "price": 106.28,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PCAR",
@@ -12273,12 +12273,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-01-26",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CSX": {
       "name": "CSX",
       "fv": 26.81,
-      "price": 49.51,
+      "price": 49.09,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CSX",
@@ -12318,12 +12318,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Trasporti",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ODFL": {
       "name": "Old Dominion Freight",
       "fv": 51.91,
-      "price": 172.2,
+      "price": 172.02,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ODFL",
@@ -12360,12 +12360,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Trasporti",
       "earn_next": "2027-02-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "FAST": {
       "name": "Fastenal",
       "fv": 12.95,
-      "price": 52.43,
+      "price": 52.06,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "FAST",
@@ -12402,12 +12402,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Distribuzione",
       "earn_next": "2027-01-19",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "AXON": {
       "name": "Axon Enterprise",
       "fv": 35.19,
-      "price": 440.53,
+      "price": 423.93,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AXON",
@@ -12448,12 +12448,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-03-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CMCSA": {
       "name": "Comcast",
       "fv": 83.61,
-      "price": 27.36,
+      "price": 27.1,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CMCSA",
@@ -12492,12 +12492,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-01-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DASH": {
       "name": "DoorDash",
       "fv": 40.16,
-      "price": 177.34,
+      "price": 174.54,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "DASH",
@@ -12536,12 +12536,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Trasporti",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "LIN": {
       "name": "Linde",
       "fv": 192.99,
-      "price": 508.25,
+      "price": 504.7,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "LIN",
@@ -12580,12 +12580,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CEG": {
       "name": "Constellation Energy",
       "fv": null,
-      "price": 280.65,
+      "price": 281.66,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CEG",
@@ -12625,12 +12625,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "AEP": {
       "name": "American Electric Power",
       "fv": null,
-      "price": 126.73,
+      "price": 125.46,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AEP",
@@ -12672,12 +12672,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "JD": {
       "name": "JD.com",
       "fv": 77.47,
-      "price": 27.32,
+      "price": 26.96,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "JD",
@@ -12716,12 +12716,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-03-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "BIDU": {
       "name": "Baidu",
       "fv": 128.17,
-      "price": 63.41,
+      "price": 62.84,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "BIDU",
@@ -12761,12 +12761,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-03-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "NXPI": {
       "name": "NXP Semiconductors",
       "fv": 128.8,
-      "price": 267.52,
+      "price": 269.74,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "NXPI",
@@ -12803,12 +12803,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-01",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ON": {
       "name": "ON Semiconductor",
       "fv": 21.01,
-      "price": 68.99,
+      "price": 69.32,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ON",
@@ -12845,12 +12845,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-08",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MCHP": {
       "name": "Microchip Technology",
       "fv": 14.3,
-      "price": 67.3,
+      "price": 66.85,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MCHP",
@@ -12889,12 +12889,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ROP": {
       "name": "Roper Technologies",
       "fv": 353.61,
-      "price": 452.13,
+      "price": 446.64,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ROP",
@@ -12931,12 +12931,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "NDAQ": {
       "name": "Nasdaq Inc.",
       "fv": 45.99,
-      "price": 115.11,
+      "price": 114.24,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "NDAQ",
@@ -12975,12 +12975,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Finanza",
       "earn_next": "2027-02-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "POOL": {
       "name": "Pool Corp.",
       "fv": 143.48,
-      "price": 200.71,
+      "price": 198.41,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "POOL",
@@ -13017,12 +13017,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Distribuzione",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "GEHC": {
       "name": "GE HealthCare",
       "fv": 52.26,
-      "price": 79.63,
+      "price": 79.06,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "GEHC",
@@ -13061,12 +13061,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ILMN": {
       "name": "Illumina",
       "fv": 70.12,
-      "price": 232.75,
+      "price": 231.91,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ILMN",
@@ -13103,12 +13103,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "EXC": {
       "name": "Exelon",
       "fv": null,
-      "price": 44.05,
+      "price": 43.69,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "EXC",
@@ -13149,12 +13149,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-02-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "XEL": {
       "name": "Xcel Energy",
       "fv": null,
-      "price": 80.22,
+      "price": 79.4,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "XEL",
@@ -13195,12 +13195,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-01-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "WMT": {
       "name": "Walmart",
       "fv": 41.28,
-      "price": 124.71,
+      "price": 123.35,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "WMT",
@@ -13237,12 +13237,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CROX": {
       "name": "Crocs",
       "fv": 147.63,
-      "price": 142.12,
+      "price": 141.87,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CROX",
@@ -13279,12 +13279,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DPZ": {
       "name": "Domino's Pizza",
       "fv": 268.7,
-      "price": 378.61,
+      "price": 372.15,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "DPZ",
@@ -13323,12 +13323,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-03-01",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "UAL": {
       "name": "United Airlines",
       "fv": 86.58,
-      "price": 108.29,
+      "price": 107.3,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "UAL",
@@ -13368,12 +13368,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Trasporti",
       "earn_next": "2027-01-20",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "BKR": {
       "name": "Baker Hughes",
       "fv": 18.8,
-      "price": 48.82,
+      "price": 48.28,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "BKR",
@@ -13413,12 +13413,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi industriali",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CCEP": {
       "name": "Coca-Cola Europacific",
       "fv": 99.78,
-      "price": 116.32,
+      "price": 115.82,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CCEP",
@@ -13457,12 +13457,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DOCU": {
       "name": "DocuSign",
       "fv": 32.83,
-      "price": 80.84,
+      "price": 79.55,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "DOCU",
@@ -13499,12 +13499,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-03-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "EXPE": {
       "name": "Expedia",
       "fv": 216.89,
-      "price": 235.88,
+      "price": 233.08,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "EXPE",
@@ -13543,12 +13543,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "GFS": {
       "name": "GlobalFoundries",
       "fv": 17.07,
-      "price": 37.66,
+      "price": 38.04,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "GFS",
@@ -13587,12 +13587,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-16",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "LYFT": {
       "name": "Lyft",
       "fv": null,
-      "price": 16.22,
+      "price": 15.6,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "LYFT",
@@ -13631,12 +13631,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Trasporti",
       "earn_next": "2027-02-16",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "OKTA": {
       "name": "Okta",
       "fv": 26.1,
-      "price": 230.47,
+      "price": 231.07,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "OKTA",
@@ -13675,12 +13675,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-03-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SMCI": {
       "name": "Super Micro Computer",
       "fv": null,
-      "price": 27.68,
+      "price": 27.4,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "SMCI",
@@ -13721,7 +13721,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ZM": {
       "name": "Zoom",
@@ -13763,12 +13763,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-03-01",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SNOW": {
       "name": "Snowflake",
       "fv": 37.31,
-      "price": 298.45,
+      "price": 292.95,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SNOW",
@@ -13807,12 +13807,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-03-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "NET": {
       "name": "Cloudflare",
       "fv": null,
-      "price": 396.92,
+      "price": 395.37,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NET",
@@ -13851,12 +13851,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "NOW": {
       "name": "ServiceNow",
       "fv": 46.97,
-      "price": 80.26,
+      "price": 78.08,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NOW",
@@ -13893,12 +13893,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ANET": {
       "name": "Arista Networks",
       "fv": 39.02,
-      "price": 234.54,
+      "price": 231.83,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ANET",
@@ -13935,12 +13935,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-15",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "UBER": {
       "name": "Uber",
       "fv": null,
-      "price": 61.67,
+      "price": 61.22,
       "curr": "$",
       "ex": "NYSE",
       "yf": "UBER",
@@ -13979,12 +13979,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Trasporti",
       "earn_next": "2027-02-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DELL": {
       "name": "Dell Technologies",
       "fv": 128.22,
-      "price": 369.71,
+      "price": 360.77,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DELL",
@@ -14021,12 +14021,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-03-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "HPQ": {
       "name": "HP Inc.",
       "fv": 51.65,
-      "price": 32.94,
+      "price": 32.02,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HPQ",
@@ -14063,12 +14063,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-03-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SPOT": {
       "name": "Spotify",
       "fv": 103.54,
-      "price": 621.6,
+      "price": 612.74,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SPOT",
@@ -14105,12 +14105,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "FICO": {
       "name": "Fair Isaac (FICO)",
       "fv": 469.85,
-      "price": 635.17,
+      "price": 625.23,
       "curr": "$",
       "ex": "NYSE",
       "yf": "FICO",
@@ -14149,12 +14149,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi alle imprese",
       "earn_next": "2027-01-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MSCI": {
       "name": "MSCI",
       "fv": 269.66,
-      "price": 654.05,
+      "price": 643.56,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MSCI",
@@ -14193,12 +14193,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-01-26",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SPGI": {
       "name": "S&P Global",
       "fv": 255.95,
-      "price": 470.15,
+      "price": 468.76,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SPGI",
@@ -14235,12 +14235,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi alle imprese",
       "earn_next": "2027-02-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ICE": {
       "name": "Intercontinental Exchange",
       "fv": 123.64,
-      "price": 181.88,
+      "price": 180.26,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ICE",
@@ -14279,12 +14279,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Finanza",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TSM": {
       "name": "Taiwan Semiconductor",
       "fv": 92.65,
-      "price": 348.11,
+      "price": 349.85,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TSM",
@@ -14323,12 +14323,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-01-21",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "BABA": {
       "name": "Alibaba",
       "fv": 220.35,
-      "price": 85.29,
+      "price": 85.12,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BABA",
@@ -14368,12 +14368,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-03-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SONY": {
       "name": "Sony",
       "fv": 23.61,
-      "price": 26.56,
+      "price": 26.38,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SONY",
@@ -14412,12 +14412,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TM": {
       "name": "Toyota",
       "fv": null,
-      "price": 221.43,
+      "price": 222.05,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TM",
@@ -14457,12 +14457,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-02-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SE": {
       "name": "Sea Limited",
       "fv": null,
-      "price": 76.81,
+      "price": 76.22,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SE",
@@ -14501,12 +14501,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-03-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "JNJ": {
       "name": "Johnson & Johnson",
       "fv": 184.08,
-      "price": 257.76,
+      "price": 256.17,
       "curr": "$",
       "ex": "NYSE",
       "yf": "JNJ",
@@ -14545,12 +14545,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-01-26",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ABT": {
       "name": "Abbott Laboratories",
       "fv": 77.39,
-      "price": 108.03,
+      "price": 106.77,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ABT",
@@ -14587,12 +14587,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "BMY": {
       "name": "Bristol-Myers Squibb",
       "fv": 132.49,
-      "price": 56.53,
+      "price": 56.1,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BMY",
@@ -14629,12 +14629,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ZTS": {
       "name": "Zoetis",
       "fv": 77.01,
-      "price": 84.35,
+      "price": 82.91,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ZTS",
@@ -14671,12 +14671,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-16",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SYK": {
       "name": "Stryker",
       "fv": 163.36,
-      "price": 298.98,
+      "price": 295.44,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SYK",
@@ -14713,12 +14713,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "EW": {
       "name": "Edwards Lifesciences",
       "fv": 36.3,
-      "price": 106.12,
+      "price": 105.77,
       "curr": "$",
       "ex": "NYSE",
       "yf": "EW",
@@ -14755,12 +14755,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "HCA": {
       "name": "HCA Healthcare",
       "fv": 378.8,
-      "price": 515.47,
+      "price": 509.41,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HCA",
@@ -14799,12 +14799,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi sanitari",
       "earn_next": "2027-02-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CI": {
       "name": "Cigna",
       "fv": 1101.25,
-      "price": 264.71,
+      "price": 262.76,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CI",
@@ -14843,12 +14843,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi sanitari",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "HUM": {
       "name": "Humana",
       "fv": 521.72,
-      "price": 435.11,
+      "price": 434.76,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HUM",
@@ -14887,12 +14887,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi sanitari",
       "earn_next": "2027-02-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MCK": {
       "name": "McKesson",
       "fv": 1123.14,
-      "price": 1092.86,
+      "price": 1086.48,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MCK",
@@ -14931,12 +14931,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Distribuzione",
       "earn_next": "2027-02-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "IQV": {
       "name": "IQVIA",
       "fv": 141.55,
-      "price": 276.67,
+      "price": 272.32,
       "curr": "$",
       "ex": "NYSE",
       "yf": "IQV",
@@ -14975,12 +14975,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "A": {
       "name": "Agilent Technologies",
       "fv": 65.86,
-      "price": 185.35,
+      "price": 183.83,
       "curr": "$",
       "ex": "NYSE",
       "yf": "A",
@@ -15017,12 +15017,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-03-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "RMD": {
       "name": "ResMed",
       "fv": 118.32,
-      "price": 243.21,
+      "price": 241.81,
       "curr": "$",
       "ex": "NYSE",
       "yf": "RMD",
@@ -15059,12 +15059,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-01-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "WST": {
       "name": "West Pharmaceutical",
       "fv": 80.69,
-      "price": 383.56,
+      "price": 378.84,
       "curr": "$",
       "ex": "NYSE",
       "yf": "WST",
@@ -15101,12 +15101,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ZBH": {
       "name": "Zimmer Biomet",
       "fv": 98.24,
-      "price": 106.63,
+      "price": 106.03,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ZBH",
@@ -15145,12 +15145,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Farmaci e dispositivi medici",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TGT": {
       "name": "Target",
       "fv": 154.11,
-      "price": 157.95,
+      "price": 160.39,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TGT",
@@ -15190,12 +15190,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-03-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "LOW": {
       "name": "Lowe's",
       "fv": 172.26,
-      "price": 219.4,
+      "price": 218.14,
       "curr": "$",
       "ex": "NYSE",
       "yf": "LOW",
@@ -15234,12 +15234,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-02-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CMG": {
       "name": "Chipotle",
       "fv": 11.8,
-      "price": 37.17,
+      "price": 37.04,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CMG",
@@ -15278,12 +15278,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-02-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "YUM": {
       "name": "Yum! Brands",
       "fv": 105.02,
-      "price": 167.88,
+      "price": 165.73,
       "curr": "$",
       "ex": "NYSE",
       "yf": "YUM",
@@ -15322,12 +15322,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-02-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "HSY": {
       "name": "Hershey",
       "fv": 195.05,
-      "price": 174.74,
+      "price": 172.0,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HSY",
@@ -15366,12 +15366,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "STZ": {
       "name": "Constellation Brands",
       "fv": 179.58,
-      "price": 133.89,
+      "price": 134.63,
       "curr": "$",
       "ex": "NYSE",
       "yf": "STZ",
@@ -15410,12 +15410,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-01-06",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CLX": {
       "name": "Clorox",
       "fv": 108.03,
-      "price": 105.84,
+      "price": 103.7,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CLX",
@@ -15455,12 +15455,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CHD": {
       "name": "Church & Dwight",
       "fv": 88.91,
-      "price": 110.75,
+      "price": 110.19,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CHD",
@@ -15499,12 +15499,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-01-29",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TJX": {
       "name": "TJX Companies",
       "fv": 71.48,
-      "price": 139.58,
+      "price": 138.94,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TJX",
@@ -15541,12 +15541,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-02-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DECK": {
       "name": "Deckers Outdoor",
       "fv": 90.43,
-      "price": 76.37,
+      "price": 75.37,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DECK",
@@ -15583,12 +15583,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ONON": {
       "name": "On Holding",
       "fv": 6.78,
-      "price": 28.65,
+      "price": 28.16,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ONON",
@@ -15627,12 +15627,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": "2027-03-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "F": {
       "name": "Ford",
       "fv": 39.9,
-      "price": 12.75,
+      "price": 12.59,
       "curr": "$",
       "ex": "NYSE",
       "yf": "F",
@@ -15672,12 +15672,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "GM": {
       "name": "General Motors",
       "fv": null,
-      "price": 91.67,
+      "price": 90.61,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GM",
@@ -15717,12 +15717,12 @@
       "fv_updated": "2026-11-17",
       "settore": "Beni durevoli e auto",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DRI": {
       "name": "Darden Restaurants",
       "fv": 168.73,
-      "price": 244.86,
+      "price": 243.34,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DRI",
@@ -15761,12 +15761,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-03-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "LVS": {
       "name": "Las Vegas Sands",
       "fv": 43.49,
-      "price": 36.61,
+      "price": 35.21,
       "curr": "$",
       "ex": "NYSE",
       "yf": "LVS",
@@ -15806,12 +15806,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "WSM": {
       "name": "Williams-Sonoma",
       "fv": 87.39,
-      "price": 177.08,
+      "price": 177.42,
       "curr": "$",
       "ex": "NYSE",
       "yf": "WSM",
@@ -15848,12 +15848,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-03-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "BBY": {
       "name": "Best Buy",
       "fv": 95.41,
-      "price": 92.65,
+      "price": 92.47,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BBY",
@@ -15890,12 +15890,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-03-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "GE": {
       "name": "GE Aerospace",
       "fv": 17.37,
-      "price": 360.12,
+      "price": 356.07,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GE",
@@ -15935,12 +15935,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-01-21",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "GEV": {
       "name": "GE Vernova",
       "fv": null,
-      "price": 813.74,
+      "price": 814.77,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GEV",
@@ -15977,12 +15977,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ETN": {
       "name": "Eaton",
       "fv": 115.23,
-      "price": 335.28,
+      "price": 335.89,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ETN",
@@ -16021,12 +16021,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-01-29",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "EMR": {
       "name": "Emerson Electric",
       "fv": 69.88,
-      "price": 164.39,
+      "price": 164.4,
       "curr": "$",
       "ex": "NYSE",
       "yf": "EMR",
@@ -16063,12 +16063,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-10",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ITW": {
       "name": "Illinois Tool Works",
       "fv": 149.04,
-      "price": 281.11,
+      "price": 278.79,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ITW",
@@ -16105,12 +16105,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "PH": {
       "name": "Parker-Hannifin",
       "fv": 324.83,
-      "price": 955.7,
+      "price": 954.22,
       "curr": "$",
       "ex": "NYSE",
       "yf": "PH",
@@ -16149,12 +16149,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MMM": {
       "name": "3M",
       "fv": 108.26,
-      "price": 186.99,
+      "price": 185.48,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MMM",
@@ -16193,12 +16193,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-01-26",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CMI": {
       "name": "Cummins",
       "fv": 271.87,
-      "price": 456.52,
+      "price": 452.29,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CMI",
@@ -16235,12 +16235,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-02-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "NSC": {
       "name": "Norfolk Southern",
       "fv": 143.07,
-      "price": 332.45,
+      "price": 329.78,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NSC",
@@ -16280,12 +16280,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Trasporti",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DAL": {
       "name": "Delta Air Lines",
       "fv": 47.32,
-      "price": 84.25,
+      "price": 83.6,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DAL",
@@ -16326,12 +16326,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Trasporti",
       "earn_next": "2027-01-12",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "WAB": {
       "name": "Wabtec",
       "fv": 103.63,
-      "price": 290.83,
+      "price": 289.51,
       "curr": "$",
       "ex": "NYSE",
       "yf": "WAB",
@@ -16370,12 +16370,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CARR": {
       "name": "Carrier Global",
       "fv": 29.88,
-      "price": 50.98,
+      "price": 50.56,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CARR",
@@ -16414,12 +16414,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-02-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "OTIS": {
       "name": "Otis Worldwide",
       "fv": 63.13,
-      "price": 71.34,
+      "price": 71.11,
       "curr": "$",
       "ex": "NYSE",
       "yf": "OTIS",
@@ -16458,12 +16458,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi industriali",
       "earn_next": "2027-02-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TT": {
       "name": "Trane Technologies",
       "fv": 137.25,
-      "price": 397.33,
+      "price": 397.47,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TT",
@@ -16500,12 +16500,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "JCI": {
       "name": "Johnson Controls",
       "fv": 44.6,
-      "price": 142.37,
+      "price": 142.66,
       "curr": "$",
       "ex": "NYSE",
       "yf": "JCI",
@@ -16545,12 +16545,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-02-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ROK": {
       "name": "Rockwell Automation",
       "fv": 171.38,
-      "price": 404.33,
+      "price": 402.88,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ROK",
@@ -16587,12 +16587,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-01-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "AME": {
       "name": "Ametek",
       "fv": 96.07,
-      "price": 241.45,
+      "price": 241.06,
       "curr": "$",
       "ex": "NYSE",
       "yf": "AME",
@@ -16631,12 +16631,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Industria",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "GWW": {
       "name": "W.W. Grainger",
       "fv": 445.04,
-      "price": 1433.16,
+      "price": 1426.35,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GWW",
@@ -16673,12 +16673,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Distribuzione",
       "earn_next": "2027-02-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "URI": {
       "name": "United Rentals",
       "fv": 183.24,
-      "price": 1139.31,
+      "price": 1131.42,
       "curr": "$",
       "ex": "NYSE",
       "yf": "URI",
@@ -16719,12 +16719,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Finanza",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "LHX": {
       "name": "L3Harris",
       "fv": 214.56,
-      "price": 274.75,
+      "price": 274.41,
       "curr": "$",
       "ex": "NYSE",
       "yf": "LHX",
@@ -16761,12 +16761,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-01-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TDG": {
       "name": "TransDigm",
       "fv": 530.36,
-      "price": 1298.29,
+      "price": 1292.21,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TDG",
@@ -16805,12 +16805,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-02-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "HEI": {
       "name": "Heico",
       "fv": 113.93,
-      "price": 348.14,
+      "price": 346.37,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HEI",
@@ -16847,12 +16847,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Tecnologia e semiconduttori",
       "earn_next": "2027-03-01",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "EOG": {
       "name": "EOG Resources",
       "fv": 116.44,
-      "price": 147.72,
+      "price": 146.37,
       "curr": "$",
       "ex": "NYSE",
       "yf": "EOG",
@@ -16891,12 +16891,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Energia",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MPC": {
       "name": "Marathon Petroleum",
       "fv": 298.68,
-      "price": 366.14,
+      "price": 364.73,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MPC",
@@ -16935,12 +16935,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Energia",
       "earn_next": "2027-02-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "PSX": {
       "name": "Phillips 66",
       "fv": 115.34,
-      "price": 252.81,
+      "price": 251.76,
       "curr": "$",
       "ex": "NYSE",
       "yf": "PSX",
@@ -16980,12 +16980,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Energia",
       "earn_next": "2027-02-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "VLO": {
       "name": "Valero Energy",
       "fv": 273.6,
-      "price": 365.52,
+      "price": 367.29,
       "curr": "$",
       "ex": "NYSE",
       "yf": "VLO",
@@ -17024,12 +17024,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Energia",
       "earn_next": "2027-01-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "HAL": {
       "name": "Halliburton",
       "fv": 28.09,
-      "price": 31.01,
+      "price": 30.51,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HAL",
@@ -17069,12 +17069,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi industriali",
       "earn_next": "2027-01-26",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "WMB": {
       "name": "Williams Companies",
       "fv": 37.9,
-      "price": 74.81,
+      "price": 73.83,
       "curr": "$",
       "ex": "NYSE",
       "yf": "WMB",
@@ -17114,12 +17114,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi industriali",
       "earn_next": "2027-02-22",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "OKE": {
       "name": "Oneok",
       "fv": 66.89,
-      "price": 94.9,
+      "price": 93.24,
       "curr": "$",
       "ex": "NYSE",
       "yf": "OKE",
@@ -17159,12 +17159,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi industriali",
       "earn_next": "2027-03-01",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "APD": {
       "name": "Air Products",
       "fv": 53.51,
-      "price": 296.16,
+      "price": 293.48,
       "curr": "$",
       "ex": "NYSE",
       "yf": "APD",
@@ -17206,12 +17206,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-02-04",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SHW": {
       "name": "Sherwin-Williams",
       "fv": 153.72,
-      "price": 346.83,
+      "price": 344.29,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SHW",
@@ -17250,12 +17250,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-01-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ECL": {
       "name": "Ecolab",
       "fv": 95.61,
-      "price": 306.82,
+      "price": 304.65,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ECL",
@@ -17294,12 +17294,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-02-16",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "NEM": {
       "name": "Newmont",
       "fv": 57.03,
-      "price": 108.69,
+      "price": 107.8,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NEM",
@@ -17336,12 +17336,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Materie prime",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "FCX": {
       "name": "Freeport-McMoRan",
       "fv": 16.05,
-      "price": 51.18,
+      "price": 51.53,
       "curr": "$",
       "ex": "NYSE",
       "yf": "FCX",
@@ -17381,12 +17381,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Materie prime",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "NUE": {
       "name": "Nucor",
       "fv": 104.89,
-      "price": 275.76,
+      "price": 274.08,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NUE",
@@ -17426,12 +17426,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Materie prime",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DOW": {
       "name": "Dow Inc.",
       "fv": 68.19,
-      "price": 26.06,
+      "price": 25.73,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DOW",
@@ -17472,12 +17472,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-01-28",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DD": {
       "name": "DuPont",
       "fv": 52.39,
-      "price": 151.87,
+      "price": 151.11,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DD",
@@ -17517,12 +17517,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-02-09",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "ALB": {
       "name": "Albemarle",
       "fv": null,
-      "price": 82.71,
+      "price": 82.54,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ALB",
@@ -17562,12 +17562,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CTVA": {
       "name": "Corteva",
       "fv": 36.81,
-      "price": 7.73,
+      "price": 7.67,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CTVA",
@@ -17606,12 +17606,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-02-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "MOS": {
       "name": "Mosaic",
       "fv": 26.7,
-      "price": 22.42,
+      "price": 22.52,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MOS",
@@ -17652,12 +17652,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-02-24",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CF": {
       "name": "CF Industries",
       "fv": 237.26,
-      "price": 110.72,
+      "price": 109.59,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CF",
@@ -17697,12 +17697,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Chimica e materiali",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "DUK": {
       "name": "Duke Energy",
       "fv": null,
-      "price": 129.14,
+      "price": 127.59,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DUK",
@@ -17744,12 +17744,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "SO": {
       "name": "Southern Company",
       "fv": null,
-      "price": 94.38,
+      "price": 93.43,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SO",
@@ -17791,12 +17791,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-02-18",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "D": {
       "name": "Dominion Energy",
       "fv": null,
-      "price": 66.98,
+      "price": 66.64,
       "curr": "$",
       "ex": "NYSE",
       "yf": "D",
@@ -17837,12 +17837,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-02-05",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "VST": {
       "name": "Vistra",
       "fv": 70.15,
-      "price": 148.74,
+      "price": 147.92,
       "curr": "$",
       "ex": "NYSE",
       "yf": "VST",
@@ -17884,12 +17884,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Utility",
       "earn_next": "2027-03-03",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "LYV": {
       "name": "Live Nation",
       "fv": 70.15,
-      "price": 197.5,
+      "price": 195.89,
       "curr": "$",
       "ex": "NYSE",
       "yf": "LYV",
@@ -17929,12 +17929,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "RBLX": {
       "name": "Roblox",
       "fv": 20.16,
-      "price": 77.61,
+      "price": 76.75,
       "curr": "$",
       "ex": "NYSE",
       "yf": "RBLX",
@@ -17973,12 +17973,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "PINS": {
       "name": "Pinterest",
       "fv": 14.37,
-      "price": 20.61,
+      "price": 20.46,
       "curr": "$",
       "ex": "NYSE",
       "yf": "PINS",
@@ -18017,12 +18017,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-11",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CVNA": {
       "name": "Carvana",
       "fv": null,
-      "price": 80.65,
+      "price": 81.49,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CVNA",
@@ -18062,12 +18062,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Commercio al dettaglio",
       "earn_next": "2027-02-25",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "RDDT": {
       "name": "Reddit",
       "fv": null,
-      "price": 115.27,
+      "price": 115.46,
       "curr": "$",
       "ex": "NYSE",
       "yf": "RDDT",
@@ -18104,12 +18104,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "BUD": {
       "name": "Anheuser-Busch InBev",
       "fv": 84.6,
-      "price": 75.47,
+      "price": 75.48,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BUD",
@@ -18148,12 +18148,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Beni di consumo",
       "earn_next": null,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CCL": {
       "name": "Carnival",
       "fv": 10.93,
-      "price": 30.51,
+      "price": 30.4,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CCL",
@@ -18193,12 +18193,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-03-31",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CNI": {
       "name": "Canadian National Railway",
       "fv": 72.7,
-      "price": 123.35,
+      "price": 122.65,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CNI",
@@ -18238,12 +18238,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Trasporti",
       "earn_next": "2027-01-29",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "CP": {
       "name": "Canadian Pacific Kansas City",
       "fv": 32.32,
-      "price": 93.21,
+      "price": 92.74,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CP",
@@ -18283,12 +18283,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Trasporti",
       "earn_next": "2027-01-27",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "NCLH": {
       "name": "Norwegian Cruise Line",
       "fv": null,
-      "price": 18.45,
+      "price": 18.48,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NCLH",
@@ -18328,12 +18328,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Servizi ai consumatori",
       "earn_next": "2027-03-02",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "HUBS": {
       "name": "HubSpot",
       "fv": 113.3,
-      "price": 160.99,
+      "price": 156.91,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HUBS",
@@ -18370,12 +18370,12 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "TWLO": {
       "name": "Twilio",
       "fv": null,
-      "price": 176.22,
+      "price": 174.3,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TWLO",
@@ -18414,7 +18414,7 @@
       "fv_updated": "2026-12-24",
       "settore": "Software e servizi IT",
       "earn_next": "2027-02-17",
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     }
   },
   "aliases": {
