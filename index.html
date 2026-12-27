@@ -524,7 +524,7 @@
         .pensiero-text { flex: 1; font-size: 1.0em; line-height: 1.75; color: #d0d0d0; font-style: italic; white-space: pre-wrap; word-break: break-word; }
         .pensiero-week { font-size:0.82rem; color: var(--text-muted); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-glass); }
     </style>
-    <link rel="stylesheet" href="assets/tema.css?v=16">
+    <link rel="stylesheet" href="assets/tema.css?v=17">
     <link rel="stylesheet" href="assets/app.css?v=3">
 </head>
 <body>
@@ -755,7 +755,7 @@
             <div class="kpi-card"><div class="fv-label">Posizioni</div><div class="kpi-val mono-font" id="port-count">—</div></div>
         </div>
         <section class="pac-box" id="pac-box" style="display:none;" aria-labelledby="pac-titolo">
-            <div class="pac-testa"><h3 id="pac-titolo">Piani di accumulo</h3><span id="pac-sintesi"></span></div>
+            <div class="pac-testa"><h3 id="pac-titolo">Piani di accumulo<button type="button" class="gl-i" data-gl="pac" aria-label="Che cos'è un piano di accumulo">?</button></h3><span id="pac-sintesi"></span></div>
             <div id="pac-corpo"></div>
         </section>
         <details class="card div-box" id="div-box" style="display:none; margin-bottom:30px; padding:0;" ontoggle="if (this.open) { proiezioneDividendi(); caricaCalDiv(); }">
@@ -766,7 +766,7 @@
             <div style="padding:0 20px 20px;">
                 <div class="cal-div" id="cal-div">
                     <div class="cal-div-testa">
-                        <div class="cal-div-tit">In arrivo nei prossimi 12 mesi</div>
+                        <div class="cal-div-tit">In arrivo nei prossimi 12 mesi<button type="button" class="gl-i" data-gl="stacco,pagamento,cedola,lordo" aria-label="Stacco, pagamento, cedola: cosa significano">?</button></div>
                         <div class="cal-div-scelte">
                             <div style="display:flex; gap:6px;" id="cal-div-base" role="group" aria-label="Ordina per data">
                                 <button type="button" class="perf-period-btn active" data-v="stacco" onclick="setCalDiv('base','stacco',this)">Data di stacco</button>
@@ -828,7 +828,7 @@
                 <!-- Andamento Portafoglio (grafico storico) -->
                 <div class="card" style="padding:20px;" id="perf-chart-card">
                     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
-                        <h3 style="margin:0; font-size:0.95em; font-weight:700; color:#fff; ">Andamento</h3>
+                        <h3 style="margin:0; font-size:0.95em; font-weight:700; color:#fff; ">Andamento<button type="button" class="gl-i" data-gl="twrr,mwrr,semplice" aria-label="Cosa significano TWRR, MWRR e Semplice">?</button></h3>
                         <div style="display:flex; gap:6px; flex-wrap:wrap;" id="perf-mode-btns">
                             <button class="perf-period-btn perf-mode-btn active" data-modo="perf" onclick="setPerfMode('perf',this)" title="Rendimento ponderato per il tempo: misura come sono andati gli investimenti, i versamenti non contano">TWRR</button>
                             <button class="perf-period-btn perf-mode-btn" data-modo="mwr" onclick="setPerfMode('mwr',this)" title="Rendimento ponderato per il capitale: tiene conto di quando e quanto è stato versato">MWRR</button>
@@ -969,9 +969,9 @@
                             <div class="scala" id="fv-scala"></div>
                             <div class="sch-valori">
                                 <div><span>Scenario peggiore</span><strong id="fv-band-low">—</strong></div>
-                                <div><span>Pavimento</span><strong id="fv-band-main" class="sch-oro">—</strong></div>
-                                <div><span>FV di mercato</span><strong id="fv-band-mkt">—</strong></div>
-                                <div><span>FV storico</span><strong id="fv-band-sto">—</strong></div>
+                                <div><span data-gl="pavimento">Pavimento</span><strong id="fv-band-main" class="sch-oro">—</strong></div>
+                                <div><span data-gl="fvmercato">FV di mercato</span><strong id="fv-band-mkt">—</strong></div>
+                                <div><span data-gl="fvstorico">FV storico</span><strong id="fv-band-sto">—</strong></div>
                                 <div><span>Scenario migliore</span><strong id="fv-band-high">—</strong></div>
                             </div>
                         </div>
@@ -1201,7 +1201,7 @@
 
     <div class="container" id="tbo">
         <div class="section-header">
-            <h2 class="section-title">TBO <span>Strategy</span></h2>
+            <h2 class="section-title">TBO <span>Strategy</span><button type="button" class="gl-i" data-gl="tbo" aria-label="Che cos'è la TBO Strategy">?</button></h2>
             <span style="color: var(--text-muted); font-size: 0.9em;">La strategia che uso sul grafico giornaliero</span>
         </div>
         <div class="avviso-segnali" role="note" style="margin:0 0 22px; font-size:1em;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.01"/></svg><div><strong>Non sono consigli di acquisto.</strong> Sono gli spunti da cui parto io stesso: prima di muovermi guardo il fair value, i conti della società e il mio portafoglio, e la maggior parte dei segnali la scarto. Non tengono conto della tua situazione e <strong>non sono consulenza finanziaria né raccomandazioni personalizzate</strong>: ogni decisione resta tua. <a href="disclaimer.html">Leggi il disclaimer</a></div></div>
@@ -1340,7 +1340,7 @@
 
     <div class="container" id="momentum">
         <div class="section-header">
-            <h2 class="section-title">Classifica <span>Momentum</span></h2>
+            <h2 class="section-title">Classifica <span>Momentum</span><button type="button" class="gl-i" data-gl="momentum" aria-label="Che cos'è il momentum 12-1">?</button></h2>
             <span style="color: var(--text-muted); font-size: 0.9em;">La seconda strategia: forza relativa su mesi, non su giorni</span>
         </div>
         <div class="avviso-segnali" role="note" style="margin:0 0 22px; font-size:1em;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.01"/></svg><div><strong>Non è un elenco di titoli da comprare.</strong> È una classifica calcolata in automatico con una regola statistica, la stessa per tutti i titoli: non guarda i conti delle società, le notizie né la tua situazione. Io la uso come punto di partenza da incrociare con il fair value e con il mio portafoglio, e molti titoli in classifica li scarto. I titoli più in alto sono spesso i più volatili e possono perdere molto in poco tempo. <strong>Non è consulenza finanziaria né una raccomandazione personalizzata</strong>: ogni decisione resta tua. <a href="disclaimer.html">Leggi il disclaimer</a></div></div>
@@ -4610,7 +4610,8 @@
         };
 
     </script>
-    <script src="assets/tema.js?v=19"></script>
+    <script src="assets/tema.js?v=20"></script>
     <script src="assets/app.js?v=4"></script>
+    <script src="assets/glossario.js?v=1" defer></script>
 </body>
 </html>

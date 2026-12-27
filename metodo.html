@@ -33,7 +33,7 @@
     <p class="sotto">Ogni numero del sito nasce da dati pubblici e da calcoli automatici, uguali per tutti i titoli. Qui trovi le fonti, i metodi e i limiti, in un posto solo.</p>
     <ul class="indice-pagina">
         <li><a href="#dati">I dati</a></li><li><a href="#portafoglio">Portafoglio e MM 40</a></li><li><a href="#fair-value">Fair value</a></li>
-        <li><a href="#segnali">Segnali e classifiche</a></li><li><a href="#notizie">Notizie</a></li><li><a href="#orari">Quando si aggiorna</a></li><li><a href="#limiti">Cosa non è</a></li>
+        <li><a href="#segnali">Segnali e classifiche</a></li><li><a href="#notizie">Notizie</a></li><li><a href="#orari">Quando si aggiorna</a></li><li><a href="#glossario">Le parole del sito</a></li><li><a href="#limiti">Cosa non è</a></li>
     </ul>
 
     <h2 id="dati">I dati</h2>
@@ -80,6 +80,15 @@
         <tr><td>Classifica Momentum, track record TBO</td><td>il sabato</td></tr>
     </table>
     <p>Ogni mattina un controllo automatico verifica che tutto sia aggiornato all'ultima seduta. Nei giorni in cui sia Milano sia New York sono chiuse non si aggiorna nulla.</p>
+
+    <h2 id="glossario">Le parole del sito</h2>
+    <p>Sul sito le parole con la sottolineatura a puntini o con il simbolo <strong>?</strong> mostrano questa spiegazione quando le tocchi.</p>
+    <dl id="glossario-lista" class="glossario"></dl>
+    <script src="assets/glossario.js?v=1"></script>
+    <script>
+        (function () { const G = window.GLOSSARIO || {}, e = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+            document.getElementById('glossario-lista').innerHTML = Object.values(G).sort((a, b) => a[0].localeCompare(b[0], 'it')).map(([t, d]) => `<dt>${e(t)}</dt><dd>${e(d)}</dd>`).join(''); })();
+    </script>
 
     <h2 id="limiti">Cosa non è</h2>
     <div class="riquadro">

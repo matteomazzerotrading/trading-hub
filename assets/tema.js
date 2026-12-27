@@ -632,7 +632,7 @@
         const inizio = tutta[0].d.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
         box.innerHTML = `
             <div class="mm-testa">
-                <div class="mm-marchio"><b class="tk">MM</b><div><div class="mm-nome">${escH(NOME_MM)}</div><div class="mm-sotto">L'indice del mio portafoglio personale, in euro · base 100 a ${escH(inizio)}</div></div></div>
+                <div class="mm-marchio"><b class="tk">MM</b><div><div class="mm-nome">${escH(NOME_MM)}<button type="button" class="gl-i" data-gl="mm40,twrr" aria-label="Che cos'è ${escH(NOME_MM)}">?</button></div><div class="mm-sotto">L'indice del mio portafoglio personale, in euro · base 100 a ${escH(inizio)}</div></div></div>
                 <div class="mm-prezzo"><span class="v">${ult.i.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span><span class="c ${cl(dGiorno)}">${sg(dGiorno)}</span><span class="q">${escH(quando)}</span></div>
             </div>
             <div class="oggi-periodi mm-periodi" role="group" aria-label="Periodo">${PER_MM.map(([k, n]) => `<button type="button" data-p="${k}" aria-pressed="${k === perMM}">${n}</button>`).join('')}</div>
@@ -643,8 +643,8 @@
             <div class="mm-assi"><span>${escH(T[0].d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }))}</span><span>${escH(ult.live ? 'adesso' : ult.d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }))}</span></div>
             <div class="mm-legenda">${[...linee].sort((x, y) => (y.rend ?? -Infinity) - (x.rend ?? -Infinity)).map((l, n) => `<div class="${l.k === 'mm' ? 'mm-io' : ''}"><em class="mm-pos">${n + 1}°</em><i style="background:${l.col}"></i><span>${escH(l.nome)}${l.loc ? '<small>in euro</small>' : ''}</span><b class="${cl(l.rend)}">${sg(l.rend, 1)}${l.rendLoc != null ? `<small>in dollari ${sg(l.rendLoc, 1)}</small>` : ''}</b></div>`).join('')}</div>
             <div class="mini-kpi mm-kpi">
-                <div><div class="l">Perdita massima dal picco</div><div class="v ${cl(dd)}">${sg(dd, 1)}</div><div class="s">nel periodo scelto</div></div>
-                <div><div class="l">Volatilità annua</div><div class="v">${vol(rDay) == null ? '—' : (vol(rDay) * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'}</div><div class="s">S&amp;P 500 in euro: ${vol(rSpx) == null ? '—' : (vol(rSpx) * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'}</div></div>
+                <div><div class="l"><span data-gl="drawdown">Perdita massima dal picco</span></div><div class="v ${cl(dd)}">${sg(dd, 1)}</div><div class="s">nel periodo scelto</div></div>
+                <div><div class="l"><span data-gl="volatilita">Volatilità annua</span></div><div class="v">${vol(rDay) == null ? '—' : (vol(rDay) * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'}</div><div class="s">S&amp;P 500 in euro: ${vol(rSpx) == null ? '—' : (vol(rSpx) * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + '%'}</div></div>
                 <div><div class="l">Giornate in rialzo</div><div class="v">${rDay.length ? Math.round(pos / rDay.length * 100) + '%' : '—'}</div><div class="s">${pos} su ${rDay.length} sedute</div></div>
             </div>
             <p class="mm-nota">${escH(NOME_MM)} misura il rendimento del mio portafoglio personale al netto di versamenti e prelievi (rendimento ponderato per il tempo), in euro al cambio di ogni giorno, dividendi e cedole compresi. Gli indici di confronto sono convertiti in euro allo stesso modo e non comprendono i dividendi: per S&amp;P 500 e MSCI World il rendimento in euro è diverso da quello in dollari che si legge di solito, perché conta anche quanto si è mosso il cambio (è indicato sotto ciascuno). Non è un fondo né uno strumento acquistabile: è solo il modo in cui misuro i miei risultati.</p>

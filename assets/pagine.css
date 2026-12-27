@@ -29,3 +29,5 @@ th { color: var(--muto); font-weight: 500; font-size: .85rem; }
 .piede { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--bordo); font-size: .88rem; color: var(--muto); }
 .piede a { color: var(--muto); }
 @media (max-width: 600px) { body { font-size: 1rem; } .pagina { padding: 20px 18px 64px; } h2 { font-size: 1.3rem; } }
+.glossario dt { color: var(--chiaro); font-weight: 600; margin-top: 16px; }
+.glossario dd { margin: 4px 0 0; }
