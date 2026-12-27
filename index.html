@@ -6,7 +6,7 @@
     <meta name="google-site-verification" content="PTS9SUOR6N4D8w4c5nPyoJ4butJPvLUxiUeqb54e_tU" />
     <meta name="google-site-verification" content="1PW5QFH96F08lpZntsIWsUmduvUkt-a9WKNjeiENB-Y" />
     <title>Matteo Mazzero | Trading Hub – Fair Value, Portafoglio e Analisi</title>
-    <meta name="description" content="Il trading hub di Matteo Mazzero: fair value di qualsiasi azione (oltre 400 seguite ogni giorno), il mio portafoglio reale, screener e analisi dei mercati.">
+    <meta name="description" content="Il trading hub di Matteo Mazzero: le notizie dei mercati aggiornate più volte al giorno, il mio portafoglio reale con l'indice MM 40 e il fair value di oltre 3.000 azioni.">
     <link rel="canonical" href="https://matteomazzerotrading.github.io/trading-hub/">
     <meta name="author" content="Matteo Mazzero">
     <meta name="robots" content="index, follow">
@@ -24,16 +24,16 @@
     <meta property="og:locale" content="it_IT">
     <meta property="og:site_name" content="Matteo Mazzero | Trading Hub">
     <meta property="og:title" content="Matteo Mazzero | Trading Hub – Fair Value, Portafoglio e Analisi">
-    <meta property="og:description" content="Il trading hub di Matteo Mazzero: fair value di qualsiasi azione (oltre 400 seguite ogni giorno), il mio portafoglio reale, screener e analisi dei mercati.">
+    <meta property="og:description" content="Il trading hub di Matteo Mazzero: le notizie dei mercati aggiornate più volte al giorno, il mio portafoglio reale con l'indice MM 40 e il fair value di oltre 3.000 azioni.">
     <meta property="og:url" content="https://matteomazzerotrading.github.io/trading-hub/">
-    <meta property="og:image" content="https://matteomazzerotrading.github.io/trading-hub/og-image.png">
+    <meta property="og:image" content="https://matteomazzerotrading.github.io/trading-hub/og/oggi.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Matteo Mazzero - Trading Hub: fair value, portafoglio reale e analisi dei mercati">
+    <meta property="og:image:alt" content="Il punto sui mercati di oggi: il titolo della notizia principale">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Matteo Mazzero | Trading Hub – Fair Value, Portafoglio e Analisi">
-    <meta name="twitter:description" content="Il trading hub di Matteo Mazzero: fair value di qualsiasi azione (oltre 400 seguite ogni giorno), il mio portafoglio reale, screener e analisi dei mercati.">
-    <meta name="twitter:image" content="https://matteomazzerotrading.github.io/trading-hub/og-image.png">
+    <meta name="twitter:description" content="Il trading hub di Matteo Mazzero: le notizie dei mercati aggiornate più volte al giorno, il mio portafoglio reale con l'indice MM 40 e il fair value di oltre 3.000 azioni.">
+    <meta name="twitter:image" content="https://matteomazzerotrading.github.io/trading-hub/og/oggi.jpg">
     <script type="application/ld+json">
     {"@context":"https://schema.org","@graph":[
       {"@type":"WebSite","@id":"https://matteomazzerotrading.github.io/trading-hub/#website","url":"https://matteomazzerotrading.github.io/trading-hub/","name":"Matteo Mazzero | Trading Hub","inLanguage":"it-IT","publisher":{"@id":"https://matteomazzerotrading.github.io/trading-hub/#matteo"}},
@@ -524,7 +524,7 @@
         .pensiero-text { flex: 1; font-size: 1.0em; line-height: 1.75; color: #d0d0d0; font-style: italic; white-space: pre-wrap; word-break: break-word; }
         .pensiero-week { font-size:0.82rem; color: var(--text-muted); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-glass); }
     </style>
-    <link rel="stylesheet" href="assets/tema.css?v=15">
+    <link rel="stylesheet" href="assets/tema.css?v=16">
     <link rel="stylesheet" href="assets/app.css?v=3">
 </head>
 <body>
@@ -1823,7 +1823,8 @@
         // === CARICAMENTO DATI REMOTI ===
         // data.json: Fair Value aggiornabili senza toccare index.html
         // signals.json: segnali buy/sell inviati automaticamente da TradingView
-        const DATA_BASE = 'https://raw.githubusercontent.com/matteomazzerotrading/trading-hub/main/';
+        // sul sito i dati arrivano da GitHub (sempre gli ultimi); in locale (prove e immagini di anteprima) dai file accanto
+        const DATA_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? './' : 'https://raw.githubusercontent.com/matteomazzerotrading/trading-hub/main/';
         let portfolioData = null;
         let pacData = null;      // piani di accumulo (pac.json, ricostruiti ogni sera da scripts/compute_pac.py)
 
@@ -4588,7 +4589,7 @@
         };
 
     </script>
-    <script src="assets/tema.js?v=17"></script>
+    <script src="assets/tema.js?v=18"></script>
     <script src="assets/app.js?v=4"></script>
 </body>
 </html>

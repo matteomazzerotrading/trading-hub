@@ -107,6 +107,13 @@
     function daHash(subito) {
         const h = decodeURIComponent(location.hash.slice(1));
         if (!h) return mostra('oggi', { subito });
+        if (h.startsWith('og-')) return;
+        // link condiviso dell'indice: portafoglio e scheda di MM 40, appena i dati ci sono
+        if (h === 'mm40') {
+            mostra('portafoglio', { subito });
+            let n = 0; const t = setInterval(() => { const S = window.serieMM && window.serieMM(); if ((S && S.length > 2) || ++n > 60) { clearInterval(t); if (S && S.length > 2 && window.apriSchedaMM) { history.replaceState(null, '', '#portafoglio'); window.apriSchedaMM(); } } }, 250);
+            return;
+        }
         if (VISTE[h] && !document.getElementById(h)) return mostra(h, { subito });
         const el = document.getElementById(h);
         const sez = el && el.closest('[data-vista]');
@@ -641,10 +648,16 @@
                 <div><div class="l">Giornate in rialzo</div><div class="v">${rDay.length ? Math.round(pos / rDay.length * 100) + '%' : '—'}</div><div class="s">${pos} su ${rDay.length} sedute</div></div>
             </div>
             <p class="mm-nota">${escH(NOME_MM)} misura il rendimento del mio portafoglio personale al netto di versamenti e prelievi (rendimento ponderato per il tempo), in euro al cambio di ogni giorno, dividendi e cedole compresi. Gli indici di confronto sono convertiti in euro allo stesso modo e non comprendono i dividendi: per S&amp;P 500 e MSCI World il rendimento in euro è diverso da quello in dollari che si legge di solito, perché conta anche quanto si è mosso il cambio (è indicato sotto ciascuno). Non è un fondo né uno strumento acquistabile: è solo il modo in cui misuro i miei risultati.</p>
-            <a href="#portafoglio" class="sch-btn mm-vai">Vai al mio portafoglio</a>`;
+            <div class="mm-azioni"><a href="#portafoglio" class="sch-btn mm-vai">Vai al mio portafoglio</a><button type="button" class="sch-btn mm-condividi">Condividi</button></div>`;
         $('.mm-periodi', box).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; perMM = b.dataset.p; renderMM(); });
+        $('.mm-condividi', box).addEventListener('click', async () => {
+            const url = 'https://matteomazzerotrading.github.io/trading-hub/mm40.html', titolo = `${NOME_MM}: l'indice del mio portafoglio`;
+            try { if (navigator.share) { await navigator.share({ title: titolo, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+            try { await navigator.clipboard.writeText(url); if (typeof showToast === 'function') showToast('Link copiato'); } catch (e) { prompt('Copia il link', url); }
+        });
         $('.mm-vai', box).addEventListener('click', e => { e.preventDefault(); if (dlg && dlg.open) dlg.close(); setTimeout(() => { location.hash = 'portafoglio'; }, 60); });
     }
+    window.serieMM = serieMM; window.nomeMM = () => NOME_MM;
     window.apriSchedaMM = function () {
         if (!dlg || typeof dlg.showModal !== 'function') { location.hash = 'portafoglio'; return; }
         rimetti();
@@ -798,4 +811,6 @@
         setTimeout(() => { disegnaOggi(); quadro(); segnaliOggi(); nastroMM(); }, 50);
     });
     window.addEventListener('resize', () => { pillPeriodo(); velocitaNastro(); if (scorre < 0) posPunto(sub.length - 1); });
+    // immagini di anteprima per la condivisione (solo quando le genera il workflow)
+    if (location.hash.startsWith('#og-')) { const sc = document.createElement('script'); sc.src = 'assets/og.js?v=1'; document.head.appendChild(sc); }
 })();

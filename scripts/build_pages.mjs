@@ -98,7 +98,7 @@ const head = (title, desc, url, extra = '') => `<!DOCTYPE html>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}og-image.png">
+<meta property="og:image" content="${SITE}og/titoli.jpg">
 <meta name="twitter:card" content="summary_large_image">${extra}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

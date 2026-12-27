@@ -863,7 +863,9 @@ body[data-vista] .indice:not(.vista-on) { display: none; }
 .mm-legenda b { text-align: right; }
 .mm-kpi { margin-top: 18px; }
 .mm-nota { font-size: .8rem; line-height: 1.6; color: var(--text-muted); margin: 18px 0 14px; }
-.mm-vai { display: inline-flex; }
+.mm-vai, .mm-condividi { display: inline-flex; }
+.mm-azioni { display: flex; gap: 10px; flex-wrap: wrap; }
+.mm-condividi { background: transparent; border: 1px solid var(--border-glass); color: #fff; cursor: pointer; font: inherit; }
 .cap-testa { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 8px; }
 .cap-testa .cap-titolo { margin: 0; }
 .cap-mm { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid rgba(217, 174, 87, .4); background: rgba(217, 174, 87, .08); color: #fff; font: 500 .86rem var(--f-text); cursor: pointer; transition: background-color .2s, transform .2s; }
