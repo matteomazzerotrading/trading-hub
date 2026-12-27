@@ -41,9 +41,7 @@ jobs:
           G: ${{ github.event.inputs.ingresso }}
           S: ${{ github.event.inputs.salto }}
         run: python scripts/integra_operazioni.py "$T" "$Y" "$G" "$S"
-      - uses: stefanzweifel/git-auto-commit-action@v5
+      - uses: ./.github/actions/salva
         with:
-          commit_message: "Auto: storico del portafoglio con le operazioni passate di ${{ github.event.inputs.ticker }}"
-          file_pattern: "portfolio.json"
-          commit_user_name: "TradingHub Bot"
-          commit_user_email: "bot@tradinghub.local"
+          messaggio: "Auto: storico del portafoglio con le operazioni passate di ${{ github.event.inputs.ticker }}"
+          file: "portfolio.json"

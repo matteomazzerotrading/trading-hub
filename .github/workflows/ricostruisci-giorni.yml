@@ -29,9 +29,7 @@ jobs:
         env:
           GIORNI: ${{ github.event.inputs.giorni }}
         run: python scripts/ricostruisci_giorni.py $GIORNI
-      - uses: stefanzweifel/git-auto-commit-action@v5
+      - uses: ./.github/actions/salva
         with:
-          commit_message: "Auto: portafoglio, giorni ricostruiti dalle chiusure di mercato"
-          file_pattern: "portfolio.json"
-          commit_user_name: "TradingHub Bot"
-          commit_user_email: "bot@tradinghub.local"
+          messaggio: "Auto: portafoglio, giorni ricostruiti dalle chiusure di mercato"
+          file: "portfolio.json"

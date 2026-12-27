@@ -36,9 +36,7 @@ jobs:
         run: python scripts/update_prices.py
 
       - name: Commit e push (se ci sono modifiche)
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: ./.github/actions/salva
         with:
-          commit_message: "Auto: aggiornamento prezzi [skip ci]"
-          file_pattern: "data.json"
-          commit_user_name: "TradingHub Bot"
-          commit_user_email: "bot@tradinghub.local"
+          messaggio: "Auto: aggiornamento prezzi [skip ci]"
+          file: "data.json"

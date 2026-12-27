@@ -31,9 +31,7 @@ jobs:
         run: python -I scripts/portfolio_online.py auto
 
       - name: Commit e push (se ci sono modifiche)
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: ./.github/actions/salva
         with:
-          commit_message: "Auto: portafoglio stimato dai prezzi di mercato (PC non disponibile)"
-          file_pattern: "portfolio.json"
-          commit_user_name: "TradingHub Bot"
-          commit_user_email: "bot@tradinghub.local"
+          messaggio: "Auto: portafoglio stimato dai prezzi di mercato (PC non disponibile)"
+          file: "portfolio.json"

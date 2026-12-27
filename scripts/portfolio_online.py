@@ -34,9 +34,13 @@ PREZZI.json è il campo `data` restituito dal connettore (le obbligazioni aggiun
 import copy
 import json
 import re
+import os
 import sys
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from calendario import seduta_precedente  # noqa: E402
 
 FILE = 'portfolio.json'
 FX = 'FX_IDC:EURUSD'
@@ -51,9 +55,8 @@ def today():
     g = ora.date()
     if ora.hour < 9:
         g -= timedelta(days=1)
-    while g.weekday() >= 5:
-        g -= timedelta(days=1)
-    return g
+    # salta sabato, domenica e i giorni in cui sono chiuse sia New York sia Milano (Natale, Capodanno)
+    return seduta_precedente(g)
 
 
 def sym(p):

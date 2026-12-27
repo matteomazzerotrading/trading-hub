@@ -66,9 +66,7 @@ jobs:
         run: git pull --rebase --autostash
 
       - name: Salva dati, pagine dei titoli e sitemap
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: ./.github/actions/salva
         with:
-          commit_message: "Auto: fair value dall'indicatore [skip ci]"
-          file_pattern: "pac.json verifica_fv.json benchmarks.json data.json fv_report.json fv_changes.json fv_history.json fv_ext.json fv_history_ext.json macro.json cpi_paesi.json titoli sitemap.xml"
-          commit_user_name: "TradingHub Bot"
-          commit_user_email: "bot@tradinghub.local"
+          messaggio: "Auto: fair value dall'indicatore [skip ci]"
+          file: "pac.json verifica_fv.json benchmarks.json data.json fv_report.json fv_changes.json fv_history.json fv_ext.json fv_history_ext.json macro.json cpi_paesi.json titoli sitemap.xml"

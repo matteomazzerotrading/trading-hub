@@ -31,9 +31,7 @@ jobs:
       - name: Allinea al ramo principale
         run: git pull --rebase --autostash
       - name: Salva le iscrizioni
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: ./.github/actions/salva
         with:
-          commit_message: "Auto: bot Telegram [skip ci]"
-          file_pattern: "iscrizioni.enc telegram_bot.json"
-          commit_user_name: "TradingHub Bot"
-          commit_user_email: "bot@tradinghub.local"
+          messaggio: "Auto: bot Telegram [skip ci]"
+          file: "iscrizioni.enc telegram_bot.json"
