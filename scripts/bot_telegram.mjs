@@ -47,10 +47,19 @@ export function trova(cat, testo) {
   return null;
 }
 
+// Ogni tanto i server di GitHub non riescono a raggiungere Telegram per qualche secondo: si riprova 3 volte e,
+// se la rete continua a mancare, si risponde { ok: false, rete: true } invece di far fallire il workflow.
 async function api(token, metodo, corpo) {
   const base = process.env.TELEGRAM_API || 'https://api.telegram.org';
-  const r = await fetch(`${base}/bot${token}/${metodo}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo || {}) });
-  return r.json().catch(() => ({}));
+  for (let tentativo = 1; ; tentativo++) {
+    try {
+      const r = await fetch(`${base}/bot${token}/${metodo}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo || {}), signal: AbortSignal.timeout(20000) });
+      return await r.json().catch(() => ({}));
+    } catch (e) {
+      if (tentativo >= 3) { console.warn(`Telegram non raggiungibile (${metodo}): ${(e.cause && e.cause.code) || e.message}`); return { ok: false, rete: true }; }
+      await new Promise(ok => setTimeout(ok, 5000 * tentativo));
+    }
+  }
 }
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const pagina = t => `${SITE}titoli/${t.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.html`;
@@ -71,9 +80,12 @@ async function main() {
   const me = await api(token, 'getMe');
   if (me.ok) fs.writeFileSync(path.join(ROOT, 'telegram_bot.json'), JSON.stringify({ username: me.result.username }) + '\n');
   const up = await api(token, 'getUpdates', { offset: (stato.offset || 0) + 1, timeout: 0, allowed_updates: ['message'] });
+  // rete assente: nessun messaggio perso, Telegram li tiene e li legge il giro successivo (ogni 15 minuti)
+  if (up.rete) { console.log('Telegram non raggiungibile ora: riprovo al prossimo giro.'); return; }
   if (!up.ok) { console.error('getUpdates non riuscito:', up.description); process.exit(1); }
   let risposte = 0;
   for (const u of up.result || []) {
+    const offsetPrima = stato.offset, utentiPrima = JSON.stringify(stato.utenti);
     stato.offset = Math.max(stato.offset || 0, u.update_id);
     const m = u.message;
     if (!m || !m.chat || m.chat.type !== 'private' || typeof m.text !== 'string') continue;
@@ -99,7 +111,9 @@ async function main() {
     } else if (cmd === '/lista') testo = utente.t.length ? `Segui ${utente.t.length} titoli:\n` + utente.t.map(k => `• <a href="${pagina(k)}">${esc(k)}</a> ${esc(cat.nomi[k] || '')}`).join('\n') : 'Non segui ancora nessun titolo. Prova con /segui AAPL';
     else if (cmd === '/aiuto' || cmd === '/help') testo = AIUTO;
     else { const k = trova(cat, cmd.replace(/^\//, '')); testo = k ? segui([k]) : `Non ho capito. ${AIUTO}`; }
-    await api(token, 'sendMessage', { chat_id: m.chat.id, text: testo, parse_mode: 'HTML', disable_web_page_preview: true });
+    const inviato = await api(token, 'sendMessage', { chat_id: m.chat.id, text: testo, parse_mode: 'HTML', disable_web_page_preview: true });
+    // se la risposta non parte per la rete, questo messaggio si rilegge (e si gestisce di nuovo) al prossimo giro
+    if (inviato.rete) { stato.offset = offsetPrima; stato.utenti = JSON.parse(utentiPrima); break; }
     risposte++;
     await new Promise(ok => setTimeout(ok, 300));
   }
