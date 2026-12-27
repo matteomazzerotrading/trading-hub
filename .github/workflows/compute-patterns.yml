@@ -64,6 +64,9 @@ jobs:
           node scripts/compute_tbo.mjs
           node scripts/compute_diario.mjs || echo "Diario delle operazioni non aggiornato"
           rm -rf scripts/private
+      - name: Fair value delle società con un segnale recente (file leggero per la home)
+        continue-on-error: true
+        run: node scripts/fv_ext_segnali.mjs
       - name: Correlazione tra i titoli del portafoglio
         continue-on-error: true
         run: node scripts/compute_risk.mjs
@@ -99,4 +102,4 @@ jobs:
         uses: ./.github/actions/salva
         with:
           messaggio: "Auto: pattern scanner e segnali TBO [skip ci]"
-          file: "avvisi_stato.json diario.json patterns.json patterns_detail.json patterns_ext.json patterns_ext tbo_signals.json tbo_state.json tbo_state_ext.json tbo_notified.json portfolio_risk.json"
+          file: "avvisi_stato.json diario.json patterns.json patterns_detail.json patterns_ext.json patterns_ext tbo_signals.json tbo_state.json tbo_state_ext.json tbo_notified.json portfolio_risk.json fv_ext_segnali.json"

@@ -472,11 +472,11 @@
         const righe = tboData.segnali.filter(r => r.d === ult && (r.k === 'c' || r.k === 'x') && (db[r.t] || r.ext))
             .sort((a, b) => (a.k === b.k ? 0 : a.k === 'c' ? -1 : 1) || ((b.pr && b.pr.p12) || 0) - ((a.pr && a.pr.p12) || 0));
         if (!righe.length) { tb.innerHTML = `<tr><td colspan="5" class="segnali-vuoto">Nessun segnale nell'ultima seduta: la strategia non ha comprato né chiuso posizioni.</td></tr>`; return; }
-        const extPronti = typeof fvExtDati !== 'undefined' && fvExtDati;
-        if (righe.some(r => r.ext) && !extPronti) { try { caricaFvExt().then(segnaliOggi); } catch (e) {} }
+        const extPronti = (typeof fvExtDati !== 'undefined' && fvExtDati) || (typeof fvExtPoco !== 'undefined' && fvExtPoco);
+        if (righe.some(r => r.ext) && !extPronti) { try { caricaFvExtSegnali().then(segnaliOggi); } catch (e) {} }
         tb.innerHTML = righe.slice(0, 8).map(r => {
             const altro = !(db[r.t] && !r.ext), chiave = r.cat ? (String(r.tv || '').split(':')[1] || r.t) : altro ? (chiaveExt(r.tv, r.t) || r.t) : r.t;
-            const e = r.cat ? null : altro ? (extPronti && fvExtDati[chiave]) : db[r.t];
+            const e = r.cat ? null : altro ? (extPronti && fvExtUno(chiave)) : db[r.t];
             const nome = (e && e.name) || r.n || r.t, curr = r.cat ? (r.cur || '') : (e && e.curr) || (String(r.t).includes('.') ? '' : '$');
             let fv = '<span style="color:var(--text-muted)">—</span>';
             try { if (e) { const v = fvVerdict(e, r.p); if (v && v.key !== 'na') fv = `<span style="color:${v.colore}">${escH(maiusc(String(v.breve).toLowerCase()))}</span>`; } } catch (er) {}
