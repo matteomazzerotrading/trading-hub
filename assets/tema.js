@@ -811,6 +811,21 @@
         setTimeout(() => { disegnaOggi(); quadro(); segnaliOggi(); nastroMM(); }, 50);
     });
     window.addEventListener('resize', () => { pillPeriodo(); velocitaNastro(); if (scorre < 0) posPunto(sub.length - 1); });
+    // statistiche di visita senza cookie (GoatCounter), solo se nel <head> c'è il codice dell'account:
+    // conta una visita per vista aperta (/#oggi, /#portafoglio…), niente in locale né nelle immagini di anteprima
+    (function () {
+        const m = document.querySelector('meta[name="mm-statistiche"]'), codice = m && m.content.trim();
+        if (!/^[a-z0-9-]+$/i.test(codice || '') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.hash.startsWith('#og-')) return;
+        const s = document.createElement('script');
+        s.async = true; s.src = 'https://gc.zgo.at/count.js';
+        s.dataset.goatcounter = `https://${codice}.goatcounter.com/count`;
+        s.dataset.goatcounterSettings = JSON.stringify({ no_onload: true });
+        let ultima = '';
+        const conta = () => { const v = document.body.dataset.vista || 'oggi', p = '/#' + v; if (p === ultima || !window.goatcounter || !window.goatcounter.count) return; ultima = p; window.goatcounter.count({ path: p, title: document.title }); };
+        s.onload = conta;
+        document.head.appendChild(s);
+        new MutationObserver(conta).observe(document.body, { attributes: true, attributeFilter: ['data-vista'] });
+    })();
     // immagini di anteprima per la condivisione (solo quando le genera il workflow)
     if (location.hash.startsWith('#og-')) { const sc = document.createElement('script'); sc.src = 'assets/og.js?v=1'; document.head.appendChild(sc); }
 })();
