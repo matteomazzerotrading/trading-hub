@@ -353,7 +353,8 @@ const voci = [u(SITE, oggi, 'daily', '1.0'), u(SITE + 'titoli/', oggi, 'daily', 
   .concat(tickers.map(t => u(`${SITE}titoli/${slug(t)}.html`, db[t].fv_updated || oggi, 'daily', '0.6')))
   .concat(righeExt.length ? [u(SITE + 'titoli/altri.html', oggi, 'daily', '0.6')] : [])
   .concat(tickersExt.map(t => u(`${SITE}titoli/${slug(t)}.html`, ext[t].fv_updated || oggi, 'daily', '0.5')))
-  .concat([u(SITE + 'disclaimer.html', '2026-11-08', 'yearly', '0.3'), u(SITE + 'privacy.html', '2026-11-10', 'yearly', '0.3')]);
+  .concat([u(SITE + 'metodo.html', '2026-12-28', 'monthly', '0.5'), u(SITE + 'chi-sono.html', '2026-12-28', 'monthly', '0.5'), u(SITE + 'mm40.html', oggi, 'daily', '0.5'),
+    u(SITE + 'disclaimer.html', '2026-12-28', 'yearly', '0.3'), u(SITE + 'privacy.html', '2026-12-28', 'yearly', '0.3')]);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${voci.join('\n')}\n</urlset>\n`);
 
 console.log(`Pagine generate: ${tickers.length} titoli seguiti + ${tickersExt.length} altri + indici; sitemap con ${voci.length} indirizzi.`);
