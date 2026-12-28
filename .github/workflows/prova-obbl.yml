@@ -1,0 +1,6 @@
+name: Prova obbligazioni
+on: { push: { branches: [prova-fonti] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps: [{ uses: actions/checkout@v4 }, { run: python prova_obbl.py }]
