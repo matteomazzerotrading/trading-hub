@@ -1,6 +1,6 @@
 {
   "_comment": "Aggiorna qui i Fair Value senza toccare index.html. Le chiavi in 'db' fanno override dei valori nell'HTML. I prezzi vengono aggiornati automaticamente dal GitHub Action giornaliero.",
-  "prices_updated": "2026-12-29T15:47:26Z",
+  "prices_updated": "2026-12-29T22:43:20Z",
   "db": {
     "DIA": {
       "name": "DiaSorin",
@@ -1044,7 +1044,7 @@
     "BATS": {
       "name": "Brit. Am. Tobacco",
       "fv": 8296.72,
-      "price": 4535,
+      "price": 4535.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "BATS.L",
@@ -1269,7 +1269,7 @@
     "CAT": {
       "name": "Caterpillar",
       "fv": 181.93,
-      "price": 584,
+      "price": 584.0,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CAT",
@@ -6310,7 +6310,7 @@
     "SRG": {
       "name": "Snam",
       "fv": 8.27,
-      "price": 6,
+      "price": 6.0,
       "curr": "€",
       "ex": "MIL",
       "yf": "SRG.MI",
@@ -7104,7 +7104,7 @@
     "ENAV": {
       "name": "Enav",
       "fv": 7.8,
-      "price": 6,
+      "price": 6.0,
       "curr": "€",
       "ex": "MIL",
       "yf": "ENAV.MI",
@@ -7374,7 +7374,7 @@
     "RMS": {
       "name": "Hermès",
       "fv": 952.68,
-      "price": 1205,
+      "price": 1205.0,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "RMS.PA",
@@ -7503,7 +7503,7 @@
     "AI": {
       "name": "Air Liquide",
       "fv": 113.74,
-      "price": 186,
+      "price": 186.0,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "AI.PA",
@@ -8027,7 +8027,7 @@
     "ORA": {
       "name": "Orange",
       "fv": 31.95,
-      "price": 17.23,
+      "price": 17.24,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "ORA.PA",
@@ -8463,7 +8463,7 @@
     "UMG": {
       "name": "Universal Music Group",
       "fv": 19.15,
-      "price": 18.52,
+      "price": 18.51,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "UMG.AS",
@@ -9972,7 +9972,7 @@
     "GIVN": {
       "name": "Givaudan",
       "fv": 3367.62,
-      "price": 4249,
+      "price": 4249.0,
       "curr": "CHF",
       "ex": "SIX",
       "yf": "GIVN.SW",
@@ -10016,7 +10016,7 @@
     "ULVR": {
       "name": "Unilever",
       "fv": 5497.69,
-      "price": 5100,
+      "price": 5100.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "ULVR.L",
@@ -10106,7 +10106,7 @@
     "AZN": {
       "name": "AstraZeneca",
       "fv": 8819.88,
-      "price": 13860,
+      "price": 13860.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "AZN.L",
@@ -10150,7 +10150,7 @@
     "GSK": {
       "name": "GSK",
       "fv": 3275.45,
-      "price": 1926,
+      "price": 1926.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "GSK.L",
@@ -10194,7 +10194,7 @@
     "DGE": {
       "name": "Diageo",
       "fv": 2075.47,
-      "price": 1908,
+      "price": 1908.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "DGE.L",
@@ -10283,7 +10283,7 @@
     "RIO": {
       "name": "Rio Tinto",
       "fv": 7836.28,
-      "price": 6063,
+      "price": 6063.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RIO.L",
@@ -10327,7 +10327,7 @@
     "REL": {
       "name": "RELX",
       "fv": 2690.72,
-      "price": 3361,
+      "price": 3361.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "REL.L",
@@ -10413,7 +10413,7 @@
     "RKT": {
       "name": "Reckitt",
       "fv": 7871.95,
-      "price": 5090,
+      "price": 5090.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RKT.L",
@@ -10457,7 +10457,7 @@
     "BRBY": {
       "name": "Burberry",
       "fv": 1740.59,
-      "price": 981,
+      "price": 981.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "BRBY.L",
@@ -10637,7 +10637,7 @@
     "EXPN": {
       "name": "Experian",
       "fv": 2673.25,
-      "price": 3251,
+      "price": 3251.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "EXPN.L",
@@ -10679,7 +10679,7 @@
     "AAL": {
       "name": "Anglo American",
       "fv": 1778.44,
-      "price": 3197,
+      "price": 3197.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "AAL.L",
@@ -11795,7 +11795,7 @@
     "MRNA": {
       "name": "Moderna",
       "fv": null,
-      "price": 251,
+      "price": 251.0,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MRNA",
@@ -15195,7 +15195,7 @@
     "LOW": {
       "name": "Lowe's",
       "fv": 171.51,
-      "price": 220,
+      "price": 220.0,
       "curr": "$",
       "ex": "NYSE",
       "yf": "LOW",
@@ -15327,7 +15327,7 @@
     "HSY": {
       "name": "Hershey",
       "fv": 193.32,
-      "price": 179,
+      "price": 179.0,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HSY",
@@ -15677,7 +15677,7 @@
     "GM": {
       "name": "General Motors",
       "fv": null,
-      "price": 90.94,
+      "price": 90.62,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GM",
@@ -16766,7 +16766,7 @@
     "TDG": {
       "name": "TransDigm",
       "fv": 527.6,
-      "price": 1302,
+      "price": 1302.0,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TDG",
