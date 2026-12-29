@@ -1,11 +1,11 @@
 {
   "_comment": "Aggiorna qui i Fair Value senza toccare index.html. Le chiavi in 'db' fanno override dei valori nell'HTML. I prezzi vengono aggiornati automaticamente dal GitHub Action giornaliero.",
-  "prices_updated": "2026-12-29T02:25:33Z",
+  "prices_updated": "2026-12-29T15:47:26Z",
   "db": {
     "DIA": {
       "name": "DiaSorin",
       "fv": 120.9,
-      "price": 79.74,
+      "price": 80.02,
       "curr": "€",
       "ex": "MIL",
       "yf": "DIA.MI",
@@ -47,7 +47,7 @@
     "ERG": {
       "name": "ERG S.p.A.",
       "fv": 44.87,
-      "price": 24.14,
+      "price": 24.32,
       "curr": "€",
       "ex": "MIL",
       "yf": "ERG.MI",
@@ -92,7 +92,7 @@
     "RACE": {
       "name": "Ferrari",
       "fv": 208.69,
-      "price": 385.15,
+      "price": 385.8,
       "curr": "€",
       "ex": "MIL",
       "yf": "RACE.MI",
@@ -134,7 +134,7 @@
     "GOOG": {
       "name": "Alphabet",
       "fv": 107.55,
-      "price": 285.76,
+      "price": 283.32,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "GOOG",
@@ -176,7 +176,7 @@
     "MC": {
       "name": "LVMH",
       "fv": 584.98,
-      "price": 374.5,
+      "price": 373.15,
       "curr": "€",
       "ex": "EPA",
       "yf": "MC.PA",
@@ -218,7 +218,7 @@
     "ADBE": {
       "name": "Adobe",
       "fv": 288.53,
-      "price": 207.25,
+      "price": 204.09,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ADBE",
@@ -260,7 +260,7 @@
     "INTU": {
       "name": "Intuit",
       "fv": 340.5,
-      "price": 279.92,
+      "price": 276.67,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "INTU",
@@ -302,7 +302,7 @@
     "QCOM": {
       "name": "Qualcomm",
       "fv": 107.81,
-      "price": 164.41,
+      "price": 163.84,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "QCOM",
@@ -344,7 +344,7 @@
     "STLAM": {
       "name": "Stellantis",
       "fv": 43.74,
-      "price": 2.917,
+      "price": 2.894,
       "curr": "€",
       "ex": "MIL",
       "yf": "STLAM.MI",
@@ -391,7 +391,7 @@
     "SAP": {
       "name": "SAP SE",
       "fv": 110.88,
-      "price": 192.44,
+      "price": 193.26,
       "curr": "€",
       "ex": "XETR",
       "yf": "SAP.DE",
@@ -433,7 +433,7 @@
     "AAPL": {
       "name": "Apple Inc.",
       "fv": 116.5,
-      "price": 343.76,
+      "price": 343.73,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AAPL",
@@ -475,7 +475,7 @@
     "MSFT": {
       "name": "Microsoft",
       "fv": 188.87,
-      "price": 463.73,
+      "price": 461.73,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MSFT",
@@ -519,7 +519,7 @@
     "AMZN": {
       "name": "Amazon",
       "fv": 45.91,
-      "price": 274.04,
+      "price": 273.18,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AMZN",
@@ -566,7 +566,7 @@
     "NVDA": {
       "name": "Nvidia",
       "fv": 29.69,
-      "price": 141.85,
+      "price": 141.6,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "NVDA",
@@ -608,7 +608,7 @@
     "A2A": {
       "name": "A2A S.p.A.",
       "fv": 8.6,
-      "price": 2.213,
+      "price": 2.202,
       "curr": "€",
       "ex": "MIL",
       "yf": "A2A.MI",
@@ -652,7 +652,7 @@
     "ADM": {
       "name": "Archer-Daniels",
       "fv": 34.86,
-      "price": 62.74,
+      "price": 62.36,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ADM",
@@ -698,7 +698,7 @@
     "ADP": {
       "name": "Auto Data Proc.",
       "fv": 173.64,
-      "price": 319.25,
+      "price": 319.74,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ADP",
@@ -740,7 +740,7 @@
     "ADSK": {
       "name": "Autodesk Inc.",
       "fv": 129.66,
-      "price": 216.89,
+      "price": 216.37,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ADSK",
@@ -784,7 +784,7 @@
     "AMAT": {
       "name": "Applied Materials",
       "fv": 96.99,
-      "price": 303.99,
+      "price": 300.4,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AMAT",
@@ -826,7 +826,7 @@
     "AMD": {
       "name": "AMD",
       "fv": 18.96,
-      "price": 484.13,
+      "price": 481.23,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AMD",
@@ -870,7 +870,7 @@
     "ASML": {
       "name": "ASML Holding",
       "fv": 305.11,
-      "price": 1402.11,
+      "price": 1387.23,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ASML",
@@ -912,7 +912,7 @@
     "AXP": {
       "name": "American Express",
       "fv": 366.1,
-      "price": 306.86,
+      "price": 306.67,
       "curr": "$",
       "ex": "NYSE",
       "yf": "AXP",
@@ -954,7 +954,7 @@
     "BAC": {
       "name": "Bank of America",
       "fv": 81.67,
-      "price": 47.23,
+      "price": 47.16,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BAC",
@@ -999,7 +999,7 @@
     "BAYN": {
       "name": "Bayer AG",
       "fv": 82.77,
-      "price": 55.46,
+      "price": 55.4,
       "curr": "€",
       "ex": "XETR",
       "yf": "BAYN.DE",
@@ -1044,7 +1044,7 @@
     "BATS": {
       "name": "Brit. Am. Tobacco",
       "fv": 8209.6,
-      "price": 4516,
+      "price": 4536.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "BATS.L",
@@ -1090,7 +1090,7 @@
     "BC": {
       "name": "Brunswick Corp",
       "fv": 55.7,
-      "price": 72.46,
+      "price": 72.02,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BC",
@@ -1134,7 +1134,7 @@
     "BNG": {
       "name": "Bunge Global",
       "fv": null,
-      "price": 89.09,
+      "price": 88.11,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BG",
@@ -1224,7 +1224,7 @@
     "BRK.B": {
       "name": "Berkshire Hath.",
       "fv": 377.7,
-      "price": 589.19,
+      "price": 588.17,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BRK-B",
@@ -1269,7 +1269,7 @@
     "CAT": {
       "name": "Caterpillar",
       "fv": 181.06,
-      "price": 586.31,
+      "price": 586.35,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CAT",
@@ -1313,7 +1313,7 @@
     "CE": {
       "name": "Celanese",
       "fv": 146.54,
-      "price": 44.97,
+      "price": 44.86,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CE",
@@ -1358,7 +1358,7 @@
     "CNC": {
       "name": "Centene",
       "fv": 162.25,
-      "price": 64.35,
+      "price": 64.97,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CNC",
@@ -1402,7 +1402,7 @@
     "COST": {
       "name": "Costco Wholesale",
       "fv": 341.61,
-      "price": 1053.08,
+      "price": 1052.54,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "COST",
@@ -1444,7 +1444,7 @@
     "CPR": {
       "name": "Campari",
       "fv": 7.78,
-      "price": 6.864,
+      "price": 6.858,
       "curr": "€",
       "ex": "MIL",
       "yf": "CPR.MI",
@@ -1490,7 +1490,7 @@
     "CRM": {
       "name": "Salesforce",
       "fv": 116.28,
-      "price": 156.03,
+      "price": 155.93,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CRM",
@@ -1532,7 +1532,7 @@
     "CVX": {
       "name": "Chevron",
       "fv": 166.8,
-      "price": 213.21,
+      "price": 214.77,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CVX",
@@ -1576,7 +1576,7 @@
     "DDOG": {
       "name": "Datadog",
       "fv": 37.83,
-      "price": 194.53,
+      "price": 195.71,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "DDOG",
@@ -1618,7 +1618,7 @@
     "ENI": {
       "name": "Eni S.p.A.",
       "fv": 47.76,
-      "price": 24.88,
+      "price": 25.07,
       "curr": "€",
       "ex": "MIL",
       "yf": "ENI.MI",
@@ -1663,7 +1663,7 @@
     "ENEL": {
       "name": "Enel S.p.A.",
       "fv": 8.44,
-      "price": 10.05,
+      "price": 10.04,
       "curr": "€",
       "ex": "MIL",
       "yf": "ENEL.MI",
@@ -1709,7 +1709,7 @@
     "G": {
       "name": "Assic. Generali",
       "fv": 245.64,
-      "price": 46.19,
+      "price": 46.18,
       "curr": "€",
       "ex": "MIL",
       "yf": "G.MI",
@@ -1751,7 +1751,7 @@
     "IBM": {
       "name": "IBM",
       "fv": 192.33,
-      "price": 281.79,
+      "price": 283.3,
       "curr": "$",
       "ex": "NYSE",
       "yf": "IBM",
@@ -1795,7 +1795,7 @@
     "INTC": {
       "name": "Intel",
       "fv": 19.3,
-      "price": 58.44,
+      "price": 57.66,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "INTC",
@@ -1841,7 +1841,7 @@
     "IP": {
       "name": "International Paper",
       "fv": 39.98,
-      "price": 30.55,
+      "price": 30.83,
       "curr": "$",
       "ex": "NYSE",
       "yf": "IP",
@@ -1887,7 +1887,7 @@
     "ISP": {
       "name": "Intesa Sanpaolo",
       "fv": 19.94,
-      "price": 5.813,
+      "price": 5.83,
       "curr": "€",
       "ex": "MIL",
       "yf": "ISP.MI",
@@ -1932,7 +1932,7 @@
     "LDO": {
       "name": "Leonardo S.p.A.",
       "fv": 23.06,
-      "price": 62.63,
+      "price": 62.47,
       "curr": "€",
       "ex": "MIL",
       "yf": "LDO.MI",
@@ -1978,7 +1978,7 @@
     "LULU": {
       "name": "Lululemon",
       "fv": 168.56,
-      "price": 99.08,
+      "price": 98.4,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "LULU",
@@ -2022,7 +2022,7 @@
     "MA": {
       "name": "Mastercard",
       "fv": 256.6,
-      "price": 682.01,
+      "price": 682.61,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MA",
@@ -2064,7 +2064,7 @@
     "MONC": {
       "name": "Moncler",
       "fv": 59.24,
-      "price": 36.03,
+      "price": 35.89,
       "curr": "€",
       "ex": "MIL",
       "yf": "MONC.MI",
@@ -2106,7 +2106,7 @@
     "OXY": {
       "name": "Occidental Petroleum",
       "fv": 52.13,
-      "price": 53.06,
+      "price": 53.33,
       "curr": "$",
       "ex": "NYSE",
       "yf": "OXY",
@@ -2148,7 +2148,7 @@
     "TTD": {
       "name": "The Trade Desk",
       "fv": 21.56,
-      "price": 15.24,
+      "price": 14.96,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TTD",
@@ -2190,7 +2190,7 @@
     "TRI": {
       "name": "Thomson Reuters",
       "fv": 72.23,
-      "price": 102.2,
+      "price": 102.29,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TRI",
@@ -2232,7 +2232,7 @@
     "PFE": {
       "name": "Pfizer",
       "fv": 49.82,
-      "price": 26.72,
+      "price": 26.64,
       "curr": "$",
       "ex": "NYSE",
       "yf": "PFE",
@@ -2276,7 +2276,7 @@
     "BSX": {
       "name": "Boston Scientific",
       "fv": 25.87,
-      "price": 47.04,
+      "price": 46.32,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BSX",
@@ -2321,7 +2321,7 @@
     "BLDR": {
       "name": "Builders FirstSource",
       "fv": 94.52,
-      "price": 46.75,
+      "price": 46.06,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BLDR",
@@ -2365,7 +2365,7 @@
     "CPRT": {
       "name": "Copart",
       "fv": 18.7,
-      "price": 33.96,
+      "price": 33.99,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CPRT",
@@ -2409,7 +2409,7 @@
     "EL": {
       "name": "EssilorLuxottica",
       "fv": 215.32,
-      "price": 157.65,
+      "price": 156.55,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "EL.PA",
@@ -2451,7 +2451,7 @@
     "BR": {
       "name": "Broadridge Financial",
       "fv": 130.18,
-      "price": 197.42,
+      "price": 197.06,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BR",
@@ -2493,7 +2493,7 @@
     "BF.B": {
       "name": "Brown-Forman B",
       "fv": 25.18,
-      "price": 27.51,
+      "price": 27.29,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BF-B",
@@ -2535,7 +2535,7 @@
     "PDD": {
       "name": "PDD Holdings",
       "fv": 311.44,
-      "price": 89.34,
+      "price": 88.29,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PDD",
@@ -2579,7 +2579,7 @@
     "FUN": {
       "name": "Six Flags Entertain.",
       "fv": 35.46,
-      "price": 9.57,
+      "price": 9.565,
       "curr": "$",
       "ex": "NYSE",
       "yf": "FUN",
@@ -2625,7 +2625,7 @@
     "FMC": {
       "name": "FMC Corporation",
       "fv": 34.48,
-      "price": 3.34,
+      "price": 3.26,
       "curr": "$",
       "ex": "NYSE",
       "yf": "FMC",
@@ -2671,7 +2671,7 @@
     "SGBS": {
       "name": "Sprott Gold Miners",
       "fv": null,
-      "price": 344.95,
+      "price": 340.75,
       "curr": "$",
       "ex": "LSE",
       "yf": "SGBS.L",
@@ -2713,7 +2713,7 @@
     "NFLX": {
       "name": "Netflix",
       "fv": 3.2,
-      "price": 64.6,
+      "price": 63.94,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "NFLX",
@@ -2759,7 +2759,7 @@
     "RHM": {
       "name": "Rheinmetall AG",
       "fv": 285.51,
-      "price": 870.6,
+      "price": 858.8,
       "curr": "€",
       "ex": "XETR",
       "yf": "RHM.DE",
@@ -2804,7 +2804,7 @@
     "GXI": {
       "name": "Gerresheimer AG",
       "fv": 18.72,
-      "price": 38.52,
+      "price": 38.92,
       "curr": "€",
       "ex": "XETR",
       "yf": "GXI.DE",
@@ -2851,7 +2851,7 @@
     "NOC": {
       "name": "Northrop Grumman",
       "fv": 416.77,
-      "price": 580.26,
+      "price": 582.43,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NOC",
@@ -2896,7 +2896,7 @@
     "RTX": {
       "name": "RTX Corp",
       "fv": 86.54,
-      "price": 210.25,
+      "price": 209.37,
       "curr": "$",
       "ex": "NYSE",
       "yf": "RTX",
@@ -2940,7 +2940,7 @@
     "LMT": {
       "name": "Lockheed Martin",
       "fv": 548.05,
-      "price": 623.61,
+      "price": 626.76,
       "curr": "$",
       "ex": "NYSE",
       "yf": "LMT",
@@ -2982,7 +2982,7 @@
     "GD": {
       "name": "General Dynamics",
       "fv": 258.7,
-      "price": 380.61,
+      "price": 381.39,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GD",
@@ -3024,7 +3024,7 @@
     "HWM": {
       "name": "Howmet Aerospace",
       "fv": 4.1,
-      "price": 249.42,
+      "price": 249.26,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HWM",
@@ -3070,7 +3070,7 @@
     "HON": {
       "name": "Honeywell",
       "fv": 253.23,
-      "price": 234.9,
+      "price": 235.53,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "HON",
@@ -3112,7 +3112,7 @@
     "BA": {
       "name": "Boeing",
       "fv": 9.1,
-      "price": 161.74,
+      "price": 161.56,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BA",
@@ -3158,7 +3158,7 @@
     "UNP": {
       "name": "Union Pacific",
       "fv": 162.25,
-      "price": 292.92,
+      "price": 292.97,
       "curr": "$",
       "ex": "NYSE",
       "yf": "UNP",
@@ -3202,7 +3202,7 @@
     "UPS": {
       "name": "UPS",
       "fv": 90.48,
-      "price": 115.39,
+      "price": 115.85,
       "curr": "$",
       "ex": "NYSE",
       "yf": "UPS",
@@ -3247,7 +3247,7 @@
     "FDX": {
       "name": "FedEx",
       "fv": 183.56,
-      "price": 315.96,
+      "price": 314.34,
       "curr": "$",
       "ex": "NYSE",
       "yf": "FDX",
@@ -3293,7 +3293,7 @@
     "DE": {
       "name": "Deere & Company",
       "fv": 142.27,
-      "price": 639.28,
+      "price": 637.08,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DE",
@@ -3339,7 +3339,7 @@
     "KMI": {
       "name": "Kinder Morgan",
       "fv": 27.64,
-      "price": 33.76,
+      "price": 33.72,
       "curr": "$",
       "ex": "NYSE",
       "yf": "KMI",
@@ -3383,7 +3383,7 @@
     "COP": {
       "name": "ConocoPhillips",
       "fv": 123.2,
-      "price": 137.63,
+      "price": 139.18,
       "curr": "$",
       "ex": "NYSE",
       "yf": "COP",
@@ -3427,7 +3427,7 @@
     "DVN": {
       "name": "Devon Energy",
       "fv": 25.21,
-      "price": 43.41,
+      "price": 43.92,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DVN",
@@ -3473,7 +3473,7 @@
     "SLB": {
       "name": "Schlumberger",
       "fv": 49.33,
-      "price": 47.4,
+      "price": 47.22,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SLB",
@@ -3515,7 +3515,7 @@
     "XOM": {
       "name": "ExxonMobil",
       "fv": 102.57,
-      "price": 161.4,
+      "price": 162.92,
       "curr": "$",
       "ex": "NYSE",
       "yf": "XOM",
@@ -3559,7 +3559,7 @@
     "ABBV": {
       "name": "AbbVie",
       "fv": 251.57,
-      "price": 293.21,
+      "price": 293.74,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ABBV",
@@ -3603,7 +3603,7 @@
     "MRK": {
       "name": "Merck & Co",
       "fv": 104.1,
-      "price": 138.22,
+      "price": 137.68,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MRK",
@@ -3647,7 +3647,7 @@
     "LLY": {
       "name": "Eli Lilly",
       "fv": 236.92,
-      "price": 1346.24,
+      "price": 1343.35,
       "curr": "$",
       "ex": "NYSE",
       "yf": "LLY",
@@ -3689,7 +3689,7 @@
     "MDT": {
       "name": "Medtronic",
       "fv": 84.29,
-      "price": 93.56,
+      "price": 93.11,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MDT",
@@ -3731,7 +3731,7 @@
     "BDX": {
       "name": "Becton Dickinson",
       "fv": 171.25,
-      "price": 213.05,
+      "price": 213.71,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BDX",
@@ -3775,7 +3775,7 @@
     "DHR": {
       "name": "Danaher",
       "fv": 107.48,
-      "price": 239.1,
+      "price": 238.75,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DHR",
@@ -3817,7 +3817,7 @@
     "TMO": {
       "name": "Thermo Fisher",
       "fv": 301.17,
-      "price": 727.25,
+      "price": 726.54,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TMO",
@@ -3861,7 +3861,7 @@
     "MTD": {
       "name": "Mettler-Toledo",
       "fv": 551.8,
-      "price": 1686.86,
+      "price": 1688.12,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MTD",
@@ -3903,7 +3903,7 @@
     "REGN": {
       "name": "Regeneron Pharma",
       "fv": 705.44,
-      "price": 1040,
+      "price": 1043.04,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "REGN",
@@ -3945,7 +3945,7 @@
     "GILD": {
       "name": "Gilead Sciences",
       "fv": 155.17,
-      "price": 165.6,
+      "price": 165.44,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "GILD",
@@ -3987,7 +3987,7 @@
     "ISRG": {
       "name": "Intuitive Surgical",
       "fv": 108.32,
-      "price": 436.4,
+      "price": 435.42,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ISRG",
@@ -4029,7 +4029,7 @@
     "VRTX": {
       "name": "Vertex Pharma",
       "fv": 276.39,
-      "price": 522.51,
+      "price": 521.48,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "VRTX",
@@ -4073,7 +4073,7 @@
     "ELV": {
       "name": "Elevance Health",
       "fv": 642.82,
-      "price": 390.14,
+      "price": 393.22,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ELV",
@@ -4117,7 +4117,7 @@
     "UNH": {
       "name": "UnitedHealth",
       "fv": 564.59,
-      "price": 355.21,
+      "price": 353.89,
       "curr": "$",
       "ex": "NYSE",
       "yf": "UNH",
@@ -4161,7 +4161,7 @@
     "CVS": {
       "name": "CVS Health",
       "fv": 205.72,
-      "price": 79.99,
+      "price": 80.09,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CVS",
@@ -4205,7 +4205,7 @@
     "NVO": {
       "name": "Novo Nordisk ADR",
       "fv": 56.96,
-      "price": 40.55,
+      "price": 40.15,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NVO",
@@ -4249,7 +4249,7 @@
     "JPM": {
       "name": "JPMorgan Chase",
       "fv": 550.6,
-      "price": 311.42,
+      "price": 311.33,
       "curr": "$",
       "ex": "NYSE",
       "yf": "JPM",
@@ -4294,7 +4294,7 @@
     "BLK": {
       "name": "BlackRock",
       "fv": 447.57,
-      "price": 1141.53,
+      "price": 1136.43,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BLK",
@@ -4338,7 +4338,7 @@
     "C": {
       "name": "Citigroup",
       "fv": 175.13,
-      "price": 112.05,
+      "price": 111.75,
       "curr": "$",
       "ex": "NYSE",
       "yf": "C",
@@ -4383,7 +4383,7 @@
     "GS": {
       "name": "Goldman Sachs",
       "fv": 1024.31,
-      "price": 817.37,
+      "price": 816.51,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GS",
@@ -4428,7 +4428,7 @@
     "V": {
       "name": "Visa",
       "fv": 198.06,
-      "price": 447.08,
+      "price": 446.53,
       "curr": "$",
       "ex": "NYSE",
       "yf": "V",
@@ -4470,7 +4470,7 @@
     "MCO": {
       "name": "Moody's Corp",
       "fv": 187.18,
-      "price": 486.1,
+      "price": 483.38,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MCO",
@@ -4512,7 +4512,7 @@
     "CB": {
       "name": "Chubb",
       "fv": 763.64,
-      "price": 363.79,
+      "price": 363.95,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CB",
@@ -4554,7 +4554,7 @@
     "L": {
       "name": "Loews Corp",
       "fv": 216.95,
-      "price": 106.27,
+      "price": 106.04,
       "curr": "$",
       "ex": "NYSE",
       "yf": "L",
@@ -4596,7 +4596,7 @@
     "RSG": {
       "name": "Republic Services",
       "fv": 132.81,
-      "price": 250.81,
+      "price": 250.98,
       "curr": "$",
       "ex": "NYSE",
       "yf": "RSG",
@@ -4640,7 +4640,7 @@
     "WM": {
       "name": "Waste Management",
       "fv": 148.04,
-      "price": 242.98,
+      "price": 242.87,
       "curr": "$",
       "ex": "NYSE",
       "yf": "WM",
@@ -4685,7 +4685,7 @@
     "PM": {
       "name": "Philip Morris",
       "fv": 141.65,
-      "price": 185.7,
+      "price": 185.5,
       "curr": "$",
       "ex": "NYSE",
       "yf": "PM",
@@ -4727,7 +4727,7 @@
     "PEP": {
       "name": "PepsiCo",
       "fv": 120.43,
-      "price": 141.34,
+      "price": 141.2,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PEP",
@@ -4771,7 +4771,7 @@
     "KO": {
       "name": "Coca-Cola",
       "fv": 44.39,
-      "price": 94.86,
+      "price": 94.17,
       "curr": "$",
       "ex": "NYSE",
       "yf": "KO",
@@ -4815,7 +4815,7 @@
     "AZO": {
       "name": "AutoZone",
       "fv": 2792.92,
-      "price": 3055.01,
+      "price": 3052.02,
       "curr": "$",
       "ex": "NYSE",
       "yf": "AZO",
@@ -4860,7 +4860,7 @@
     "MO": {
       "name": "Altria Group",
       "fv": 93.41,
-      "price": 77.56,
+      "price": 77.29,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MO",
@@ -4904,7 +4904,7 @@
     "CL": {
       "name": "Colgate-Palmolive",
       "fv": 82.14,
-      "price": 95.72,
+      "price": 95.12,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CL",
@@ -4948,7 +4948,7 @@
     "PG": {
       "name": "Procter & Gamble",
       "fv": 117.38,
-      "price": 175.35,
+      "price": 174.63,
       "curr": "$",
       "ex": "NYSE",
       "yf": "PG",
@@ -4990,7 +4990,7 @@
     "GIS": {
       "name": "General Mills",
       "fv": 97.97,
-      "price": 31.36,
+      "price": 30.99,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GIS",
@@ -5036,7 +5036,7 @@
     "HD": {
       "name": "Home Depot",
       "fv": 257.85,
-      "price": 331.55,
+      "price": 329.48,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HD",
@@ -5078,7 +5078,7 @@
     "ROST": {
       "name": "Ross Stores",
       "fv": 101.8,
-      "price": 196.77,
+      "price": 198.24,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ROST",
@@ -5120,7 +5120,7 @@
     "ORLY": {
       "name": "O'Reilly Automotive",
       "fv": 49.34,
-      "price": 90.63,
+      "price": 90.71,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ORLY",
@@ -5165,7 +5165,7 @@
     "DG": {
       "name": "Dollar General",
       "fv": 180.89,
-      "price": 144.42,
+      "price": 142.6,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DG",
@@ -5209,7 +5209,7 @@
     "MCD": {
       "name": "McDonald's",
       "fv": 180.44,
-      "price": 287.81,
+      "price": 288.74,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MCD",
@@ -5253,7 +5253,7 @@
     "NKE": {
       "name": "Nike",
       "fv": 39.75,
-      "price": 33.69,
+      "price": 33.78,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NKE",
@@ -5297,7 +5297,7 @@
     "DIS": {
       "name": "Walt Disney",
       "fv": 62.66,
-      "price": 135.3,
+      "price": 135.26,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DIS",
@@ -5341,7 +5341,7 @@
     "VZ": {
       "name": "Verizon",
       "fv": 87.67,
-      "price": 51.33,
+      "price": 51.43,
       "curr": "$",
       "ex": "NYSE",
       "yf": "VZ",
@@ -5386,7 +5386,7 @@
     "T": {
       "name": "AT&T",
       "fv": 51.61,
-      "price": 24.48,
+      "price": 24.38,
       "curr": "$",
       "ex": "NYSE",
       "yf": "T",
@@ -5431,7 +5431,7 @@
     "CHTR": {
       "name": "Charter Comm.",
       "fv": 524.52,
-      "price": 185.51,
+      "price": 185.97,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CHTR",
@@ -5475,7 +5475,7 @@
     "TMUS": {
       "name": "T-Mobile US",
       "fv": 52.56,
-      "price": 171.25,
+      "price": 171.45,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TMUS",
@@ -5520,7 +5520,7 @@
     "RCL": {
       "name": "Royal Caribbean",
       "fv": 18.39,
-      "price": 302.33,
+      "price": 302.2,
       "curr": "$",
       "ex": "NYSE",
       "yf": "RCL",
@@ -5566,7 +5566,7 @@
     "META": {
       "name": "Meta Platforms",
       "fv": 316.17,
-      "price": 729.11,
+      "price": 727.34,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "META",
@@ -5610,7 +5610,7 @@
     "TSLA": {
       "name": "Tesla",
       "fv": 20.1,
-      "price": 385.83,
+      "price": 386.43,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TSLA",
@@ -5655,7 +5655,7 @@
     "AVGO": {
       "name": "Broadcom",
       "fv": 101.2,
-      "price": 404.12,
+      "price": 404.65,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AVGO",
@@ -5697,7 +5697,7 @@
     "ORCL": {
       "name": "Oracle",
       "fv": 73.42,
-      "price": 117.71,
+      "price": 116.05,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ORCL",
@@ -5744,7 +5744,7 @@
     "TXN": {
       "name": "Texas Instruments",
       "fv": 78.54,
-      "price": 295.19,
+      "price": 293.99,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TXN",
@@ -5788,7 +5788,7 @@
     "BKNG": {
       "name": "Booking Holdings",
       "fv": 157.79,
-      "price": 151.58,
+      "price": 149.62,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "BKNG",
@@ -5832,7 +5832,7 @@
     "SHOP": {
       "name": "Shopify",
       "fv": 8.01,
-      "price": 175.07,
+      "price": 177.29,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "SHOP",
@@ -5876,7 +5876,7 @@
     "CRWD": {
       "name": "CrowdStrike",
       "fv": 20.18,
-      "price": 259.28,
+      "price": 264.16,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CRWD",
@@ -5920,7 +5920,7 @@
     "FTNT": {
       "name": "Fortinet",
       "fv": 43.96,
-      "price": 202.79,
+      "price": 207.68,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "FTNT",
@@ -5962,7 +5962,7 @@
     "PLTR": {
       "name": "Palantir",
       "fv": 7.7,
-      "price": 206.82,
+      "price": 209.51,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PLTR",
@@ -6006,7 +6006,7 @@
     "PANW": {
       "name": "Palo Alto Networks",
       "fv": 74.74,
-      "price": 500.11,
+      "price": 509.39,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PANW",
@@ -6048,7 +6048,7 @@
     "NEE": {
       "name": "NextEra Energy",
       "fv": 16,
-      "price": 84.14,
+      "price": 83.86,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NEE",
@@ -6094,7 +6094,7 @@
     "CME": {
       "name": "CME Group",
       "fv": 185.12,
-      "price": 321.86,
+      "price": 323.17,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CME",
@@ -6136,7 +6136,7 @@
     "ACN": {
       "name": "Accenture",
       "fv": 246.96,
-      "price": 227.42,
+      "price": 228.46,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ACN",
@@ -6178,7 +6178,7 @@
     "TIT": {
       "name": "Telecom Italia",
       "fv": 14.34,
-      "price": 5.906,
+      "price": 5.948,
       "curr": "€",
       "ex": "MIL",
       "yf": "TIT.MI",
@@ -6224,7 +6224,7 @@
     "TEN": {
       "name": "Tenaris",
       "fv": 37.92,
-      "price": 29.42,
+      "price": 29.41,
       "curr": "€",
       "ex": "MIL",
       "yf": "TEN.MI",
@@ -6268,7 +6268,7 @@
     "PRY": {
       "name": "Prysmian",
       "fv": 52.43,
-      "price": 106.25,
+      "price": 106.4,
       "curr": "€",
       "ex": "MIL",
       "yf": "PRY.MI",
@@ -6358,7 +6358,7 @@
     "TRN": {
       "name": "Terna",
       "fv": null,
-      "price": 9.518,
+      "price": 9.52,
       "curr": "€",
       "ex": "MIL",
       "yf": "TRN.MI",
@@ -6405,7 +6405,7 @@
     "IG": {
       "name": "Italgas",
       "fv": 42.71,
-      "price": 9.236,
+      "price": 9.244,
       "curr": "€",
       "ex": "MIL",
       "yf": "IG.MI",
@@ -6451,7 +6451,7 @@
     "HER": {
       "name": "Hera",
       "fv": 20.28,
-      "price": 3.802,
+      "price": 3.776,
       "curr": "€",
       "ex": "MIL",
       "yf": "HER.MI",
@@ -6496,7 +6496,7 @@
     "AMP": {
       "name": "Amplifon",
       "fv": 31.35,
-      "price": 13.32,
+      "price": 13.35,
       "curr": "€",
       "ex": "MIL",
       "yf": "AMP.MI",
@@ -6580,7 +6580,7 @@
     "BZU": {
       "name": "Buzzi",
       "fv": 85.08,
-      "price": 44.64,
+      "price": 44.61,
       "curr": "€",
       "ex": "MIL",
       "yf": "BZU.MI",
@@ -6622,7 +6622,7 @@
     "STMMI": {
       "name": "STMicroelectronics",
       "fv": 14.95,
-      "price": 42.05,
+      "price": 42.24,
       "curr": "€",
       "ex": "MIL",
       "yf": "STMMI.MI",
@@ -6668,7 +6668,7 @@
     "NEXI": {
       "name": "Nexi",
       "fv": 13.06,
-      "price": 4.506,
+      "price": 4.511,
       "curr": "€",
       "ex": "MIL",
       "yf": "NEXI.MI",
@@ -6713,7 +6713,7 @@
     "IVG": {
       "name": "Iveco Group",
       "fv": 47.42,
-      "price": 14.44,
+      "price": 14.4,
       "curr": "€",
       "ex": "MIL",
       "yf": "IVG.MI",
@@ -6758,7 +6758,7 @@
     "PIRC": {
       "name": "Pirelli",
       "fv": 18.59,
-      "price": 6.46,
+      "price": 6.42,
       "curr": "€",
       "ex": "MIL",
       "yf": "PIRC.MI",
@@ -6800,7 +6800,7 @@
     "SPM": {
       "name": "Saipem",
       "fv": 5.23,
-      "price": 5.494,
+      "price": 5.516,
       "curr": "€",
       "ex": "MIL",
       "yf": "SPM.MI",
@@ -6844,7 +6844,7 @@
     "INW": {
       "name": "Inwit",
       "fv": 10.36,
-      "price": 7.92,
+      "price": 7.985,
       "curr": "€",
       "ex": "MIL",
       "yf": "INW.MI",
@@ -6889,7 +6889,7 @@
     "TGYM": {
       "name": "Technogym",
       "fv": 16.83,
-      "price": 15.43,
+      "price": 15.53,
       "curr": "€",
       "ex": "MIL",
       "yf": "TGYM.MI",
@@ -6931,7 +6931,7 @@
     "REY": {
       "name": "Reply",
       "fv": 155.13,
-      "price": 146.1,
+      "price": 145.5,
       "curr": "€",
       "ex": "MIL",
       "yf": "REY.MI",
@@ -6973,7 +6973,7 @@
     "DLG": {
       "name": "De'Longhi",
       "fv": 63.15,
-      "price": 48.58,
+      "price": 48.56,
       "curr": "€",
       "ex": "MIL",
       "yf": "DLG.MI",
@@ -7015,7 +7015,7 @@
     "SFER": {
       "name": "Salvatore Ferragamo",
       "fv": 11.27,
-      "price": 4.974,
+      "price": 4.954,
       "curr": "€",
       "ex": "MIL",
       "yf": "SFER.MI",
@@ -7060,7 +7060,7 @@
     "FCT": {
       "name": "Fincantieri",
       "fv": 30.69,
-      "price": 14.54,
+      "price": 14.34,
       "curr": "€",
       "ex": "MIL",
       "yf": "FCT.MI",
@@ -7104,7 +7104,7 @@
     "ENAV": {
       "name": "Enav",
       "fv": 7.72,
-      "price": 6.015,
+      "price": 6.02,
       "curr": "€",
       "ex": "MIL",
       "yf": "ENAV.MI",
@@ -7148,7 +7148,7 @@
     "IRE": {
       "name": "Iren",
       "fv": 3.39,
-      "price": 2.344,
+      "price": 2.33,
       "curr": "€",
       "ex": "MIL",
       "yf": "IRE.MI",
@@ -7195,7 +7195,7 @@
     "ACE": {
       "name": "Acea",
       "fv": 21.36,
-      "price": 20.5,
+      "price": 20.4,
       "curr": "€",
       "ex": "MIL",
       "yf": "ACE.MI",
@@ -7242,7 +7242,7 @@
     "DAN": {
       "name": "Danieli",
       "fv": 97.81,
-      "price": 59.8,
+      "price": 60.3,
       "curr": "€",
       "ex": "MIL",
       "yf": "DAN.MI",
@@ -7286,7 +7286,7 @@
     "MARR": {
       "name": "Marr",
       "fv": 20.43,
-      "price": 5.54,
+      "price": 5.56,
       "curr": "€",
       "ex": "MIL",
       "yf": "MARR.MI",
@@ -7332,7 +7332,7 @@
     "OR": {
       "name": "L'Oréal",
       "fv": 341.25,
-      "price": 451.85,
+      "price": 450.8,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "OR.PA",
@@ -7374,7 +7374,7 @@
     "RMS": {
       "name": "Hermès",
       "fv": 946.25,
-      "price": 1205,
+      "price": 1206.5,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "RMS.PA",
@@ -7416,7 +7416,7 @@
     "AIR": {
       "name": "Airbus",
       "fv": 98.37,
-      "price": 209.45,
+      "price": 208.7,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "AIR.PA",
@@ -7461,7 +7461,7 @@
     "SU": {
       "name": "Schneider Electric",
       "fv": 159.23,
-      "price": 237.65,
+      "price": 237.6,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "SU.PA",
@@ -7503,7 +7503,7 @@
     "AI": {
       "name": "Air Liquide",
       "fv": 112.58,
-      "price": 186.2,
+      "price": 186.36,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "AI.PA",
@@ -7547,7 +7547,7 @@
     "TTE": {
       "name": "TotalEnergies",
       "fv": 143.04,
-      "price": 80.23,
+      "price": 80.6,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "TTE.PA",
@@ -7592,7 +7592,7 @@
     "SAN": {
       "name": "Sanofi",
       "fv": 185.98,
-      "price": 100.64,
+      "price": 100.58,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "SAN.PA",
@@ -7636,7 +7636,7 @@
     "KER": {
       "name": "Kering",
       "fv": 338.7,
-      "price": 151.02,
+      "price": 150.36,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "KER.PA",
@@ -7680,7 +7680,7 @@
     "RI": {
       "name": "Pernod Ricard",
       "fv": 128.49,
-      "price": 66.94,
+      "price": 66.98,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "RI.PA",
@@ -7724,7 +7724,7 @@
     "BN": {
       "name": "Danone",
       "fv": 118.85,
-      "price": 66.58,
+      "price": 66.44,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "BN.PA",
@@ -7768,7 +7768,7 @@
     "SAF": {
       "name": "Safran",
       "fv": 236.47,
-      "price": 330,
+      "price": 329.9,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "SAF.PA",
@@ -7810,7 +7810,7 @@
     "CAP": {
       "name": "Capgemini",
       "fv": 252.01,
-      "price": 131.2,
+      "price": 131.5,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "CAP.PA",
@@ -7852,7 +7852,7 @@
     "DSY": {
       "name": "Dassault Systèmes",
       "fv": 25.12,
-      "price": 23.71,
+      "price": 23.72,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "DSY.PA",
@@ -7894,7 +7894,7 @@
     "ML": {
       "name": "Michelin",
       "fv": 59.8,
-      "price": 32.97,
+      "price": 32.89,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "ML.PA",
@@ -7936,7 +7936,7 @@
     "VIE": {
       "name": "Veolia",
       "fv": 53.03,
-      "price": 35.95,
+      "price": 35.82,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "VIE.PA",
@@ -7980,7 +7980,7 @@
     "ENGI": {
       "name": "Engie",
       "fv": 28.83,
-      "price": 26.71,
+      "price": 26.67,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "ENGI.PA",
@@ -8027,7 +8027,7 @@
     "ORA": {
       "name": "Orange",
       "fv": 31.95,
-      "price": 17.18,
+      "price": 17.23,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "ORA.PA",
@@ -8072,7 +8072,7 @@
     "PUB": {
       "name": "Publicis",
       "fv": 234.76,
-      "price": 105.55,
+      "price": 105.7,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "PUB.PA",
@@ -8114,7 +8114,7 @@
     "LR": {
       "name": "Legrand",
       "fv": 110.05,
-      "price": 138.75,
+      "price": 138.5,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "LR.PA",
@@ -8198,7 +8198,7 @@
     "ADYEN": {
       "name": "Adyen",
       "fv": 646.05,
-      "price": 857.5,
+      "price": 852.0,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "ADYEN.AS",
@@ -8242,7 +8242,7 @@
     "PHIA": {
       "name": "Philips",
       "fv": 29.98,
-      "price": 27.22,
+      "price": 27.05,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "PHIA.AS",
@@ -8287,7 +8287,7 @@
     "HEIA": {
       "name": "Heineken",
       "fv": 160.67,
-      "price": 81.98,
+      "price": 81.48,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "HEIA.AS",
@@ -8332,7 +8332,7 @@
     "AD": {
       "name": "Ahold Delhaize",
       "fv": 140.09,
-      "price": 36.35,
+      "price": 36.2,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "AD.AS",
@@ -8376,7 +8376,7 @@
     "WKL": {
       "name": "Wolters Kluwer",
       "fv": 184.11,
-      "price": 97.34,
+      "price": 97.42,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "WKL.AS",
@@ -8418,7 +8418,7 @@
     "PRX": {
       "name": "Prosus",
       "fv": null,
-      "price": 34.05,
+      "price": 33.94,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "PRX.AS",
@@ -8463,7 +8463,7 @@
     "UMG": {
       "name": "Universal Music Group",
       "fv": 18.99,
-      "price": 18.39,
+      "price": 18.44,
       "curr": "€",
       "ex": "EURONEXT",
       "yf": "UMG.AS",
@@ -8505,7 +8505,7 @@
     "SIE": {
       "name": "Siemens",
       "fv": 243.87,
-      "price": 265,
+      "price": 264.8,
       "curr": "€",
       "ex": "XETR",
       "yf": "SIE.DE",
@@ -8547,7 +8547,7 @@
     "DTE": {
       "name": "Deutsche Telekom",
       "fv": 124.14,
-      "price": 29.25,
+      "price": 29.39,
       "curr": "€",
       "ex": "XETR",
       "yf": "DTE.DE",
@@ -8592,7 +8592,7 @@
     "BAS": {
       "name": "BASF",
       "fv": 67.85,
-      "price": 50.56,
+      "price": 50.75,
       "curr": "€",
       "ex": "XETR",
       "yf": "BAS.DE",
@@ -8637,7 +8637,7 @@
     "BMW": {
       "name": "BMW",
       "fv": null,
-      "price": 62.2,
+      "price": 62.56,
       "curr": "€",
       "ex": "XETR",
       "yf": "BMW.DE",
@@ -8683,7 +8683,7 @@
     "MBG": {
       "name": "Mercedes-Benz",
       "fv": 249.05,
-      "price": 39.7,
+      "price": 39.69,
       "curr": "€",
       "ex": "XETR",
       "yf": "MBG.DE",
@@ -8729,7 +8729,7 @@
     "VOW3": {
       "name": "Volkswagen",
       "fv": null,
-      "price": 69.14,
+      "price": 69.66,
       "curr": "€",
       "ex": "XETR",
       "yf": "VOW3.DE",
@@ -8775,7 +8775,7 @@
     "ADS": {
       "name": "adidas",
       "fv": 222.84,
-      "price": 164.5,
+      "price": 165.05,
       "curr": "€",
       "ex": "XETR",
       "yf": "ADS.DE",
@@ -8820,7 +8820,7 @@
     "IFX": {
       "name": "Infineon",
       "fv": 20.19,
-      "price": 49.09,
+      "price": 49.31,
       "curr": "€",
       "ex": "XETR",
       "yf": "IFX.DE",
@@ -8862,7 +8862,7 @@
     "DHL": {
       "name": "DHL Group",
       "fv": 105.25,
-      "price": 58.74,
+      "price": 59.0,
       "curr": "€",
       "ex": "XETR",
       "yf": "DHL.DE",
@@ -8906,7 +8906,7 @@
     "PUM": {
       "name": "Puma",
       "fv": 33.07,
-      "price": 18.82,
+      "price": 18.76,
       "curr": "€",
       "ex": "XETR",
       "yf": "PUM.DE",
@@ -8952,7 +8952,7 @@
     "ZAL": {
       "name": "Zalando",
       "fv": 35.22,
-      "price": 26.31,
+      "price": 26.34,
       "curr": "€",
       "ex": "XETR",
       "yf": "ZAL.DE",
@@ -8996,7 +8996,7 @@
     "HEN3": {
       "name": "Henkel",
       "fv": 155.87,
-      "price": 86.56,
+      "price": 86.3,
       "curr": "€",
       "ex": "XETR",
       "yf": "HEN3.DE",
@@ -9040,7 +9040,7 @@
     "BEI": {
       "name": "Beiersdorf",
       "fv": 124.49,
-      "price": 75.68,
+      "price": 75.7,
       "curr": "€",
       "ex": "XETR",
       "yf": "BEI.DE",
@@ -9085,7 +9085,7 @@
     "P911": {
       "name": "Porsche AG",
       "fv": 55.44,
-      "price": 47.3,
+      "price": 47.46,
       "curr": "€",
       "ex": "XETR",
       "yf": "P911.DE",
@@ -9129,7 +9129,7 @@
     "SHL": {
       "name": "Siemens Healthineers",
       "fv": 36.46,
-      "price": 46.28,
+      "price": 46.23,
       "curr": "€",
       "ex": "XETR",
       "yf": "SHL.DE",
@@ -9173,7 +9173,7 @@
     "ENR": {
       "name": "Siemens Energy",
       "fv": 33.73,
-      "price": 139.4,
+      "price": 140.6,
       "curr": "€",
       "ex": "XETR",
       "yf": "ENR.DE",
@@ -9215,7 +9215,7 @@
     "EOAN": {
       "name": "E.ON",
       "fv": null,
-      "price": 19.34,
+      "price": 19.35,
       "curr": "€",
       "ex": "XETR",
       "yf": "EOAN.DE",
@@ -9262,7 +9262,7 @@
     "RWE": {
       "name": "RWE",
       "fv": null,
-      "price": 60.75,
+      "price": 60.82,
       "curr": "€",
       "ex": "XETR",
       "yf": "RWE.DE",
@@ -9309,7 +9309,7 @@
     "MTX": {
       "name": "MTU Aero Engines",
       "fv": 253.2,
-      "price": 329.6,
+      "price": 327.1,
       "curr": "€",
       "ex": "XETR",
       "yf": "MTX.DE",
@@ -9351,7 +9351,7 @@
     "SY1": {
       "name": "Symrise",
       "fv": 77.12,
-      "price": 98.96,
+      "price": 99.2,
       "curr": "€",
       "ex": "XETR",
       "yf": "SY1.DE",
@@ -9395,7 +9395,7 @@
     "ITX": {
       "name": "Inditex",
       "fv": 56.47,
-      "price": 59.84,
+      "price": 59.68,
       "curr": "€",
       "ex": "BME",
       "yf": "ITX.MC",
@@ -9437,7 +9437,7 @@
     "IBE": {
       "name": "Iberdrola",
       "fv": 7.9,
-      "price": 23.86,
+      "price": 23.84,
       "curr": "€",
       "ex": "BME",
       "yf": "IBE.MC",
@@ -9485,7 +9485,7 @@
     "TEF": {
       "name": "Telefónica",
       "fv": 23.75,
-      "price": 3.709,
+      "price": 3.73,
       "curr": "€",
       "ex": "BME",
       "yf": "TEF.MC",
@@ -9530,7 +9530,7 @@
     "REP": {
       "name": "Repsol",
       "fv": 45.54,
-      "price": 28.58,
+      "price": 28.74,
       "curr": "€",
       "ex": "BME",
       "yf": "REP.MC",
@@ -9576,7 +9576,7 @@
     "AENA": {
       "name": "Aena",
       "fv": 40.14,
-      "price": 28.28,
+      "price": 28.2,
       "curr": "€",
       "ex": "BME",
       "yf": "AENA.MC",
@@ -9664,7 +9664,7 @@
     "CLNX": {
       "name": "Cellnex",
       "fv": null,
-      "price": 26.96,
+      "price": 26.98,
       "curr": "€",
       "ex": "BME",
       "yf": "CLNX.MC",
@@ -9708,7 +9708,7 @@
     "NESN": {
       "name": "Nestlé",
       "fv": 119.3,
-      "price": 86.67,
+      "price": 86.5,
       "curr": "CHF",
       "ex": "SIX",
       "yf": "NESN.SW",
@@ -9753,7 +9753,7 @@
     "NOVN": {
       "name": "Novartis",
       "fv": 193.17,
-      "price": 130.6,
+      "price": 130.28,
       "curr": "CHF",
       "ex": "SIX",
       "yf": "NOVN.SW",
@@ -9797,7 +9797,7 @@
     "ABBN": {
       "name": "ABB",
       "fv": 37.37,
-      "price": 70.76,
+      "price": 70.66,
       "curr": "CHF",
       "ex": "SIX",
       "yf": "ABBN.SW",
@@ -9839,7 +9839,7 @@
     "CFR": {
       "name": "Richemont",
       "fv": 178.03,
-      "price": 166.9,
+      "price": 166.6,
       "curr": "CHF",
       "ex": "SIX",
       "yf": "CFR.SW",
@@ -9881,7 +9881,7 @@
     "SIKA": {
       "name": "Sika",
       "fv": 201.65,
-      "price": 195.15,
+      "price": 194.9,
       "curr": "CHF",
       "ex": "SIX",
       "yf": "SIKA.SW",
@@ -9925,7 +9925,7 @@
     "LONN": {
       "name": "Lonza",
       "fv": 54.03,
-      "price": 717.6,
+      "price": 719.2,
       "curr": "CHF",
       "ex": "SIX",
       "yf": "LONN.SW",
@@ -9972,7 +9972,7 @@
     "GIVN": {
       "name": "Givaudan",
       "fv": 3367.62,
-      "price": 4247,
+      "price": 4246.0,
       "curr": "CHF",
       "ex": "SIX",
       "yf": "GIVN.SW",
@@ -10016,7 +10016,7 @@
     "ULVR": {
       "name": "Unilever",
       "fv": 5440.34,
-      "price": 5097.59,
+      "price": 5095.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "ULVR.L",
@@ -10061,7 +10061,7 @@
     "SHEL": {
       "name": "Shell",
       "fv": 5614.1,
-      "price": 3877,
+      "price": 3888.5,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "SHEL.L",
@@ -10106,7 +10106,7 @@
     "AZN": {
       "name": "AstraZeneca",
       "fv": 8731.24,
-      "price": 13866,
+      "price": 13830.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "AZN.L",
@@ -10150,7 +10150,7 @@
     "GSK": {
       "name": "GSK",
       "fv": 3242.3,
-      "price": 1923,
+      "price": 1917.08,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "GSK.L",
@@ -10194,7 +10194,7 @@
     "DGE": {
       "name": "Diageo",
       "fv": 2057.44,
-      "price": 1898.5,
+      "price": 1906.5,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "DGE.L",
@@ -10238,7 +10238,7 @@
     "BP": {
       "name": "BP",
       "fv": 929.31,
-      "price": 572.5,
+      "price": 576.5,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "BP.L",
@@ -10283,7 +10283,7 @@
     "RIO": {
       "name": "Rio Tinto",
       "fv": 7773.83,
-      "price": 6071,
+      "price": 6061.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RIO.L",
@@ -10327,7 +10327,7 @@
     "REL": {
       "name": "RELX",
       "fv": 2667.63,
-      "price": 3344,
+      "price": 3351.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "REL.L",
@@ -10369,7 +10369,7 @@
     "RR": {
       "name": "Rolls-Royce",
       "fv": 365.85,
-      "price": 1494,
+      "price": 1486.8,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RR.L",
@@ -10413,7 +10413,7 @@
     "RKT": {
       "name": "Reckitt",
       "fv": 7793.51,
-      "price": 5075.89,
+      "price": 5066.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RKT.L",
@@ -10457,7 +10457,7 @@
     "BRBY": {
       "name": "Burberry",
       "fv": 1728.21,
-      "price": 981,
+      "price": 983.4,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "BRBY.L",
@@ -10499,7 +10499,7 @@
     "GLEN": {
       "name": "Glencore",
       "fv": 598.72,
-      "price": 484.05,
+      "price": 486.4,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "GLEN.L",
@@ -10544,7 +10544,7 @@
     "NG": {
       "name": "National Grid",
       "fv": null,
-      "price": 1266.35,
+      "price": 1260.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "NG.L",
@@ -10591,7 +10591,7 @@
     "TSCO": {
       "name": "Tesco",
       "fv": 650.82,
-      "price": 532,
+      "price": 529.23,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "TSCO.L",
@@ -10637,7 +10637,7 @@
     "EXPN": {
       "name": "Experian",
       "fv": 2654.89,
-      "price": 3248,
+      "price": 3243.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "EXPN.L",
@@ -10679,7 +10679,7 @@
     "AAL": {
       "name": "Anglo American",
       "fv": 1766.64,
-      "price": 3175,
+      "price": 3180.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "AAL.L",
@@ -10723,7 +10723,7 @@
     "ADI": {
       "name": "Analog Devices",
       "fv": 129.6,
-      "price": 362.43,
+      "price": 360.0,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ADI",
@@ -10765,7 +10765,7 @@
     "MU": {
       "name": "Micron Technology",
       "fv": 174.01,
-      "price": 746.26,
+      "price": 726.92,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MU",
@@ -10810,7 +10810,7 @@
     "LRCX": {
       "name": "Lam Research",
       "fv": 46.75,
-      "price": 185.93,
+      "price": 182.02,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "LRCX",
@@ -10852,7 +10852,7 @@
     "KLAC": {
       "name": "KLA",
       "fv": 33.68,
-      "price": 141.76,
+      "price": 139.74,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "KLAC",
@@ -10894,7 +10894,7 @@
     "SNPS": {
       "name": "Synopsys",
       "fv": 129.49,
-      "price": 420.43,
+      "price": 419.47,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "SNPS",
@@ -10936,7 +10936,7 @@
     "CDNS": {
       "name": "Cadence Design",
       "fv": 73.66,
-      "price": 278.42,
+      "price": 276.99,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CDNS",
@@ -10978,7 +10978,7 @@
     "CSCO": {
       "name": "Cisco",
       "fv": 64.57,
-      "price": 132.2,
+      "price": 134.37,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CSCO",
@@ -11020,7 +11020,7 @@
     "ABNB": {
       "name": "Airbnb",
       "fv": 113.22,
-      "price": 182.44,
+      "price": 182.22,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ABNB",
@@ -11064,7 +11064,7 @@
     "PYPL": {
       "name": "PayPal",
       "fv": 95.32,
-      "price": 56.81,
+      "price": 56.63,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PYPL",
@@ -11106,7 +11106,7 @@
     "ZS": {
       "name": "Zscaler",
       "fv": 61.03,
-      "price": 289.85,
+      "price": 294.86,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ZS",
@@ -11150,7 +11150,7 @@
     "MDB": {
       "name": "MongoDB",
       "fv": null,
-      "price": 282.14,
+      "price": 281.09,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MDB",
@@ -11194,7 +11194,7 @@
     "TEAM": {
       "name": "Atlassian",
       "fv": 84.25,
-      "price": 127.47,
+      "price": 128.76,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TEAM",
@@ -11238,7 +11238,7 @@
     "WDAY": {
       "name": "Workday",
       "fv": 107.98,
-      "price": 166.35,
+      "price": 166.44,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "WDAY",
@@ -11280,7 +11280,7 @@
     "MRVL": {
       "name": "Marvell Technology",
       "fv": 17.6,
-      "price": 161.91,
+      "price": 159.68,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MRVL",
@@ -11324,7 +11324,7 @@
     "ARM": {
       "name": "Arm Holdings",
       "fv": 11.66,
-      "price": 187.12,
+      "price": 184.26,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ARM",
@@ -11366,7 +11366,7 @@
     "APP": {
       "name": "AppLovin",
       "fv": 36.52,
-      "price": 499.06,
+      "price": 494.53,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "APP",
@@ -11408,7 +11408,7 @@
     "MELI": {
       "name": "MercadoLibre",
       "fv": 1396.69,
-      "price": 1515.59,
+      "price": 1504.2,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MELI",
@@ -11450,7 +11450,7 @@
     "TTWO": {
       "name": "Take-Two Interactive",
       "fv": 77.43,
-      "price": 210.2,
+      "price": 208.68,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TTWO",
@@ -11495,7 +11495,7 @@
     "VRSK": {
       "name": "Verisk Analytics",
       "fv": 118.99,
-      "price": 215,
+      "price": 214.82,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "VRSK",
@@ -11539,7 +11539,7 @@
     "CTAS": {
       "name": "Cintas",
       "fv": 67.15,
-      "price": 229.5,
+      "price": 229.56,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CTAS",
@@ -11581,7 +11581,7 @@
     "PAYX": {
       "name": "Paychex",
       "fv": 89.93,
-      "price": 113.92,
+      "price": 113.48,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PAYX",
@@ -11623,7 +11623,7 @@
     "AMGN": {
       "name": "Amgen",
       "fv": 448.24,
-      "price": 474.83,
+      "price": 476.2,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AMGN",
@@ -11667,7 +11667,7 @@
     "IDXX": {
       "name": "IDEXX Laboratories",
       "fv": 132.01,
-      "price": 730.1,
+      "price": 727.22,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "IDXX",
@@ -11709,7 +11709,7 @@
     "DXCM": {
       "name": "DexCom",
       "fv": 17.32,
-      "price": 81.76,
+      "price": 81.69,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "DXCM",
@@ -11751,7 +11751,7 @@
     "BIIB": {
       "name": "Biogen",
       "fv": 359.95,
-      "price": 303.62,
+      "price": 301.92,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "BIIB",
@@ -11795,7 +11795,7 @@
     "MRNA": {
       "name": "Moderna",
       "fv": null,
-      "price": 234.82,
+      "price": 246.37,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MRNA",
@@ -11840,7 +11840,7 @@
     "ALGN": {
       "name": "Align Technology",
       "fv": 119.13,
-      "price": 145.93,
+      "price": 145.96,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ALGN",
@@ -11884,7 +11884,7 @@
     "SBUX": {
       "name": "Starbucks",
       "fv": 46,
-      "price": 107.89,
+      "price": 108.0,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "SBUX",
@@ -11928,7 +11928,7 @@
     "MDLZ": {
       "name": "Mondelez",
       "fv": 56.59,
-      "price": 64.32,
+      "price": 64.03,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MDLZ",
@@ -11973,7 +11973,7 @@
     "KDP": {
       "name": "Keurig Dr Pepper",
       "fv": 42.95,
-      "price": 33.35,
+      "price": 33.21,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "KDP",
@@ -12018,7 +12018,7 @@
     "MNST": {
       "name": "Monster Beverage",
       "fv": 19.96,
-      "price": 44.35,
+      "price": 43.78,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MNST",
@@ -12060,7 +12060,7 @@
     "DLTR": {
       "name": "Dollar Tree",
       "fv": 65.94,
-      "price": 153.58,
+      "price": 151.94,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "DLTR",
@@ -12104,7 +12104,7 @@
     "ULTA": {
       "name": "Ulta Beauty",
       "fv": 423.52,
-      "price": 604.03,
+      "price": 602.54,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ULTA",
@@ -12146,7 +12146,7 @@
     "MAR": {
       "name": "Marriott",
       "fv": 146.79,
-      "price": 406.12,
+      "price": 405.97,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MAR",
@@ -12190,7 +12190,7 @@
     "EBAY": {
       "name": "eBay",
       "fv": 75.07,
-      "price": 97.47,
+      "price": 97.78,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "EBAY",
@@ -12234,7 +12234,7 @@
     "PCAR": {
       "name": "Paccar",
       "fv": 42.33,
-      "price": 107.46,
+      "price": 107.26,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "PCAR",
@@ -12278,7 +12278,7 @@
     "CSX": {
       "name": "CSX",
       "fv": 26.51,
-      "price": 49.82,
+      "price": 49.92,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CSX",
@@ -12323,7 +12323,7 @@
     "ODFL": {
       "name": "Old Dominion Freight",
       "fv": 51.45,
-      "price": 172.61,
+      "price": 172.33,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ODFL",
@@ -12365,7 +12365,7 @@
     "FAST": {
       "name": "Fastenal",
       "fv": 12.82,
-      "price": 52.52,
+      "price": 52.4,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "FAST",
@@ -12407,7 +12407,7 @@
     "AXON": {
       "name": "Axon Enterprise",
       "fv": 34.92,
-      "price": 432,
+      "price": 432.23,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AXON",
@@ -12453,7 +12453,7 @@
     "CMCSA": {
       "name": "Comcast",
       "fv": 82.54,
-      "price": 27.53,
+      "price": 27.48,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CMCSA",
@@ -12497,7 +12497,7 @@
     "DASH": {
       "name": "DoorDash",
       "fv": 39.88,
-      "price": 175.22,
+      "price": 175.35,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "DASH",
@@ -12541,7 +12541,7 @@
     "LIN": {
       "name": "Linde",
       "fv": 190.6,
-      "price": 510.27,
+      "price": 511.08,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "LIN",
@@ -12585,7 +12585,7 @@
     "CEG": {
       "name": "Constellation Energy",
       "fv": null,
-      "price": 275.06,
+      "price": 279.08,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CEG",
@@ -12630,7 +12630,7 @@
     "AEP": {
       "name": "American Electric Power",
       "fv": null,
-      "price": 126.9,
+      "price": 125.53,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "AEP",
@@ -12677,7 +12677,7 @@
     "JD": {
       "name": "JD.com",
       "fv": 76.66,
-      "price": 27.42,
+      "price": 26.7,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "JD",
@@ -12721,7 +12721,7 @@
     "BIDU": {
       "name": "Baidu",
       "fv": 127.22,
-      "price": 60.9,
+      "price": 60.17,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "BIDU",
@@ -12766,7 +12766,7 @@
     "NXPI": {
       "name": "NXP Semiconductors",
       "fv": 127.89,
-      "price": 271.95,
+      "price": 270.05,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "NXPI",
@@ -12808,7 +12808,7 @@
     "ON": {
       "name": "ON Semiconductor",
       "fv": 20.89,
-      "price": 69.19,
+      "price": 68.38,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ON",
@@ -12850,7 +12850,7 @@
     "MCHP": {
       "name": "Microchip Technology",
       "fv": 14.18,
-      "price": 68.04,
+      "price": 67.68,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "MCHP",
@@ -12894,7 +12894,7 @@
     "ROP": {
       "name": "Roper Technologies",
       "fv": 350.14,
-      "price": 454.75,
+      "price": 454.96,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ROP",
@@ -12936,7 +12936,7 @@
     "NDAQ": {
       "name": "Nasdaq Inc.",
       "fv": 45.5,
-      "price": 114.51,
+      "price": 115.04,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "NDAQ",
@@ -12980,7 +12980,7 @@
     "POOL": {
       "name": "Pool Corp.",
       "fv": 142.12,
-      "price": 198.98,
+      "price": 197.89,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "POOL",
@@ -13022,7 +13022,7 @@
     "GEHC": {
       "name": "GE HealthCare",
       "fv": 51.74,
-      "price": 80.4,
+      "price": 79.69,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "GEHC",
@@ -13066,7 +13066,7 @@
     "ILMN": {
       "name": "Illumina",
       "fv": 69.56,
-      "price": 234.18,
+      "price": 237.03,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ILMN",
@@ -13108,7 +13108,7 @@
     "EXC": {
       "name": "Exelon",
       "fv": null,
-      "price": 44.16,
+      "price": 43.67,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "EXC",
@@ -13154,7 +13154,7 @@
     "XEL": {
       "name": "Xcel Energy",
       "fv": null,
-      "price": 79.64,
+      "price": 79.19,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "XEL",
@@ -13200,7 +13200,7 @@
     "WMT": {
       "name": "Walmart",
       "fv": 40.78,
-      "price": 124.33,
+      "price": 124.34,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "WMT",
@@ -13242,7 +13242,7 @@
     "CROX": {
       "name": "Crocs",
       "fv": 146.56,
-      "price": 142.08,
+      "price": 140.79,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CROX",
@@ -13284,7 +13284,7 @@
     "DPZ": {
       "name": "Domino's Pizza",
       "fv": 265.58,
-      "price": 380.4,
+      "price": 383.03,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "DPZ",
@@ -13328,7 +13328,7 @@
     "UAL": {
       "name": "United Airlines",
       "fv": 85.78,
-      "price": 108.1,
+      "price": 107.19,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "UAL",
@@ -13373,7 +13373,7 @@
     "BKR": {
       "name": "Baker Hughes",
       "fv": 18.56,
-      "price": 48.69,
+      "price": 48.63,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "BKR",
@@ -13418,7 +13418,7 @@
     "CCEP": {
       "name": "Coca-Cola Europacific",
       "fv": 98.61,
-      "price": 116.6,
+      "price": 116.24,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CCEP",
@@ -13462,7 +13462,7 @@
     "DOCU": {
       "name": "DocuSign",
       "fv": 32.61,
-      "price": 80.26,
+      "price": 80.44,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "DOCU",
@@ -13504,7 +13504,7 @@
     "EXPE": {
       "name": "Expedia",
       "fv": 215.13,
-      "price": 233.35,
+      "price": 231.34,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "EXPE",
@@ -13548,7 +13548,7 @@
     "GFS": {
       "name": "GlobalFoundries",
       "fv": 17.01,
-      "price": 39.03,
+      "price": 38.44,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "GFS",
@@ -13592,7 +13592,7 @@
     "LYFT": {
       "name": "Lyft",
       "fv": null,
-      "price": 15.99,
+      "price": 15.91,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "LYFT",
@@ -13636,7 +13636,7 @@
     "OKTA": {
       "name": "Okta",
       "fv": 25.98,
-      "price": 230.97,
+      "price": 240.17,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "OKTA",
@@ -13680,7 +13680,7 @@
     "SMCI": {
       "name": "Super Micro Computer",
       "fv": null,
-      "price": 26.73,
+      "price": 26.64,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "SMCI",
@@ -13726,7 +13726,7 @@
     "ZM": {
       "name": "Zoom",
       "fv": 92.72,
-      "price": 88.16,
+      "price": 88.01,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ZM",
@@ -13768,7 +13768,7 @@
     "SNOW": {
       "name": "Snowflake",
       "fv": 37.01,
-      "price": 302.31,
+      "price": 304.98,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SNOW",
@@ -13812,7 +13812,7 @@
     "NET": {
       "name": "Cloudflare",
       "fv": null,
-      "price": 393.82,
+      "price": 399.65,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NET",
@@ -13856,7 +13856,7 @@
     "NOW": {
       "name": "ServiceNow",
       "fv": 46.6,
-      "price": 79.62,
+      "price": 79.74,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NOW",
@@ -13898,7 +13898,7 @@
     "ANET": {
       "name": "Arista Networks",
       "fv": 38.8,
-      "price": 234.69,
+      "price": 235.2,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ANET",
@@ -13940,7 +13940,7 @@
     "UBER": {
       "name": "Uber",
       "fv": null,
-      "price": 60.86,
+      "price": 60.12,
       "curr": "$",
       "ex": "NYSE",
       "yf": "UBER",
@@ -13984,7 +13984,7 @@
     "DELL": {
       "name": "Dell Technologies",
       "fv": 127.21,
-      "price": 357.63,
+      "price": 359.0,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DELL",
@@ -14026,7 +14026,7 @@
     "HPQ": {
       "name": "HP Inc.",
       "fv": 50.97,
-      "price": 32.7,
+      "price": 32.65,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HPQ",
@@ -14068,7 +14068,7 @@
     "SPOT": {
       "name": "Spotify",
       "fv": 103.02,
-      "price": 619.51,
+      "price": 622.41,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SPOT",
@@ -14110,7 +14110,7 @@
     "FICO": {
       "name": "Fair Isaac (FICO)",
       "fv": 465.65,
-      "price": 640.4,
+      "price": 630.65,
       "curr": "$",
       "ex": "NYSE",
       "yf": "FICO",
@@ -14154,7 +14154,7 @@
     "MSCI": {
       "name": "MSCI",
       "fv": 266.95,
-      "price": 652.29,
+      "price": 651.8,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MSCI",
@@ -14198,7 +14198,7 @@
     "SPGI": {
       "name": "S&P Global",
       "fv": 253.28,
-      "price": 470.6,
+      "price": 470.33,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SPGI",
@@ -14240,7 +14240,7 @@
     "ICE": {
       "name": "Intercontinental Exchange",
       "fv": 122.17,
-      "price": 182.04,
+      "price": 182.46,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ICE",
@@ -14284,7 +14284,7 @@
     "TSM": {
       "name": "Taiwan Semiconductor",
       "fv": 92.11,
-      "price": 348.03,
+      "price": 345.77,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TSM",
@@ -14328,7 +14328,7 @@
     "BABA": {
       "name": "Alibaba",
       "fv": 218.11,
-      "price": 83.26,
+      "price": 81.89,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BABA",
@@ -14373,7 +14373,7 @@
     "SONY": {
       "name": "Sony",
       "fv": 23.34,
-      "price": 26.39,
+      "price": 26.34,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SONY",
@@ -14417,7 +14417,7 @@
     "TM": {
       "name": "Toyota",
       "fv": null,
-      "price": 219.08,
+      "price": 219.12,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TM",
@@ -14462,7 +14462,7 @@
     "SE": {
       "name": "Sea Limited",
       "fv": null,
-      "price": 76.22,
+      "price": 73.96,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SE",
@@ -14506,7 +14506,7 @@
     "JNJ": {
       "name": "Johnson & Johnson",
       "fv": 181.41,
-      "price": 259.13,
+      "price": 258.23,
       "curr": "$",
       "ex": "NYSE",
       "yf": "JNJ",
@@ -14550,7 +14550,7 @@
     "ABT": {
       "name": "Abbott Laboratories",
       "fv": 76.34,
-      "price": 107.52,
+      "price": 106.77,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ABT",
@@ -14592,7 +14592,7 @@
     "BMY": {
       "name": "Bristol-Myers Squibb",
       "fv": 130.51,
-      "price": 56.93,
+      "price": 56.31,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BMY",
@@ -14634,7 +14634,7 @@
     "ZTS": {
       "name": "Zoetis",
       "fv": 76.02,
-      "price": 84.33,
+      "price": 82.79,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ZTS",
@@ -14676,7 +14676,7 @@
     "SYK": {
       "name": "Stryker",
       "fv": 161.41,
-      "price": 299.24,
+      "price": 296.06,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SYK",
@@ -14718,7 +14718,7 @@
     "EW": {
       "name": "Edwards Lifesciences",
       "fv": 36.01,
-      "price": 105.39,
+      "price": 105.31,
       "curr": "$",
       "ex": "NYSE",
       "yf": "EW",
@@ -14760,7 +14760,7 @@
     "HCA": {
       "name": "HCA Healthcare",
       "fv": 373.98,
-      "price": 513.82,
+      "price": 512.86,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HCA",
@@ -14804,7 +14804,7 @@
     "CI": {
       "name": "Cigna",
       "fv": 1084.99,
-      "price": 265.45,
+      "price": 265.08,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CI",
@@ -14848,7 +14848,7 @@
     "HUM": {
       "name": "Humana",
       "fv": 515.35,
-      "price": 439.91,
+      "price": 441.54,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HUM",
@@ -14892,7 +14892,7 @@
     "MCK": {
       "name": "McKesson",
       "fv": 1106.91,
-      "price": 1098.5,
+      "price": 1099.91,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MCK",
@@ -14936,7 +14936,7 @@
     "IQV": {
       "name": "IQVIA",
       "fv": 140.17,
-      "price": 275.4,
+      "price": 275.48,
       "curr": "$",
       "ex": "NYSE",
       "yf": "IQV",
@@ -14980,7 +14980,7 @@
     "A": {
       "name": "Agilent Technologies",
       "fv": 65.24,
-      "price": 184.84,
+      "price": 185.6,
       "curr": "$",
       "ex": "NYSE",
       "yf": "A",
@@ -15022,7 +15022,7 @@
     "RMD": {
       "name": "ResMed",
       "fv": 117.13,
-      "price": 241.24,
+      "price": 239.08,
       "curr": "$",
       "ex": "NYSE",
       "yf": "RMD",
@@ -15064,7 +15064,7 @@
     "WST": {
       "name": "West Pharmaceutical",
       "fv": 79.92,
-      "price": 380.36,
+      "price": 379.54,
       "curr": "$",
       "ex": "NYSE",
       "yf": "WST",
@@ -15106,7 +15106,7 @@
     "ZBH": {
       "name": "Zimmer Biomet",
       "fv": 97,
-      "price": 106.03,
+      "price": 105.18,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ZBH",
@@ -15150,7 +15150,7 @@
     "TGT": {
       "name": "Target",
       "fv": 153.06,
-      "price": 162.17,
+      "price": 160.79,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TGT",
@@ -15195,7 +15195,7 @@
     "LOW": {
       "name": "Lowe's",
       "fv": 170.6,
-      "price": 219.73,
+      "price": 219.01,
       "curr": "$",
       "ex": "NYSE",
       "yf": "LOW",
@@ -15239,7 +15239,7 @@
     "CMG": {
       "name": "Chipotle",
       "fv": 11.66,
-      "price": 36.84,
+      "price": 37.08,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CMG",
@@ -15283,7 +15283,7 @@
     "YUM": {
       "name": "Yum! Brands",
       "fv": 103.72,
-      "price": 165.72,
+      "price": 165.18,
       "curr": "$",
       "ex": "NYSE",
       "yf": "YUM",
@@ -15327,7 +15327,7 @@
     "HSY": {
       "name": "Hershey",
       "fv": 191.85,
-      "price": 180.25,
+      "price": 179.29,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HSY",
@@ -15371,7 +15371,7 @@
     "STZ": {
       "name": "Constellation Brands",
       "fv": 177.7,
-      "price": 130.92,
+      "price": 130.38,
       "curr": "$",
       "ex": "NYSE",
       "yf": "STZ",
@@ -15415,7 +15415,7 @@
     "CLX": {
       "name": "Clorox",
       "fv": 106.98,
-      "price": 103.88,
+      "price": 103.09,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CLX",
@@ -15460,7 +15460,7 @@
     "CHD": {
       "name": "Church & Dwight",
       "fv": 87.76,
-      "price": 108.43,
+      "price": 108.62,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CHD",
@@ -15504,7 +15504,7 @@
     "TJX": {
       "name": "TJX Companies",
       "fv": 70.72,
-      "price": 140.74,
+      "price": 141.12,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TJX",
@@ -15546,7 +15546,7 @@
     "DECK": {
       "name": "Deckers Outdoor",
       "fv": 89.64,
-      "price": 74.92,
+      "price": 74.46,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DECK",
@@ -15588,7 +15588,7 @@
     "ONON": {
       "name": "On Holding",
       "fv": 6.75,
-      "price": 28.68,
+      "price": 28.37,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ONON",
@@ -15632,7 +15632,7 @@
     "F": {
       "name": "Ford",
       "fv": 39.46,
-      "price": 12.55,
+      "price": 12.53,
       "curr": "$",
       "ex": "NYSE",
       "yf": "F",
@@ -15677,7 +15677,7 @@
     "GM": {
       "name": "General Motors",
       "fv": null,
-      "price": 91.67,
+      "price": 90.94,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GM",
@@ -15722,7 +15722,7 @@
     "DRI": {
       "name": "Darden Restaurants",
       "fv": 166.89,
-      "price": 245.98,
+      "price": 245.52,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DRI",
@@ -15766,7 +15766,7 @@
     "LVS": {
       "name": "Las Vegas Sands",
       "fv": 42.92,
-      "price": 36.73,
+      "price": 36.48,
       "curr": "$",
       "ex": "NYSE",
       "yf": "LVS",
@@ -15811,7 +15811,7 @@
     "WSM": {
       "name": "Williams-Sonoma",
       "fv": 86.8,
-      "price": 175.39,
+      "price": 173.56,
       "curr": "$",
       "ex": "NYSE",
       "yf": "WSM",
@@ -15853,7 +15853,7 @@
     "BBY": {
       "name": "Best Buy",
       "fv": 94.74,
-      "price": 94.98,
+      "price": 94.66,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BBY",
@@ -15895,7 +15895,7 @@
     "GE": {
       "name": "GE Aerospace",
       "fv": 17.17,
-      "price": 359.23,
+      "price": 355.45,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GE",
@@ -15940,7 +15940,7 @@
     "GEV": {
       "name": "GE Vernova",
       "fv": null,
-      "price": 816.09,
+      "price": 814.38,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GEV",
@@ -15982,7 +15982,7 @@
     "ETN": {
       "name": "Eaton",
       "fv": 114.26,
-      "price": 336.07,
+      "price": 334.27,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ETN",
@@ -16026,7 +16026,7 @@
     "EMR": {
       "name": "Emerson Electric",
       "fv": 69.25,
-      "price": 164.77,
+      "price": 165.02,
       "curr": "$",
       "ex": "NYSE",
       "yf": "EMR",
@@ -16068,7 +16068,7 @@
     "ITW": {
       "name": "Illinois Tool Works",
       "fv": 147.4,
-      "price": 282.54,
+      "price": 281.51,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ITW",
@@ -16110,7 +16110,7 @@
     "PH": {
       "name": "Parker-Hannifin",
       "fv": 321.83,
-      "price": 958.17,
+      "price": 957.11,
       "curr": "$",
       "ex": "NYSE",
       "yf": "PH",
@@ -16154,7 +16154,7 @@
     "MMM": {
       "name": "3M",
       "fv": 107.19,
-      "price": 189.33,
+      "price": 189.69,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MMM",
@@ -16198,7 +16198,7 @@
     "CMI": {
       "name": "Cummins",
       "fv": 268.85,
-      "price": 453.15,
+      "price": 452.13,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CMI",
@@ -16240,7 +16240,7 @@
     "NSC": {
       "name": "Norfolk Southern",
       "fv": 141.37,
-      "price": 334.63,
+      "price": 335.02,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NSC",
@@ -16285,7 +16285,7 @@
     "DAL": {
       "name": "Delta Air Lines",
       "fv": 46.84,
-      "price": 83.58,
+      "price": 83.04,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DAL",
@@ -16331,7 +16331,7 @@
     "WAB": {
       "name": "Wabtec",
       "fv": 102.58,
-      "price": 290.06,
+      "price": 289.29,
       "curr": "$",
       "ex": "NYSE",
       "yf": "WAB",
@@ -16375,7 +16375,7 @@
     "CARR": {
       "name": "Carrier Global",
       "fv": 29.6,
-      "price": 50.64,
+      "price": 50.31,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CARR",
@@ -16419,7 +16419,7 @@
     "OTIS": {
       "name": "Otis Worldwide",
       "fv": 62.35,
-      "price": 71.36,
+      "price": 71.07,
       "curr": "$",
       "ex": "NYSE",
       "yf": "OTIS",
@@ -16463,7 +16463,7 @@
     "TT": {
       "name": "Trane Technologies",
       "fv": 136.07,
-      "price": 393.79,
+      "price": 391.22,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TT",
@@ -16505,7 +16505,7 @@
     "JCI": {
       "name": "Johnson Controls",
       "fv": 44.22,
-      "price": 142.03,
+      "price": 141.55,
       "curr": "$",
       "ex": "NYSE",
       "yf": "JCI",
@@ -16550,7 +16550,7 @@
     "ROK": {
       "name": "Rockwell Automation",
       "fv": 169.85,
-      "price": 404.94,
+      "price": 404.58,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ROK",
@@ -16592,7 +16592,7 @@
     "AME": {
       "name": "Ametek",
       "fv": 95.17,
-      "price": 242.33,
+      "price": 240.97,
       "curr": "$",
       "ex": "NYSE",
       "yf": "AME",
@@ -16636,7 +16636,7 @@
     "GWW": {
       "name": "W.W. Grainger",
       "fv": 440.7,
-      "price": 1423.18,
+      "price": 1428.41,
       "curr": "$",
       "ex": "NYSE",
       "yf": "GWW",
@@ -16678,7 +16678,7 @@
     "URI": {
       "name": "United Rentals",
       "fv": 181.63,
-      "price": 1137,
+      "price": 1134.03,
       "curr": "$",
       "ex": "NYSE",
       "yf": "URI",
@@ -16724,7 +16724,7 @@
     "LHX": {
       "name": "L3Harris",
       "fv": 211.86,
-      "price": 273.31,
+      "price": 273.88,
       "curr": "$",
       "ex": "NYSE",
       "yf": "LHX",
@@ -16766,7 +16766,7 @@
     "TDG": {
       "name": "TransDigm",
       "fv": 524.88,
-      "price": 1304.19,
+      "price": 1300.31,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TDG",
@@ -16810,7 +16810,7 @@
     "HEI": {
       "name": "Heico",
       "fv": 112.81,
-      "price": 347.12,
+      "price": 346.17,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HEI",
@@ -16852,7 +16852,7 @@
     "EOG": {
       "name": "EOG Resources",
       "fv": 114.87,
-      "price": 148.39,
+      "price": 149.67,
       "curr": "$",
       "ex": "NYSE",
       "yf": "EOG",
@@ -16896,7 +16896,7 @@
     "MPC": {
       "name": "Marathon Petroleum",
       "fv": 295.2,
-      "price": 365.38,
+      "price": 369.09,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MPC",
@@ -16940,7 +16940,7 @@
     "PSX": {
       "name": "Phillips 66",
       "fv": 113.96,
-      "price": 253.96,
+      "price": 257.52,
       "curr": "$",
       "ex": "NYSE",
       "yf": "PSX",
@@ -16985,7 +16985,7 @@
     "VLO": {
       "name": "Valero Energy",
       "fv": 270.57,
-      "price": 366.07,
+      "price": 367.45,
       "curr": "$",
       "ex": "NYSE",
       "yf": "VLO",
@@ -17029,7 +17029,7 @@
     "HAL": {
       "name": "Halliburton",
       "fv": 27.73,
-      "price": 31.17,
+      "price": 31.29,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HAL",
@@ -17074,7 +17074,7 @@
     "WMB": {
       "name": "Williams Companies",
       "fv": 37.41,
-      "price": 74.21,
+      "price": 73.75,
       "curr": "$",
       "ex": "NYSE",
       "yf": "WMB",
@@ -17119,7 +17119,7 @@
     "OKE": {
       "name": "Oneok",
       "fv": 66.01,
-      "price": 94.57,
+      "price": 95.04,
       "curr": "$",
       "ex": "NYSE",
       "yf": "OKE",
@@ -17164,7 +17164,7 @@
     "APD": {
       "name": "Air Products",
       "fv": 52.89,
-      "price": 296.69,
+      "price": 296.49,
       "curr": "$",
       "ex": "NYSE",
       "yf": "APD",
@@ -17211,7 +17211,7 @@
     "SHW": {
       "name": "Sherwin-Williams",
       "fv": 152.19,
-      "price": 344.77,
+      "price": 343.05,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SHW",
@@ -17255,7 +17255,7 @@
     "ECL": {
       "name": "Ecolab",
       "fv": 94.66,
-      "price": 306.3,
+      "price": 305.55,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ECL",
@@ -17299,7 +17299,7 @@
     "NEM": {
       "name": "Newmont",
       "fv": 56.46,
-      "price": 107.98,
+      "price": 107.04,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NEM",
@@ -17341,7 +17341,7 @@
     "FCX": {
       "name": "Freeport-McMoRan",
       "fv": 15.93,
-      "price": 51.47,
+      "price": 51.25,
       "curr": "$",
       "ex": "NYSE",
       "yf": "FCX",
@@ -17386,7 +17386,7 @@
     "NUE": {
       "name": "Nucor",
       "fv": 103.88,
-      "price": 278.66,
+      "price": 279.9,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NUE",
@@ -17431,7 +17431,7 @@
     "DOW": {
       "name": "Dow Inc.",
       "fv": 67.45,
-      "price": 26.64,
+      "price": 27.01,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DOW",
@@ -17477,7 +17477,7 @@
     "DD": {
       "name": "DuPont",
       "fv": 51.96,
-      "price": 153.48,
+      "price": 153.52,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DD",
@@ -17522,7 +17522,7 @@
     "ALB": {
       "name": "Albemarle",
       "fv": null,
-      "price": 82.61,
+      "price": 81.4,
       "curr": "$",
       "ex": "NYSE",
       "yf": "ALB",
@@ -17567,7 +17567,7 @@
     "CTVA": {
       "name": "Corteva",
       "fv": 36.42,
-      "price": 7.75,
+      "price": 7.695,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CTVA",
@@ -17611,7 +17611,7 @@
     "MOS": {
       "name": "Mosaic",
       "fv": 26.38,
-      "price": 22.34,
+      "price": 22.19,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MOS",
@@ -17657,7 +17657,7 @@
     "CF": {
       "name": "CF Industries",
       "fv": 233.56,
-      "price": 111.56,
+      "price": 112.43,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CF",
@@ -17702,7 +17702,7 @@
     "DUK": {
       "name": "Duke Energy",
       "fv": null,
-      "price": 129.1,
+      "price": 127.99,
       "curr": "$",
       "ex": "NYSE",
       "yf": "DUK",
@@ -17749,7 +17749,7 @@
     "SO": {
       "name": "Southern Company",
       "fv": null,
-      "price": 94.43,
+      "price": 93.56,
       "curr": "$",
       "ex": "NYSE",
       "yf": "SO",
@@ -17796,7 +17796,7 @@
     "D": {
       "name": "Dominion Energy",
       "fv": null,
-      "price": 67.18,
+      "price": 66.84,
       "curr": "$",
       "ex": "NYSE",
       "yf": "D",
@@ -17842,7 +17842,7 @@
     "VST": {
       "name": "Vistra",
       "fv": 69.41,
-      "price": 147.99,
+      "price": 147.58,
       "curr": "$",
       "ex": "NYSE",
       "yf": "VST",
@@ -17889,7 +17889,7 @@
     "LYV": {
       "name": "Live Nation",
       "fv": 69.4,
-      "price": 195.33,
+      "price": 194.1,
       "curr": "$",
       "ex": "NYSE",
       "yf": "LYV",
@@ -17934,7 +17934,7 @@
     "RBLX": {
       "name": "Roblox",
       "fv": 19.99,
-      "price": 78.48,
+      "price": 78.78,
       "curr": "$",
       "ex": "NYSE",
       "yf": "RBLX",
@@ -17978,7 +17978,7 @@
     "PINS": {
       "name": "Pinterest",
       "fv": 14.23,
-      "price": 20.51,
+      "price": 20.11,
       "curr": "$",
       "ex": "NYSE",
       "yf": "PINS",
@@ -18022,7 +18022,7 @@
     "CVNA": {
       "name": "Carvana",
       "fv": null,
-      "price": 79.92,
+      "price": 79.85,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CVNA",
@@ -18067,7 +18067,7 @@
     "RDDT": {
       "name": "Reddit",
       "fv": null,
-      "price": 112.08,
+      "price": 109.23,
       "curr": "$",
       "ex": "NYSE",
       "yf": "RDDT",
@@ -18109,7 +18109,7 @@
     "BUD": {
       "name": "Anheuser-Busch InBev",
       "fv": 83.54,
-      "price": 74.97,
+      "price": 73.92,
       "curr": "$",
       "ex": "NYSE",
       "yf": "BUD",
@@ -18153,7 +18153,7 @@
     "CCL": {
       "name": "Carnival",
       "fv": 10.86,
-      "price": 29.92,
+      "price": 29.66,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CCL",
@@ -18198,7 +18198,7 @@
     "CNI": {
       "name": "Canadian National Railway",
       "fv": 71.74,
-      "price": 124.51,
+      "price": 124.01,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CNI",
@@ -18243,7 +18243,7 @@
     "CP": {
       "name": "Canadian Pacific Kansas City",
       "fv": 31.88,
-      "price": 93.75,
+      "price": 93.3,
       "curr": "$",
       "ex": "NYSE",
       "yf": "CP",
@@ -18288,7 +18288,7 @@
     "NCLH": {
       "name": "Norwegian Cruise Line",
       "fv": null,
-      "price": 17.9,
+      "price": 17.5,
       "curr": "$",
       "ex": "NYSE",
       "yf": "NCLH",
@@ -18333,7 +18333,7 @@
     "HUBS": {
       "name": "HubSpot",
       "fv": 112.56,
-      "price": 159.87,
+      "price": 158.14,
       "curr": "$",
       "ex": "NYSE",
       "yf": "HUBS",
@@ -18375,7 +18375,7 @@
     "TWLO": {
       "name": "Twilio",
       "fv": null,
-      "price": 174.23,
+      "price": 175.01,
       "curr": "$",
       "ex": "NYSE",
       "yf": "TWLO",
