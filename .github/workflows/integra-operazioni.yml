@@ -1,0 +1,52 @@
+name: Aggiungi allo storico un titolo con operazioni passate
+
+# Quando su TradingView si aggiungono operazioni con date passate, aggiunge quel titolo anche ai giorni precedenti
+# dello storico del sito (vedi scripts/integra_operazioni.py). Si avvia a mano dalla tab Actions.
+on:
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: 'Ticker come in portfolio.json (es. ABEC)'
+        required: true
+      yahoo:
+        description: 'Simbolo Yahoo (es. ABEC.DE)'
+        required: true
+      ingresso:
+        description: 'Primo giorno dello storico che già comprende il titolo (AAAA-MM-GG)'
+        required: true
+      salto:
+        description: 'Salto del valore TradingView quel giorno per il titolo aggiunto, in USD'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-json
+  cancel-in-progress: false
+
+jobs:
+  integra:
+    runs-on: ubuntu-latest
+    env:
+      CASSAFORTE_SEME: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install yfinance
+      - name: Integrazione
+        env:
+          T: ${{ github.event.inputs.ticker }}
+          Y: ${{ github.event.inputs.yahoo }}
+          G: ${{ github.event.inputs.ingresso }}
+          S: ${{ github.event.inputs.salto }}
+        run: |
+          node scripts/cassaforte.mjs apri portfolio
+          python scripts/integra_operazioni.py "$T" "$Y" "$G" "$S" > /dev/null          # niente importi nel registro pubblico
+          node scripts/cassaforte.mjs chiudi portfolio
+      - uses: ./.github/actions/salva
+        with:
+          messaggio: "Auto: storico del portafoglio con le operazioni passate di ${{ github.event.inputs.ticker }}"
+          file: "privato/portfolio.enc.json portafoglio.json piani.json"

@@ -1,0 +1,31 @@
+name: Quotazioni obbligazioni
+
+# Nei giorni di borsa, più volte durante la seduta e una dopo la chiusura del MOT: i prezzi delle obbligazioni in
+# portafoglio dalle schede pubbliche di Borsa Italiana. Si può avviare anche a mano dalla tab Actions.
+on:
+  schedule:
+    - cron: '23 8,10,12,14,16,17 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: obbligazioni
+  cancel-in-progress: false
+
+jobs:
+  prezzi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Leggi i prezzi
+        run: python -I scripts/obbligazioni.py
+      - name: Commit e push (se ci sono modifiche)
+        uses: ./.github/actions/salva
+        with:
+          messaggio: "Auto: quotazioni obbligazioni [skip ci]"
+          file: "obbligazioni.json"

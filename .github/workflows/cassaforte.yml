@@ -1,0 +1,39 @@
+name: Cassaforte
+
+# Le chiavi di chi può aprire i dati completi del portafoglio (scripts/cassaforte.mjs). Quando cambia l'elenco delle
+# chiavi pubbliche in privato/chiavi.json, i dati si richiudono per i nuovi destinatari. La prima volta registra la
+# chiave pubblica dei workflow, derivata da un segreto del repository.
+on:
+  push:
+    branches: [main]
+    paths: [privato/chiavi.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-json
+  cancel-in-progress: false
+
+jobs:
+  richiudi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CASSAFORTE_SEME: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Registra la chiave dei workflow, se manca
+        run: |
+          node scripts/cassaforte.mjs chiave > /tmp/pub
+          node -e "
+            const fs = require('fs'), f = 'privato/chiavi.json', j = JSON.parse(fs.readFileSync(f, 'utf8')), pub = fs.readFileSync('/tmp/pub', 'utf8').trim();
+            if (!j.chiavi.some(k => k.pub === pub)) { j.chiavi = j.chiavi.filter(k => k.id !== 'workflow'); j.chiavi.push({ id: 'workflow', nome: 'Workflow del sito', pub }); fs.writeFileSync(f, JSON.stringify(j, null, 1) + '\n'); }"
+      - name: Richiudi per i destinatari attuali
+        run: if [ -f privato/pac.enc.json ]; then node scripts/cassaforte.mjs risigilla || echo "Non ancora apribile dai workflow"; fi
+      - uses: ./.github/actions/salva
+        with:
+          messaggio: "Auto: chiavi della cassaforte [skip ci]"
+          file: "privato"

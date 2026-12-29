@@ -1,0 +1,75 @@
+name: Compute Fair Value
+
+# Fair value di tutti i titoli con la formula dell'indicatore "FAIR VALUE (dati realizzati)".
+# Ogni sera dei giorni di borsa dopo la chiusura USA, e ogni volta che cambia la formula.
+on:
+  schedule:
+    - cron: '20 22 * * 1-5'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fv_engine.js'
+      - 'scripts/compute_fv.mjs'
+      - 'scripts/fv_history.mjs'
+      - 'scripts/fetch_market_data.py'
+      - 'scripts/fetch_benchmarks.py'
+      - 'scripts/compute_pac.py'
+      - 'scripts/build_pages.mjs'
+      - 'scripts/compute_verifica.mjs'
+      - '.github/workflows/compute-fv.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Evita che due workflow scrivano data.json nello stesso momento;
+# un nuovo calcolo dei fair value sostituisce quello eventualmente ancora in corso
+concurrency:
+  group: data-json
+  cancel-in-progress: true
+
+jobs:
+  compute-fv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CASSAFORTE_SEME: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Scarica prezzi settimanali e CPI
+        run: |
+          pip install yfinance --quiet
+          python scripts/fetch_market_data.py
+          python scripts/fetch_benchmarks.py || echo "Indici di confronto non aggiornati"
+          node scripts/cassaforte.mjs apri pac && python scripts/compute_pac.py || echo "Piani di accumulo non aggiornati"
+
+      - name: Calcola i fair value
+        run: node scripts/compute_fv.mjs
+
+      - name: Verifica del modello sullo storico
+        continue-on-error: true
+        run: node scripts/compute_verifica.mjs
+
+      - name: Genera le pagine dei singoli titoli e la sitemap
+        run: node scripts/build_pages.mjs
+
+      # Un altro workflow può aver scritto nel frattempo (prezzi, pattern): ci si riallinea prima di salvare
+      - name: Allinea al ramo principale
+        run: |
+          git pull --rebase --autostash
+          if [ -f pac.json ]; then node scripts/cassaforte.mjs chiudi pac || echo "Piani di accumulo non richiusi"; fi
+
+      - name: Salva dati, pagine dei titoli e sitemap
+        uses: ./.github/actions/salva
+        with:
+          messaggio: "Auto: fair value dall'indicatore [skip ci]"
+          file: "privato/pac.enc.json piani.json portafoglio.json verifica_fv.json benchmarks.json data.json fv_report.json fv_changes.json fv_history.json fv_ext.json fv_history_ext.json macro.json cpi_paesi.json titoli sitemap.xml"

@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Messa in scena: apertura dell'app, ingresso delle viste, grafici che si disegnano,
+   attese a candele, luce dello sfondo e ritocchi di impaginazione. Caricato per ultimo.
+   ========================================================================== */
+:root { --entra: cubic-bezier(.16, 1, .3, 1); --bg-pieno: rgb(var(--c-piano)); }
+
+/* ---------- apertura ---------- */
+html.intro-volo .navbar .navbar-logo > img, html.intro-volo .navbar .navbar-logo > span:not(.nav-titolo) { visibility: hidden; }
+html.intro-attesa :is(.container, .vista-testa, .indice), html.intro-attesa .nastro, html.intro-attesa .tabbar { opacity: 0; }
+html.intro-apre .nastro { animation: scendeIn .7s var(--entra) .16s backwards; }
+html.intro-apre .tabbar { animation: barraIn .7s var(--entra) .3s backwards; }
+@keyframes saleIn { from { opacity: 0; transform: translateY(44px); } }
+@keyframes scendeIn { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes barraIn { from { opacity: 0; transform: translateY(100%); } }
+
+/* ---------- cambio di vista: titolo, scorciatoie e contenuto arrivano uno dopo l'altro ---------- */
+html.vista-cambia .vista-testa.vista-on > * { animation: voceIn .5s var(--entra) backwards; }
+html.vista-cambia .vista-testa.vista-on > p { animation-delay: .05s; }
+html.vista-cambia .indice.vista-on { animation: voceIn .5s var(--entra) .09s backwards; }
+html.vista-cambia .container.primo-in-vista { animation: voceIn .6s var(--entra) .13s backwards; }
+@keyframes voceIn { from { opacity: 0; transform: translateY(18px); } }
+
+/* ---------- grafici: si disegnano la prima volta che entrano nello schermo ---------- */
+.attesa :is(polyline, .area) { clip-path: inset(-20% 100% -20% -2%); }
+.disegna :is(polyline, .area) { animation: tratto 1.1s cubic-bezier(.5, 0, .15, 1) backwards; }
+.disegna polyline:nth-of-type(2) { animation-delay: .12s; } .disegna polyline:nth-of-type(3) { animation-delay: .24s; }
+@keyframes tratto { from { clip-path: inset(-20% 100% -20% -2%); } to { clip-path: inset(-20% -2% -20% -2%); } }
+.attesa circle { opacity: 0; } .disegna circle { animation: sfumaIn .4s ease .8s backwards; }
+@keyframes sfumaIn { from { opacity: 0; } }
+.bil-svg rect { transform-box: fill-box; transform-origin: 50% 100%; } .bil-svg rect.neg { transform-origin: 50% 0; }
+.bil-svg.attesa rect { transform: scaleY(0); }
+.bil-svg.disegna rect { animation: candelaIn .6s var(--entra) backwards; animation-delay: calc(var(--i, 0) * 38ms); }
+@keyframes candelaIn { from { transform: scaleY(0); } }
+.etf-b i { transform-origin: 0 50%; } .etf-b.attesa i { transform: scaleX(0); } .etf-b.disegna i { animation: barraX .8s var(--entra) backwards; }
+@keyframes barraX { from { transform: scaleX(0); } }
+#mappa-box.attesa svg { opacity: 0; } #mappa-box.disegna svg { animation: mappaIn .9s cubic-bezier(.5, 0, .15, 1) backwards; }
+@keyframes mappaIn { from { opacity: 0; clip-path: inset(0 100% 0 0 round 10px); } to { opacity: 1; clip-path: inset(0 0 0 0 round 10px); } }
+
+/* ---------- attesa: cinque candele al posto della rotella ---------- */
+.candele { display: inline-flex; align-items: center; gap: 4px; height: 22px; margin-right: 12px; vertical-align: middle; }
+.candele i { position: relative; width: 5px; height: 12px; border-radius: 1.5px; background: var(--brand-green); animation: candelaViva 1.1s ease-in-out infinite alternate; }
+.candele i::before { content: ""; position: absolute; left: 2px; top: -4px; bottom: -4px; width: 1px; background: inherit; }
+.candele i:nth-child(2) { background: var(--accent-red); animation-delay: -.75s; } .candele i:nth-child(3) { animation-delay: -.3s; } .candele i:nth-child(4) { background: var(--accent-red); animation-delay: -1.2s; } .candele i:nth-child(5) { background: var(--accent); animation-delay: -.55s; }
+@keyframes candelaViva { from { transform: translateY(4px) scaleY(.45); } to { transform: translateY(-3px) scaleY(1.15); } }
+
+/* ---------- luce dello sfondo: sul telefono sfumature ampie, senza il bordo del cerchio ---------- */
+@media (hover: none), (max-width: 900px) {
+    .sfondo i { display: none; }
+    .sfondo { background: radial-gradient(130vw 78vw at 104% -6%, rgb(var(--c-info) / .36), rgb(var(--c-info) / .12) 48%, transparent 78%), radial-gradient(110vw 60vw at -8% -10%, rgb(var(--c-acc) / .13), transparent 72%), linear-gradient(180deg, rgb(var(--c-foglio)) 0%, rgb(var(--c-piano)) 46%, rgb(var(--c-piano)) 100%); }
+}
+
+/* ---------- scorciatoie della vista: trasparenti finché stanno nella pagina, a tutta larghezza quando si agganciano ---------- */
+.indice { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid transparent; transition: background-color .25s; }
+.indice.ferma { background: var(--bg-pieno); box-shadow: 0 0 0 100vmax var(--bg-pieno); clip-path: inset(0 -100vmax); }
+
+/* ---------- impaginazione ---------- */
+@media (hover: none), (max-width: 900px) {
+    .vista-testa { min-height: 0; padding-top: 46px; margin-bottom: 18px; }
+    .vista-testa h1 { font-size: 2.6em; }
+}
+.tbo-grid .card::before { display: none; }
+.riass-titolo { text-wrap: balance; }
+.riass-notizie li { transition: background-color .2s; }
+#fv-spunti { margin-top: 34px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; } #fv-spunti > div { min-width: 0; }
+#fv-spunti:empty, #fv-section:has(#fvResult[style*="block"]) #fv-spunti { display: none; }
+#fv-spunti h3 { margin: 0 0 12px; font: 500 .92rem var(--f-text); color: var(--text-muted); }
+.spunti { display: flex; flex-wrap: wrap; gap: 8px; }
+.spunti button { display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 16px; min-height: 42px; border-radius: 999px; border: 1px solid var(--border-glass); background: rgb(var(--c-velo) / .035); color: rgb(var(--c-ink)); font: 500 .92rem var(--f-text); cursor: pointer; transition: transform .22s var(--entra), border-color .2s, background-color .2s; }
+.spunti button small { font-size: .8rem; color: var(--text-muted); font-weight: 500; }
+.spunti button:active { transform: scale(.95); }
+@media (hover: hover) { .spunti button:hover { border-color: rgb(var(--c-acc) / .45); background: rgb(var(--c-acc) / .08); } }
+@media (max-width: 700px) { .spunti { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; } .spunti::-webkit-scrollbar { display: none; } .spunti button { flex: none; } }
+@media (max-width: 700px) { #valuta-nota { text-align: left !important; margin: -6px 0 18px !important; } }
+
+/* ---------- profondità: un solo filo di luce in alto, ombra più larga e morbida ---------- */
+.card:not(.piatta), .riass-card, .scheda { box-shadow: inset 0 1px 0 rgb(var(--c-velo) / .055), 0 24px 48px -32px rgb(var(--c-om) / calc(.75 * var(--of))); }
+
+@media (prefers-reduced-motion: reduce) {
+    .attesa :is(polyline, .area) { clip-path: none; } .attesa circle, #mappa-box.attesa svg { opacity: 1; } .bil-svg.attesa rect, .etf-b.attesa i { transform: none; }
+    .candele i { animation: none; }
+}
+
+/* ---------- cambio di sezione: la tela di rame sta sotto la barra e le schede, che restano sempre a portata di dito ---------- */
+#palco { position: fixed; left: 0; top: 0; z-index: 990; pointer-events: none; visibility: hidden; } #palco.acceso { visibility: visible; }
+html.titolo-vola .vista-testa.vista-on h1 { visibility: hidden; }
+
+/* ---------- vista privata: gli importi si vedono solo sul dispositivo autorizzato (assets/privato.js) ---------- */
+body:not(.vista-privata) .solo-privato { display: none; }
+.occhio { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 13px; border: 0; border-radius: 10px; background: rgb(var(--c-foglio)); color: rgb(var(--c-ink)); font-size: .85rem; font-weight: 600; cursor: pointer; box-shadow: 0 2px 0 rgb(var(--c-taglio2)); }
+.occhio[hidden] { display: none; } .occhio[aria-pressed="true"] { background: rgb(var(--c-ink)); color: rgb(var(--c-piano)); }
+.cal-imp small { display: block; font-family: var(--f-text); font-size: .74rem; font-weight: 400; color: rgb(var(--c-mut)); }
+.cap-mm .tk { white-space: nowrap; flex-shrink: 0; }
+.priv-dlg { box-sizing: border-box; margin: auto; width: min(460px, calc(100vw - 32px)); border: 0; border-radius: 16px; padding: 24px; background: rgb(var(--c-foglio)); color: rgb(var(--c-ink)); font-family: var(--f-text); }
+.priv-dlg::backdrop { background: rgb(20 22 24 / .6); }
+.priv-dlg h2 { margin: 0 0 10px; font-size: 1.35rem; } .priv-dlg p { margin: 0 0 14px; line-height: 1.55; }
+.priv-dlg code { display: block; padding: 14px; border-radius: 10px; background: rgb(var(--c-piano)); font-size: .82rem; line-height: 1.5; overflow-wrap: anywhere; user-select: all; }
+.priv-dlg div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }

@@ -1,0 +1,36 @@
+name: Riassunto su Telegram
+
+# Quando il task delle 18:13 aggiorna riassunto.json, pubblica "Il punto sui mercati" sul canale Telegram
+# (una volta al giorno, solo il riassunto "Dopo la chiusura europea"). Vedi scripts/telegram_riassunto.mjs.
+on:
+  push:
+    branches: [main]
+    paths: [riassunto.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-riassunto
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Pubblica sul canale
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/telegram_riassunto.mjs
+      - name: Salva
+        uses: ./.github/actions/salva
+        with:
+          messaggio: "Auto: riassunto pubblicato su Telegram [skip ci]"
+          file: "riassunto_inviato.json"

@@ -1,0 +1,22 @@
+/* Colori del sito, per ruolo. Ardesia e rame: grigio pieno senza blu, rame acceso solo su ciò che si tocca o si misura;
+   verde per i guadagni, cremisi per le perdite. Ogni valore è una terna r g b, così si può usare con la trasparenza. */
+:root {
+    color-scheme: light;
+    --c-piano: 211 214 217; --c-foglio: 246 246 244; --c-foglio2: 232 233 233; --c-filo: 52 58 64;
+    --c-ink: 23 25 27; --c-ink2: 47 51 55; --c-mut: 71 76 81; --c-velo: 23 25 27;
+    --c-acc: 184 69 14; --c-accv: 194 74 18; --c-acct: 152 52 6; --c-sua: 255 255 255;
+    --c-su: 8 98 68; --c-giu: 158 20 58; --c-ambra: 122 78 0; --c-giallo: 104 88 0;
+    --c-info: 44 84 108; --c-ciano: 20 88 100; --c-viola: 86 60 124;
+    --c-verde: 15 138 98; --c-cremisi: 194 34 76;
+    --c-taglio: 190 193 196; --c-taglio2: 158 162 166; --c-cavo: 188 192 195; --c-luce: 255 255 255; --c-om: 24 28 32; --of: .42;
+}
+html.scuro {
+    color-scheme: dark;
+    --c-piano: 30 33 35; --c-foglio: 45 49 52; --c-foglio2: 58 63 67; --c-filo: 196 202 208;
+    --c-ink: 243 243 241; --c-ink2: 217 219 220; --c-mut: 174 179 183; --c-velo: 255 255 255;
+    --c-acc: 250 142 80; --c-accv: 245 128 63; --c-acct: 255 166 114; --c-sua: 39 16 3;
+    --c-su: 98 216 168; --c-giu: 255 146 170; --c-ambra: 238 190 84; --c-giallo: 226 206 100;
+    --c-info: 150 190 215; --c-ciano: 126 202 212; --c-viola: 194 170 236;
+    --c-verde: 34 177 131; --c-cremisi: 240 72 108;
+    --c-taglio: 21 23 25; --c-taglio2: 11 12 13; --c-cavo: 17 19 20; --c-luce: 92 98 103; --c-om: 0 0 0; --of: 1;
+}

@@ -1,0 +1,31 @@
+name: Salva nel repository
+description: >
+  Fa il commit dei file indicati e li pubblica su main. Se nel frattempo un altro workflow ha scritto
+  (succede la sera, quando ne girano diversi insieme), si riallinea e riprova fino a 5 volte invece di fallire.
+inputs:
+  messaggio:
+    description: Messaggio del commit
+    required: true
+  file:
+    description: File e cartelle da salvare, separati da spazi
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        MESSAGGIO: ${{ inputs.messaggio }}
+        FILE: ${{ inputs.file }}
+      run: |
+        git config user.name "TradingHub Bot"
+        git config user.email "bot@tradinghub.local"
+        for f in $FILE; do git add -A -- "$f" 2>/dev/null || true; done
+        if git diff --cached --quiet; then echo "Niente di nuovo da salvare."; exit 0; fi
+        git commit -q -m "$MESSAGGIO"
+        for i in 1 2 3 4 5; do
+          # in caso di conflitto sugli stessi file vince la versione appena calcolata
+          git pull -q --rebase -X theirs origin main || { git rebase --abort 2>/dev/null; sleep $((i * 6)); continue; }
+          if git push -q origin HEAD:main; then echo "Salvato al tentativo $i."; exit 0; fi
+          sleep $((i * 6))
+        done
+        echo "::error::Non riesco a salvare dopo 5 tentativi"; exit 1

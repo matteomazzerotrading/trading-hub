@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Il metodo: da dove vengono i numeri | Matteo Mazzero Trading Hub</title>
+    <meta name="description" content="Da dove vengono i dati del sito di Matteo Mazzero, come si calcolano portafoglio, MM 40, fair value, segnali e classifiche, quando si aggiornano e cosa non sono.">
+    <link rel="canonical" href="https://matteomazzerotrading.github.io/trading-hub/metodo.html">
+    <meta name="author" content="Matteo Mazzero">
+    <meta name="theme-color" content="#D3D6D9">
+    <link rel="stylesheet" href="assets/colori.css?v=1">
+    <script src="assets/colori.js?v=1"></script>
+    <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:site_name" content="Matteo Mazzero | Trading Hub">
+    <meta property="og:title" content="Il metodo: da dove vengono i numeri | Matteo Mazzero Trading Hub">
+    <meta property="og:description" content="Da dove vengono i dati del sito di Matteo Mazzero, come si calcolano portafoglio, MM 40, fair value, segnali e classifiche, quando si aggiornano e cosa non sono.">
+    <meta property="og:url" content="https://matteomazzerotrading.github.io/trading-hub/metodo.html">
+    <meta property="og:image" content="https://matteomazzerotrading.github.io/trading-hub/og/sito.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://matteomazzerotrading.github.io/trading-hub/og/sito.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/pagine.css?v=2">
+</head>
+<body>
+<main class="pagina">
+    <a class="torna" href="./">← Torna al sito</a>
+
+    <h1>Da dove vengono i numeri</h1>
+    <p class="sotto">Ogni numero del sito nasce da dati pubblici e da calcoli automatici, uguali per tutti i titoli. Qui trovi le fonti, i metodi e i limiti, in un posto solo.</p>
+    <ul class="indice-pagina">
+        <li><a href="#dati">I dati</a></li><li><a href="#portafoglio">Portafoglio e MM 40</a></li><li><a href="#fair-value">Fair value</a></li>
+        <li><a href="#segnali">Segnali e classifiche</a></li><li><a href="#notizie">Notizie</a></li><li><a href="#orari">Quando si aggiorna</a></li><li><a href="#glossario">Le parole del sito</a></li><li><a href="#limiti">Cosa non è</a></li>
+    </ul>
+
+    <h2 id="dati">I dati</h2>
+    <ul>
+        <li><strong>Prezzi delle azioni e degli ETF:</strong> Yahoo Finance e lo screener pubblico di TradingView. Le quotazioni del sito sono ritardate: di circa 15 minuti per le Borse europee, e nei calcoli della sera si usano le chiusure.</li>
+        <li><strong>Obbligazioni:</strong> i prezzi di Borsa Italiana (MOT ed EuroTLX).</li>
+        <li><strong>Cambi:</strong> euro/dollaro di chiusura di ogni giorno, così le conversioni del passato usano il cambio di allora e non quello di oggi.</li>
+        <li><strong>Tassi e inflazione:</strong> rendimenti dei titoli di Stato decennali e indici dei prezzi da fonti pubbliche (Federal Reserve di St. Louis, Yahoo Finance). La sezione Tassi e obbligazioni usa i dati di BCE, Federal Reserve di New York, Tesoro e Bureau of Labor Statistics degli Stati Uniti; i rendimenti del momento vengono da TradingView.</li>
+        <li><strong>Bilanci:</strong> solo dati già pubblicati dalle società: il sito non usa stime degli analisti. I grafici dei bilanci nella scheda di un titolo si caricano al momento dallo screener pubblico di TradingView; le azioni in circolazione sono ricavate da utile netto e utile per azione.</li>
+        <li><strong>ETF e fondi:</strong> costo, settori e primi dieci titoli da Yahoo Finance, aggiornati ogni sabato.</li>
+        <li><strong>Agenda:</strong> calendari ufficiali di BCE, Federal Reserve e Bureau of Labor Statistics; date delle trimestrali da TradingView.</li>
+    </ul>
+
+    <h2 id="portafoglio">Il portafoglio e MM 40</h2>
+    <p>Il portafoglio è quello vero: posizioni, operazioni e dividendi arrivano dal mio portafoglio su TradingView, aggiornato ogni sera di Borsa. Il valore è calcolato a mercato: quantità per prezzo di chiusura, al cambio del giorno. Le sere in cui il dato di TradingView non è disponibile, il valore è stimato dai prezzi di mercato e la stima viene sostituita appena arriva il dato vero.</p>
+    <h3>Tre modi di misurare il rendimento</h3>
+    <ul>
+        <li><strong>TWRR</strong> (rendimento ponderato per il tempo): misura le scelte di investimento e non risente di quando e quanto ho versato. È quello giusto per confrontarsi con un indice.</li>
+        <li><strong>MWRR</strong> (rendimento ponderato per il capitale): tiene conto anche dei momenti in cui ho aggiunto soldi. Dice quanto ha reso il mio denaro, così come l'ho investito.</li>
+        <li><strong>Semplice:</strong> guadagno diviso capitale versato. È il più intuitivo, ma con i versamenti può ingannare.</li>
+    </ul>
+    <h3>MM 40</h3>
+    <p>MM 40 è l'indice del mio portafoglio personale: parte da 100 all'apertura del portafoglio (marzo 2025) e si muove solo con il rendimento TWRR, in euro al cambio di ogni giorno, dividendi e cedole compresi. Il nome viene dal numero di posizioni, titoli più ETF e fondi dei piani di accumulo, arrotondato alla decina. Gli indici di confronto (S&amp;P 500, FTSE MIB, MSCI World) sono convertiti in euro allo stesso modo e non comprendono i dividendi; per quelli in dollari il sito mostra anche il rendimento in dollari. <strong>MM 40 non è un fondo né uno strumento acquistabile:</strong> è solo il modo in cui misuro i miei risultati.</p>
+
+    <h2 id="fair-value">Il fair value</h2>
+    <p>Il fair value stima quanto vale un'azienda a partire dai suoi flussi di cassa, senza previsioni: prende il margine di free cash flow tipico degli ultimi dieci anni, lo applica ai ricavi per azione di oggi e lo capitalizza al rendimento reale che un investitore chiede (tasso decennale più un premio per il rischio, al netto dell'inflazione attesa). Accanto ci sono la banda tra l'anno peggiore e il migliore, il fair value di mercato (crescita come l'economia) e quello storico (come il mercato ha pagato il titolo in passato). Ogni scheda indica quanto la stima è affidabile per quel titolo.</p>
+    <div class="riquadro"><p>Ho verificato il modello sul passato, dal 2013 al 2025: i titoli più "sottovalutati" non hanno reso più degli altri. Per questo il fair value va letto come una misura di quanto il prezzo si allontana dai flussi di cassa, non come una previsione di rendimento. I dettagli della verifica sono nella sezione Analizza del sito.</p></div>
+
+    <h2 id="segnali">Segnali e classifiche</h2>
+    <ul>
+        <li><strong>TBO Strategy:</strong> segnali "Compra" e "Chiusa all'80%" calcolati ogni sera con le stesse regole su oltre 3.000 titoli. Le regole sono mie e restano private; i risultati no: il track record di tutti i segnali passati è pubblicato sul sito, anche quando non è favorevole.</li>
+        <li><strong>Classifica Momentum:</strong> ogni sabato ordina i titoli per rendimento degli ultimi 12 mesi escluso l'ultimo, tra quelli sopra la media dei 10 mesi. Va letta come insieme, non titolo per titolo.</li>
+        <li><strong>Pattern Scanner:</strong> cerca nel passato di ogni titolo il periodo più simile agli ultimi mesi e mostra che cosa successe dopo. È una curiosità statistica, non una previsione.</li>
+    </ul>
+
+    <h2 id="notizie">Il punto sui mercati</h2>
+    <p>Il riassunto delle notizie in home è generato automaticamente a partire dalle notizie disponibili online, più volte al giorno nei giorni di Borsa, con il link a ogni fonte. Riporta fatti e numeri delle fonti, senza previsioni né consigli. Le mie operazioni degli ultimi 14 giorni, sotto il riassunto, vengono direttamente dal portafoglio.</p>
+
+    <h2 id="orari">Quando si aggiorna</h2>
+    <table>
+        <tr><th>Cosa</th><th>Quando (ora italiana, giorni di Borsa)</th></tr>
+        <tr><td>Il punto sui mercati</td><td>7:13, 12:13, 18:13 e 22:13</td></tr>
+        <tr><td>Prezzi dei titoli</td><td>ogni due ore durante la giornata</td></tr>
+        <tr><td>Portafoglio e MM 40</td><td>la sera, dopo la chiusura di Wall Street</td></tr>
+        <tr><td>Fair value, segnali TBO, Pattern Scanner</td><td>in tarda serata</td></tr>
+        <tr><td>Classifica Momentum, track record TBO</td><td>il sabato</td></tr>
+    </table>
+    <p>Ogni mattina un controllo automatico verifica che tutto sia aggiornato all'ultima seduta. Nei giorni in cui sia Milano sia New York sono chiuse non si aggiorna nulla.</p>
+
+    <h2 id="glossario">Le parole del sito</h2>
+    <p>Sul sito le parole con la sottolineatura a puntini o con il simbolo <strong>?</strong> mostrano questa spiegazione quando le tocchi.</p>
+    <dl id="glossario-lista" class="glossario"></dl>
+    <script src="assets/glossario.js?v=1"></script>
+    <script>
+        (function () { const G = window.GLOSSARIO || {}, e = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+            document.getElementById('glossario-lista').innerHTML = Object.values(G).sort((a, b) => a[0].localeCompare(b[0], 'it')).map(([t, d]) => `<dt>${e(t)}</dt><dd>${e(d)}</dd>`).join(''); })();
+    </script>
+
+    <h2 id="limiti">Cosa non è</h2>
+    <div class="riquadro">
+        <p><strong>Niente di quello che trovi qui è consulenza finanziaria o un consiglio di investimento.</strong> Il sito è un progetto personale e indipendente: racconta come investo i miei soldi e i calcoli che uso, non offre prodotti né servizi e non è collegato all'azienda per cui lavoro.</p>
+        <p>I dati possono contenere errori o ritardi, e i risultati passati non garantiscono quelli futuri. Prima di qualsiasi decisione informati bene e, se serve, rivolgiti a un professionista. Le note complete sono nel <a href="disclaimer.html">disclaimer</a>.</p>
+    </div>
+
+    <div class="piede">© 2026 Matteo Mazzero · <a href="metodo.html">Metodo</a> · <a href="chi-sono.html">Chi sono</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="privacy.html">Privacy</a></div>
+</main>
+</body>
+</html>

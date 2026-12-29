@@ -1,0 +1,50 @@
+name: Test Classifica Momentum
+
+# Verifica storica della Classifica Momentum su tutto l'universo del sito (dal 2000), con le stesse regole della
+# classifica settimanale. Una volta al mese: su 25 anni di storia i numeri cambiano poco da un mese all'altro.
+on:
+  schedule:
+    - cron: '23 9 2 * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/test_momentum.py'
+      - '.github/workflows/momentum-test.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: momentum-test
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verifica storica
+        run: |
+          pip install yfinance --quiet
+          python scripts/test_momentum.py
+      - name: Salva
+        # più workflow scrivono su main nello stesso momento: si riprova qualche volta riallineandosi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp momentum_test.json /tmp/nuovo.json
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/nuovo.json momentum_test.json
+            git add momentum_test.json
+            git diff --cached --quiet && { echo "Nessuna modifica"; exit 0; }
+            git commit -q -m "Auto: test Classifica Momentum [skip ci]"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 15))
+          done
+          exit 1

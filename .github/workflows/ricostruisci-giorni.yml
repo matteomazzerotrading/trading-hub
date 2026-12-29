@@ -1,0 +1,40 @@
+name: Ricostruisci giorni del portafoglio
+
+# Ricostruisce dalle chiusure di mercato il valore del portafoglio nei giorni indicati (senza dato TradingView
+# affidabile). Si avvia a mano dalla tab Actions, con le date separate da spazi.
+on:
+  workflow_dispatch:
+    inputs:
+      giorni:
+        description: 'Date AAAA-MM-GG separate da spazi'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-json
+  cancel-in-progress: false
+
+jobs:
+  ricostruisci:
+    runs-on: ubuntu-latest
+    env:
+      CASSAFORTE_SEME: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install yfinance
+      - name: Ricostruzione
+        env:
+          GIORNI: ${{ github.event.inputs.giorni }}
+        run: |
+          node scripts/cassaforte.mjs apri portfolio
+          python scripts/ricostruisci_giorni.py $GIORNI > /dev/null          # niente importi nel registro pubblico
+          node scripts/cassaforte.mjs chiudi portfolio
+      - uses: ./.github/actions/salva
+        with:
+          messaggio: "Auto: portafoglio, giorni ricostruiti dalle chiusure di mercato"
+          file: "privato/portfolio.enc.json portafoglio.json piani.json"

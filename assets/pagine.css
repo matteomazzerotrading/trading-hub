@@ -1,0 +1,36 @@
+/* Pagine di testo del sito (Metodo, Chi sono, Disclaimer, Privacy): stessi colori e caratteri dell'app */
+:root { --sfondo: rgb(var(--c-piano)); --carta: rgb(var(--c-foglio)); --bordo: rgb(var(--c-filo) / .16); --testo: rgb(var(--c-ink2)); --chiaro: rgb(var(--c-ink)); --muto: rgb(var(--c-mut)); --oro: rgb(var(--c-acc)); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--sfondo); color: var(--testo);
+    font: 400 1.04rem/1.7 'IBM Plex Sans', system-ui, sans-serif; text-wrap: pretty; }
+.pagina { max-width: 760px; margin: 0 auto; padding: 28px 22px 80px; }
+.torna { display: inline-flex; align-items: center; gap: 8px; color: var(--muto); text-decoration: none; font-weight: 500; font-size: .92rem; padding: 8px 14px 8px 10px;
+    border: 1px solid var(--bordo); border-radius: 999px; }
+.torna:hover { color: var(--chiaro); border-color: rgb(var(--c-acc) / .5); }
+h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; color: rgb(var(--c-velo)); font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.08; letter-spacing: -0.025em; margin: 34px 0 10px; text-wrap: balance; }
+.sotto { color: var(--muto); margin: 0 0 30px; font-size: 1.08rem; }
+h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; color: rgb(var(--c-velo)); font-size: 1.45rem; line-height: 1.25; margin: 42px 0 10px; letter-spacing: -0.01em; }
+h3 { color: var(--chiaro); font-size: 1.06rem; margin: 24px 0 6px; }
+p, li { margin: 0 0 12px; }
+ul { padding-left: 1.2em; }
+li::marker { color: var(--oro); }
+strong { color: var(--chiaro); font-weight: 600; }
+a { color: var(--oro); text-decoration: none; border-bottom: 1px solid rgb(var(--c-acc) / .35); }
+a:hover { border-bottom-color: var(--oro); }
+.riquadro { background: linear-gradient(180deg, rgb(var(--c-foglio2) / .55), rgb(var(--c-foglio) / .55)); border: 1px solid var(--bordo); border-radius: 20px; padding: 20px 22px; margin: 18px 0; }
+.riquadro p:last-child { margin-bottom: 0; }
+.indice-pagina { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.indice-pagina a { display: inline-block; border: 1px solid var(--bordo); border-radius: 999px; padding: 6px 14px; font-size: .9rem; color: var(--testo); }
+.indice-pagina a:hover { color: var(--chiaro); border-color: rgb(var(--c-acc) / .5); }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; margin: 10px 0 18px; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--bordo); vertical-align: top; }
+th { color: var(--muto); font-weight: 500; font-size: .85rem; }
+.piede { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--bordo); font-size: .88rem; color: var(--muto); }
+.piede a { color: var(--muto); }
+@media (max-width: 600px) { body { font-size: 1rem; } .pagina { padding: 20px 18px 64px; } h2 { font-size: 1.3rem; } }
+.glossario dt { color: var(--chiaro); font-weight: 600; margin-top: 16px; }
+.glossario dd { margin: 4px 0 0; }
+/* Plastico: riquadri come lastre, tasto di ritorno con uno spessore */
+.riquadro { background: var(--carta); border: 0; border-radius: 16px; box-shadow: 0 6px 0 rgb(var(--c-taglio)), 0 7px 0 rgb(var(--c-taglio2)), 0 28px 34px -20px rgb(var(--c-om) / calc(.85 * var(--of))), inset 0 1px 0 rgb(var(--c-luce) / .9); margin-bottom: 28px; }
+.torna, .indice-pagina a { background: var(--carta); border: 0; border-radius: 10px; color: var(--chiaro); font-weight: 600; box-shadow: 0 3px 0 rgb(var(--c-taglio)), 0 9px 10px -6px rgb(var(--c-om) / calc(.7 * var(--of))), inset 0 1px 0 rgb(var(--c-luce) / .9); }

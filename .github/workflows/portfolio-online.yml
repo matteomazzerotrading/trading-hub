@@ -1,0 +1,46 @@
+name: Portafoglio stimato (senza PC)
+
+# Ogni sera dei giorni di borsa, dopo la chiusura americana: se la seduta non ha la fotografia TradingView
+# dal PC, stima il valore del portafoglio dai prezzi di mercato (screener pubblico di TradingView).
+# Se la fotografia dal PC arriva dopo, la sostituisce. Si può avviare anche a mano dalla tab Actions.
+on:
+  schedule:
+    - cron: '47 21 * * 1-5'    # 22:47 ora italiana d'inverno, 23:47 d'estate
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-json
+  cancel-in-progress: false
+
+jobs:
+  stima:
+    runs-on: ubuntu-latest
+    env:
+      CASSAFORTE_SEME: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # i dati completi sono cifrati: si aprono solo qui, e sul sito tornano le versioni senza importi
+      - name: Apri i dati completi
+        run: node scripts/cassaforte.mjs apri portfolio
+
+      - name: Stima dai prezzi di mercato
+        run: python -I scripts/portfolio_online.py auto
+
+      - name: Richiudi e rigenera i file pubblici
+        run: git pull -q --rebase --autostash origin main && node scripts/cassaforte.mjs chiudi portfolio
+
+      - name: Commit e push (se ci sono modifiche)
+        uses: ./.github/actions/salva
+        with:
+          messaggio: "Auto: portafoglio stimato dai prezzi di mercato (PC non disponibile)"
+          file: "privato/portfolio.enc.json portafoglio.json piani.json"

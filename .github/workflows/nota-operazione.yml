@@ -1,0 +1,29 @@
+name: Nota su un'operazione
+
+# Il diario delle decisioni: da GitHub (anche dall'app del telefono) Actions → questo workflow → Run workflow.
+# La nota è pubblica: compare nel diario del sito accanto all'operazione.
+on:
+  workflow_dispatch:
+    inputs:
+      ticker: { description: 'Ticker (es. TEP)', required: true }
+      data: { description: "Data AAAA-MM-GG (vuota = l'ultima operazione su quel titolo)", required: false }
+      perche: { description: "Perché l'ho fatta", required: false }
+      cambio: { description: 'Cosa mi farebbe cambiare idea', required: false }
+permissions: { contents: write }
+jobs:
+  nota:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scrivi la nota
+        env:
+          TICKER: ${{ inputs.ticker }}
+          DATA: ${{ inputs.data }}
+          PERCHE: ${{ inputs.perche }}
+          CAMBIO: ${{ inputs.cambio }}
+        run: python3 -I scripts/nota_operazione.py
+      - uses: ./.github/actions/salva
+        with:
+          messaggio: "Diario: nota su un'operazione"
+          file: "note_operazioni.json"

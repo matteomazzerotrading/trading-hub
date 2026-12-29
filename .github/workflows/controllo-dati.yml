@@ -1,0 +1,29 @@
+name: Controllo dei dati
+
+# Ogni mattina dal martedì al sabato verifica che portafoglio, prezzi, fair value, segnali, indici e riassunto siano
+# aggiornati all'ultima seduta (scripts/controllo_dati.py). Se qualcosa è rimasto indietro il workflow fallisce:
+# arriva la mail di GitHub con il riepilogo, e un messaggio Telegram privato se c'è il segreto TELEGRAM_MIO_CHAT_ID.
+on:
+  schedule:
+    - cron: '31 5 * * 2-6'     # 6:31 ora italiana d'inverno, 7:31 d'estate
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Controlla i dati
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_MIO_CHAT_ID: ${{ secrets.TELEGRAM_MIO_CHAT_ID }}
+        run: python -I scripts/controllo_dati.py

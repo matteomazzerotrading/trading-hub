@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fair value di oltre 400 azioni, aggiornati ogni giorno | Matteo Mazzero</title>
+<meta name="description" content="Elenco dei fair value di 420 azioni italiane, europee e americane calcolati con l'indicatore FAIR VALUE (dati realizzati): pavimento, fair value di mercato, potenziale ed esito del modello. Aggiornato al 29 dicembre 2026.">
+<link rel="canonical" href="https://matteomazzerotrading.github.io/trading-hub/titoli/">
+<meta name="author" content="Matteo Mazzero">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#D3D6D9">
+<link rel="stylesheet" href="../assets/colori.css?v=1">
+<script src="../assets/colori.js?v=1"></script>
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon-v3.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Matteo Mazzero | Trading Hub">
+<meta property="og:title" content="Fair value di oltre 400 azioni, aggiornati ogni giorno | Matteo Mazzero">
+<meta property="og:description" content="Elenco dei fair value di 420 azioni italiane, europee e americane calcolati con l'indicatore FAIR VALUE (dati realizzati): pavimento, fair value di mercato, potenziale ed esito del modello. Aggiornato al 29 dicembre 2026.">
+<meta property="og:url" content="https://matteomazzerotrading.github.io/trading-hub/titoli/">
+<meta property="og:image" content="https://matteomazzerotrading.github.io/trading-hub/og/titoli.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:rgb(var(--c-piano));--card:rgb(var(--c-foglio));--bd:rgb(var(--c-filo)/.18);--tx:rgb(var(--c-ink2));--mu:rgb(var(--c-mut));--gr:rgb(var(--c-su));--oro:rgb(var(--c-acc));--oro2:rgb(var(--c-acct));--ink:rgb(var(--c-sua));--disp:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif}
+*{box-sizing:border-box}html{background:rgb(var(--c-piano))}
+body{margin:0;color:var(--tx);font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;min-height:100vh;
+background:rgb(var(--c-piano))}
+a{color:var(--oro)}a:hover{color:var(--oro2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.92em;padding:18px 0;margin-bottom:40px;border-bottom:1px solid var(--bd)}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}.top nav a{color:rgb(var(--c-ink2));text-decoration:none}.top nav a:hover{color:rgb(var(--c-ink))}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;color:rgb(var(--c-ink));font-size:1.12em;text-decoration:none}
+h1{font-family:var(--disp);color:rgb(var(--c-ink));font-size:clamp(2rem,5vw,3rem);font-weight:800;line-height:1.05;margin:0 0 12px;letter-spacing:-.03em}
+h2{font-family:var(--disp);color:rgb(var(--c-ink));font-size:1.45em;font-weight:700;letter-spacing:-.015em;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--bd)}
+p{max-width:72ch}
+.mu{color:var(--mu);font-size:.95em}
+.badge{display:inline-block;padding:4px 12px;border-radius:8px;font-weight:600;font-size:.95em;margin-top:4px}
+.card{background:var(--card);border-radius:16px;padding:20px 22px;margin:18px 0 26px;box-shadow:0 6px 0 rgb(var(--c-taglio)),0 7px 0 rgb(var(--c-taglio2)),0 26px 32px -20px rgb(var(--c-om)/calc(.85*var(--of))),inset 0 1px 0 rgb(var(--c-luce)/.9)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:26px;border-top:1px solid var(--bd)}
+.box{padding:18px 20px 18px 0;border-bottom:1px solid var(--bd)}
+.box .l{font-size:.86em;color:var(--mu)}
+.box .v{font-family:var(--disp);font-size:1.5em;font-weight:700;color:rgb(var(--c-ink));margin-top:2px;letter-spacing:-.01em}
+.box .s{font-size:.82em;color:var(--mu);margin-top:2px}
+ul{padding-left:20px;margin:8px 0}.warn li{color:rgb(var(--c-ambra))}
+.dia{margin-top:22px;background:var(--card);border-radius:16px;padding:16px 12px 8px;margin-bottom:26px;box-shadow:0 6px 0 rgb(var(--c-taglio)),0 7px 0 rgb(var(--c-taglio2)),0 26px 32px -20px rgb(var(--c-om)/calc(.85*var(--of))),inset 0 1px 0 rgb(var(--c-luce)/.9)}.dia svg{width:100%;height:auto;display:block;font-family:'IBM Plex Sans',sans-serif}.dia-n{display:none}@media(max-width:600px){.dia-w{display:none}.dia-n{display:block}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips{gap:12px 10px}.chips a{border-radius:9px;padding:6px 13px;font-size:.88em;background:var(--card);color:rgb(var(--c-ink2));text-decoration:none;box-shadow:0 3px 0 rgb(var(--c-taglio)),0 9px 10px -6px rgb(var(--c-om)/calc(.7*var(--of))),inset 0 1px 0 rgb(var(--c-luce)/.9)}.chips a:hover{color:var(--oro)}
+.aff{display:inline-block;padding:3px 10px;border-radius:7px;font-size:.82em;font-weight:600;margin-left:8px;vertical-align:middle}
+.cta{display:inline-block;margin-top:26px;background:rgb(var(--c-accv));color:var(--ink);font-weight:600;padding:13px 24px;border-radius:12px;text-decoration:none;box-shadow:0 5px 0 color-mix(in srgb,rgb(var(--c-accv)),#000 42%),0 16px 18px -10px rgb(var(--c-accv)/.6),inset 0 1px 0 rgb(255 255 255/.35)}
+.cta:hover{color:var(--ink);filter:brightness(1.06)}
+.held{display:inline-block;font-family:'IBM Plex Sans',sans-serif;font-size:.36em;font-weight:500;letter-spacing:0;color:rgb(var(--c-ink2));background:rgb(var(--c-filo)/.1);border:1px solid rgb(var(--c-filo)/.25);border-radius:7px;padding:3px 9px;margin-left:12px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:.94em}th,td{padding:11px 10px;text-align:left;border-top:1px solid var(--bd)}th{color:var(--mu);font-size:.84em;font-weight:500;border-top:none}
+tbody tr:hover{background:rgb(var(--c-filo)/.06)}
+td.n{text-align:right;white-space:nowrap}th.n{text-align:right}
+.tw{overflow-x:auto}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--bd);color:var(--mu);font-size:.86em}
+@media(max-width:600px){.box{padding-right:10px}.top nav{gap:12px}}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="../" aria-label="Matteo Mazzero, Trading Hub"><img src="../favicon.svg?v=3" alt="" width="30" height="30" style="display:block;border-radius:8px"><span>Matteo Mazzero</span></a><nav aria-label="Sezioni"><a href="../#oggi">Oggi</a><a href="../#analizza">Analizza</a><a href="./">Tutti i fair value</a><a href="../#faq">Come leggere i valori</a></nav></header>
+<h1>Fair value di 420 azioni</h1>
+<p class="mu">Aggiornati al 29 dicembre 2026 · in ordine alfabetico</p>
+<p>Ogni titolo ha la sua pagina con fair value pavimento, banda, fair value di mercato e storico, potenziale e avvisi sull'affidabilità della stima. Per ordinare e filtrare usa lo <a href="../#screener">screener</a> sulla home. Ci sono anche le pagine di <a href="altri.html">2.708 azioni americane ed europee</a> che non seguo personalmente.</p>
+<div class="card tw"><table>
+<thead><tr><th>Titolo</th><th class="n">Prezzo</th><th class="n">FV pavimento</th><th class="n">FV mercato</th><th class="n">Potenziale</th><th>Esito del modello</th></tr></thead>
+<tbody>
+<tr><td><a href="a.html"><strong>A</strong></a><br><span class="mu">Agilent Technologies</span></td>
+<td class="n">184,84 $</td><td class="n">65,24 $</td><td class="n">117,33 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−65%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="a2a.html"><strong>A2A</strong></a><br><span class="mu">A2A S.p.A.</span></td>
+<td class="n">2,21 €</td><td class="n">8,60 €</td><td class="n">9,06 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+2%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="aal.html"><strong>AAL</strong></a><br><span class="mu">Anglo American</span></td>
+<td class="n">3.175,00 GBp</td><td class="n">1.766,64 GBp</td><td class="n">3.198,37 GBp</td>
+<td class="n" style="color:rgb(var(--c-giu))">−44%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="aapl.html"><strong>AAPL</strong></a><br><span class="mu">Apple Inc.</span></td>
+<td class="n">343,76 $</td><td class="n">116,50 $</td><td class="n">204,33 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−66%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="abbn.html"><strong>ABBN</strong></a><br><span class="mu">ABB</span></td>
+<td class="n">70,76 CHF</td><td class="n">37,37 CHF</td><td class="n">36,11 CHF</td>
+<td class="n" style="color:rgb(var(--c-giu))">−47%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="abbv.html"><strong>ABBV</strong></a><br><span class="mu">AbbVie</span></td>
+<td class="n">293,21 $</td><td class="n">251,57 $</td><td class="n">390,99 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−36%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="abnb.html"><strong>ABNB</strong></a><br><span class="mu">Airbnb</span></td>
+<td class="n">182,44 $</td><td class="n">113,22 $</td><td class="n">175,26 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−38%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="abt.html"><strong>ABT</strong></a><br><span class="mu">Abbott Laboratories</span></td>
+<td class="n">107,52 $</td><td class="n">76,34 $</td><td class="n">131,10 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−29%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="ace.html"><strong>ACE</strong></a><br><span class="mu">Acea</span></td>
+<td class="n">20,50 €</td><td class="n">21,36 €</td><td class="n">23,18 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−39%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="acn.html"><strong>ACN</strong></a><br><span class="mu">Accenture</span></td>
+<td class="n">227,42 $</td><td class="n">246,96 $</td><td class="n">445,40 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+9%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="ad.html"><strong>AD</strong></a><br><span class="mu">Ahold Delhaize</span></td>
+<td class="n">36,35 €</td><td class="n">140,09 €</td><td class="n">141,90 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+42%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="adbe.html"><strong>ADBE</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Adobe</span></td>
+<td class="n">207,25 $</td><td class="n">288,53 $</td><td class="n">475,64 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+39%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="adi.html"><strong>ADI</strong></a><br><span class="mu">Analog Devices</span></td>
+<td class="n">362,43 $</td><td class="n">129,60 $</td><td class="n">213,96 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−64%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="adm.html"><strong>ADM</strong></a><br><span class="mu">Archer-Daniels</span></td>
+<td class="n">62,74 $</td><td class="n">34,86 $</td><td class="n">59,79 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−44%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="adp.html"><strong>ADP</strong></a><br><span class="mu">Auto Data Proc.</span></td>
+<td class="n">319,25 $</td><td class="n">173,64 $</td><td class="n">330,13 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−46%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="ads.html"><strong>ADS</strong></a><br><span class="mu">adidas</span></td>
+<td class="n">164,50 €</td><td class="n">222,84 €</td><td class="n">309,19 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+35%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="adsk.html"><strong>ADSK</strong></a><br><span class="mu">Autodesk Inc.</span></td>
+<td class="n">216,89 $</td><td class="n">129,66 $</td><td class="n">214,15 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−40%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="adyen.html"><strong>ADYEN</strong></a><br><span class="mu">Adyen</span></td>
+<td class="n">857,50 €</td><td class="n">646,05 €</td><td class="n">712,51 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−25%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="aena.html"><strong>AENA</strong></a><br><span class="mu">Aena</span></td>
+<td class="n">28,28 €</td><td class="n">40,14 €</td><td class="n">44,72 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−11%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="aep.html"><strong>AEP</strong></a><br><span class="mu">American Electric Power</span></td>
+<td class="n">126,90 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="ai.html"><strong>AI</strong></a><br><span class="mu">Air Liquide</span></td>
+<td class="n">186,20 €</td><td class="n">112,58 €</td><td class="n">127,47 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−40%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="air.html"><strong>AIR</strong></a><br><span class="mu">Airbus</span></td>
+<td class="n">209,45 €</td><td class="n">98,37 €</td><td class="n">126,18 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−53%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="alb.html"><strong>ALB</strong></a><br><span class="mu">Albemarle</span></td>
+<td class="n">82,61 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="algn.html"><strong>ALGN</strong></a><br><span class="mu">Align Technology</span></td>
+<td class="n">145,93 $</td><td class="n">119,13 $</td><td class="n">180,41 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−18%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="amat.html"><strong>AMAT</strong></a><br><span class="mu">Applied Materials</span></td>
+<td class="n">303,99 $</td><td class="n">96,99 $</td><td class="n">146,99 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−68%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="amd.html"><strong>AMD</strong></a><br><span class="mu">AMD</span></td>
+<td class="n">484,13 $</td><td class="n">18,96 $</td><td class="n">26,17 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−96%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="ame.html"><strong>AME</strong></a><br><span class="mu">Ametek</span></td>
+<td class="n">242,33 $</td><td class="n">95,17 $</td><td class="n">174,84 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−61%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="amgn.html"><strong>AMGN</strong></a><br><span class="mu">Amgen</span></td>
+<td class="n">474,83 $</td><td class="n">448,24 $</td><td class="n">764,76 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−25%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="amp.html"><strong>AMP</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Amplifon</span></td>
+<td class="n">13,32 €</td><td class="n">31,35 €</td><td class="n">42,34 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+135%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="ams.html"><strong>AMS</strong></a><br><span class="mu">Amadeus</span></td>
+<td class="n">61,52 €</td><td class="n">105,29 €</td><td class="n">138,21 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+42%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="amzn.html"><strong>AMZN</strong></a><br><span class="mu">Amazon</span></td>
+<td class="n">274,04 $</td><td class="n">45,91 $</td><td class="n">74,71 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−83%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="anet.html"><strong>ANET</strong></a><br><span class="mu">Arista Networks</span></td>
+<td class="n">234,69 $</td><td class="n">38,80 $</td><td class="n">53,90 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−83%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="apd.html"><strong>APD</strong></a><br><span class="mu">Air Products</span></td>
+<td class="n">296,69 $</td><td class="n">52,89 $</td><td class="n">102,50 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−82%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="app.html"><strong>APP</strong></a><br><span class="mu">AppLovin</span></td>
+<td class="n">499,06 $</td><td class="n">36,52 $</td><td class="n">51,84 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−93%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="arm.html"><strong>ARM</strong></a><br><span class="mu">Arm Holdings</span></td>
+<td class="n">187,12 $</td><td class="n">11,66 $</td><td class="n">14,86 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−94%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="asml.html"><strong>ASML</strong></a><br><span class="mu">ASML Holding</span></td>
+<td class="n">1.402,11 $</td><td class="n">305,11 $</td><td class="n">455,46 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−78%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="avgo.html"><strong>AVGO</strong></a><br><span class="mu">Broadcom</span></td>
+<td class="n">404,12 $</td><td class="n">101,20 $</td><td class="n">154,49 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−75%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="axon.html"><strong>AXON</strong></a><br><span class="mu">Axon Enterprise</span></td>
+<td class="n">432,00 $</td><td class="n">34,92 $</td><td class="n">55,15 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−92%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="axp.html"><strong>AXP</strong></a><br><span class="mu">American Express</span></td>
+<td class="n">306,86 $</td><td class="n">366,10 $</td><td class="n">629,74 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−14%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="azn.html"><strong>AZN</strong></a><br><span class="mu">AstraZeneca</span></td>
+<td class="n">13.866,00 GBp</td><td class="n">8.731,24 GBp</td><td class="n">12.305,71 GBp</td>
+<td class="n" style="color:rgb(var(--c-giu))">−37%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="azo.html"><strong>AZO</strong></a><br><span class="mu">AutoZone</span></td>
+<td class="n">3.055,01 $</td><td class="n">2.792,92 $</td><td class="n">4.843,93 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−9%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="ba.html"><strong>BA</strong></a><br><span class="mu">Boeing</span></td>
+<td class="n">161,74 $</td><td class="n">9,10 $</td><td class="n">15,36 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−94%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="baba.html"><strong>BABA</strong></a><br><span class="mu">Alibaba</span></td>
+<td class="n">83,26 $</td><td class="n">218,11 $</td><td class="n">393,09 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+73%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="bac.html"><strong>BAC</strong></a><br><span class="mu">Bank of America</span></td>
+<td class="n">47,23 $</td><td class="n">81,67 $</td><td class="n">141,96 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+9%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="bas.html"><strong>BAS</strong></a><br><span class="mu">BASF</span></td>
+<td class="n">50,56 €</td><td class="n">67,85 €</td><td class="n">84,57 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−7%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="bats.html"><strong>BATS</strong></a><br><span class="mu">Brit. Am. Tobacco</span></td>
+<td class="n">4.516,00 GBp</td><td class="n">8.209,60 GBp</td><td class="n">11.073,77 GBp</td>
+<td class="n" style="color:rgb(var(--c-giu))">−10%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="bayn.html"><strong>BAYN</strong></a><br><span class="mu">Bayer AG</span></td>
+<td class="n">55,46 €</td><td class="n">82,77 €</td><td class="n">86,84 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−21%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="bby.html"><strong>BBY</strong></a><br><span class="mu">Best Buy</span></td>
+<td class="n">94,98 $</td><td class="n">94,74 $</td><td class="n">165,67 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−0%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="bc.html"><strong>BC</strong></a><br><span class="mu">Brunswick Corp</span></td>
+<td class="n">72,46 $</td><td class="n">55,70 $</td><td class="n">96,00 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−23%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="bdx.html"><strong>BDX</strong></a><br><span class="mu">Becton Dickinson</span></td>
+<td class="n">213,05 $</td><td class="n">171,25 $</td><td class="n">295,27 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−20%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="bei.html"><strong>BEI</strong></a><br><span class="mu">Beiersdorf</span></td>
+<td class="n">75,68 €</td><td class="n">124,49 €</td><td class="n">125,96 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+64%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="bf-b.html"><strong>BF.B</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Brown-Forman B</span></td>
+<td class="n">27,51 $</td><td class="n">25,18 $</td><td class="n">44,81 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−8%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="bidu.html"><strong>BIDU</strong></a><br><span class="mu">Baidu</span></td>
+<td class="n">60,90 $</td><td class="n">127,22 $</td><td class="n">202,69 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+34%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="biib.html"><strong>BIIB</strong></a><br><span class="mu">Biogen</span></td>
+<td class="n">303,62 $</td><td class="n">359,95 $</td><td class="n">619,60 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−23%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="bkng.html"><strong>BKNG</strong></a><br><span class="mu">Booking Holdings</span></td>
+<td class="n">151,58 $</td><td class="n">157,79 $</td><td class="n">274,03 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+4%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="bkr.html"><strong>BKR</strong></a><br><span class="mu">Baker Hughes</span></td>
+<td class="n">48,69 $</td><td class="n">18,56 $</td><td class="n">35,64 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−62%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="bldr.html"><strong>BLDR</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Builders FirstSource</span></td>
+<td class="n">46,75 $</td><td class="n">94,52 $</td><td class="n">157,78 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+102%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="blk.html"><strong>BLK</strong></a><br><span class="mu">BlackRock</span></td>
+<td class="n">1.141,53 $</td><td class="n">447,57 $</td><td class="n">738,98 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−61%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="bmw.html"><strong>BMW</strong></a><br><span class="mu">BMW</span></td>
+<td class="n">62,20 €</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="bmy.html"><strong>BMY</strong></a><br><span class="mu">Bristol-Myers Squibb</span></td>
+<td class="n">56,93 $</td><td class="n">130,51 $</td><td class="n">205,86 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+86%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="bn.html"><strong>BN</strong></a><br><span class="mu">Danone</span></td>
+<td class="n">66,58 €</td><td class="n">118,85 €</td><td class="n">120,39 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+11%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="bng.html"><strong>BNG</strong></a><br><span class="mu">Bunge Global</span></td>
+<td class="n">89,09 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="bp.html"><strong>BP</strong></a><br><span class="mu">BP</span></td>
+<td class="n">572,50 GBp</td><td class="n">929,31 GBp</td><td class="n">1.350,13 GBp</td>
+<td class="n" style="color:rgb(var(--c-su))">+62%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="br.html"><strong>BR</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Broadridge Financial</span></td>
+<td class="n">197,42 $</td><td class="n">130,18 $</td><td class="n">251,45 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−34%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="brby.html"><strong>BRBY</strong></a><br><span class="mu">Burberry</span></td>
+<td class="n">981,00 GBp</td><td class="n">1.728,21 GBp</td><td class="n">3.309,54 GBp</td>
+<td class="n" style="color:rgb(var(--c-su))">+76%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="bre.html"><strong>BRE</strong></a><br><span class="mu">Brembo</span></td>
+<td class="n">10,46 €</td><td class="n">13,32 €</td><td class="n">18,44 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+27%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="brk-b.html"><strong>BRK.B</strong></a><br><span class="mu">Berkshire Hath.</span></td>
+<td class="n">589,19 $</td><td class="n">377,70 $</td><td class="n">602,12 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−36%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="bsx.html"><strong>BSX</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Boston Scientific</span></td>
+<td class="n">47,04 $</td><td class="n">25,87 $</td><td class="n">49,68 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−45%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="bud.html"><strong>BUD</strong></a><br><span class="mu">Anheuser-Busch InBev</span></td>
+<td class="n">74,97 $</td><td class="n">83,54 $</td><td class="n">145,93 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−12%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="bzu.html"><strong>BZU</strong></a><br><span class="mu">Buzzi</span></td>
+<td class="n">44,64 €</td><td class="n">85,08 €</td><td class="n">108,61 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+61%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="c.html"><strong>C</strong></a><br><span class="mu">Citigroup</span></td>
+<td class="n">112,05 $</td><td class="n">175,13 $</td><td class="n">298,09 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−1%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="cap.html"><strong>CAP</strong></a><br><span class="mu">Capgemini</span></td>
+<td class="n">131,20 €</td><td class="n">252,01 €</td><td class="n">338,58 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+92%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="carr.html"><strong>CARR</strong></a><br><span class="mu">Carrier Global</span></td>
+<td class="n">50,64 $</td><td class="n">29,60 $</td><td class="n">49,69 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−42%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="cat.html"><strong>CAT</strong></a><br><span class="mu">Caterpillar</span></td>
+<td class="n">586,31 $</td><td class="n">181,06 $</td><td class="n">311,42 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−69%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="cb.html"><strong>CB</strong></a><br><span class="mu">Chubb</span></td>
+<td class="n">363,79 $</td><td class="n">763,64 $</td><td class="n">1.239,53 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+1%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="ccep.html"><strong>CCEP</strong></a><br><span class="mu">Coca-Cola Europacific</span></td>
+<td class="n">116,60 $</td><td class="n">98,61 $</td><td class="n">171,47 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−15%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="ccl.html"><strong>CCL</strong></a><br><span class="mu">Carnival</span></td>
+<td class="n">29,92 $</td><td class="n">10,86 $</td><td class="n">16,57 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−64%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="cdns.html"><strong>CDNS</strong></a><br><span class="mu">Cadence Design</span></td>
+<td class="n">278,42 $</td><td class="n">73,66 $</td><td class="n">121,06 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−74%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="ce.html"><strong>CE</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Celanese</span></td>
+<td class="n">44,97 $</td><td class="n">146,54 $</td><td class="n">252,03 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+226%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="ceg.html"><strong>CEG</strong></a><br><span class="mu">Constellation Energy</span></td>
+<td class="n">275,06 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="cf.html"><strong>CF</strong></a><br><span class="mu">CF Industries</span></td>
+<td class="n">111,56 $</td><td class="n">233,56 $</td><td class="n">349,75 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+8%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="cfr.html"><strong>CFR</strong></a><br><span class="mu">Richemont</span></td>
+<td class="n">166,90 CHF</td><td class="n">178,03 CHF</td><td class="n">160,85 CHF</td>
+<td class="n" style="color:rgb(var(--c-giu))">−2%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="chd.html"><strong>CHD</strong></a><br><span class="mu">Church &amp; Dwight</span></td>
+<td class="n">108,43 $</td><td class="n">87,76 $</td><td class="n">137,72 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−19%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="chtr.html"><strong>CHTR</strong></a><br><span class="mu">Charter Comm.</span></td>
+<td class="n">185,51 $</td><td class="n">524,52 $</td><td class="n">949,53 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+183%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="ci.html"><strong>CI</strong></a><br><span class="mu">Cigna</span></td>
+<td class="n">265,45 $</td><td class="n">1.084,99 $</td><td class="n">1.761,64 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+87%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="cl.html"><strong>CL</strong></a><br><span class="mu">Colgate-Palmolive</span></td>
+<td class="n">95,72 $</td><td class="n">82,14 $</td><td class="n">127,61 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−14%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="clnx.html"><strong>CLNX</strong></a><br><span class="mu">Cellnex</span></td>
+<td class="n">26,96 €</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="clx.html"><strong>CLX</strong></a><br><span class="mu">Clorox</span></td>
+<td class="n">103,88 $</td><td class="n">106,98 $</td><td class="n">187,87 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+3%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="cmcsa.html"><strong>CMCSA</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Comcast</span></td>
+<td class="n">27,53 $</td><td class="n">82,54 $</td><td class="n">148,57 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+101%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="cme.html"><strong>CME</strong></a><br><span class="mu">CME Group</span></td>
+<td class="n">321,86 $</td><td class="n">185,12 $</td><td class="n">300,95 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−42%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="cmg.html"><strong>CMG</strong></a><br><span class="mu">Chipotle</span></td>
+<td class="n">36,84 $</td><td class="n">11,66 $</td><td class="n">21,72 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−68%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="cmi.html"><strong>CMI</strong></a><br><span class="mu">Cummins</span></td>
+<td class="n">453,15 $</td><td class="n">268,85 $</td><td class="n">475,75 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−41%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="cnc.html"><strong>CNC</strong></a><br><span class="mu">Centene</span></td>
+<td class="n">64,35 $</td><td class="n">162,25 $</td><td class="n">288,36 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+70%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="cni.html"><strong>CNI</strong></a><br><span class="mu">Canadian National Railway</span></td>
+<td class="n">124,51 $</td><td class="n">71,74 $</td><td class="n">130,07 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−42%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="cop.html"><strong>COP</strong></a><br><span class="mu">ConocoPhillips</span></td>
+<td class="n">137,63 $</td><td class="n">123,20 $</td><td class="n">213,63 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−10%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="cost.html"><strong>COST</strong></a><br><span class="mu">Costco Wholesale</span></td>
+<td class="n">1.053,08 $</td><td class="n">341,61 $</td><td class="n">614,30 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−68%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="cp.html"><strong>CP</strong></a><br><span class="mu">Canadian Pacific Kansas City</span></td>
+<td class="n">93,75 $</td><td class="n">31,88 $</td><td class="n">58,63 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−66%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="cpr.html"><strong>CPR</strong></a><br><span class="mu">Campari</span></td>
+<td class="n">6,86 €</td><td class="n">7,78 €</td><td class="n">8,70 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+13%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="cprt.html"><strong>CPRT</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Copart</span></td>
+<td class="n">33,96 $</td><td class="n">18,70 $</td><td class="n">33,14 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−45%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="crm.html"><strong>CRM</strong></a><br><span class="mu">Salesforce</span></td>
+<td class="n">156,03 $</td><td class="n">116,28 $</td><td class="n">188,91 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−25%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="crox.html"><strong>CROX</strong></a><br><span class="mu">Crocs</span></td>
+<td class="n">142,08 $</td><td class="n">146,56 $</td><td class="n">248,70 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+3%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="crwd.html"><strong>CRWD</strong></a><br><span class="mu">CrowdStrike</span></td>
+<td class="n">259,28 $</td><td class="n">20,18 $</td><td class="n">29,01 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−92%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="csco.html"><strong>CSCO</strong></a><br><span class="mu">Cisco</span></td>
+<td class="n">132,20 $</td><td class="n">64,57 $</td><td class="n">121,14 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−51%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="csx.html"><strong>CSX</strong></a><br><span class="mu">CSX</span></td>
+<td class="n">49,82 $</td><td class="n">26,51 $</td><td class="n">51,16 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−47%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="ctas.html"><strong>CTAS</strong></a><br><span class="mu">Cintas</span></td>
+<td class="n">229,50 $</td><td class="n">67,15 $</td><td class="n">126,04 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−71%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="ctva.html"><strong>CTVA</strong></a><br><span class="mu">Corteva</span></td>
+<td class="n">7,75 $</td><td class="n">36,42 $</td><td class="n">66,57 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+100%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="cvna.html"><strong>CVNA</strong></a><br><span class="mu">Carvana</span></td>
+<td class="n">79,92 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="cvs.html"><strong>CVS</strong></a><br><span class="mu">CVS Health</span></td>
+<td class="n">79,99 $</td><td class="n">205,72 $</td><td class="n">361,17 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+37%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="cvx.html"><strong>CVX</strong></a><br><span class="mu">Chevron</span></td>
+<td class="n">213,21 $</td><td class="n">166,80 $</td><td class="n">279,88 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−22%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="d.html"><strong>D</strong></a><br><span class="mu">Dominion Energy</span></td>
+<td class="n">67,18 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="dal.html"><strong>DAL</strong></a><br><span class="mu">Delta Air Lines</span></td>
+<td class="n">83,58 $</td><td class="n">46,84 $</td><td class="n">80,25 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−44%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="dan.html"><strong>DAN</strong></a><br><span class="mu">Danieli</span></td>
+<td class="n">59,80 €</td><td class="n">97,81 €</td><td class="n">114,45 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+10%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="dash.html"><strong>DASH</strong></a><br><span class="mu">DoorDash</span></td>
+<td class="n">175,22 $</td><td class="n">39,88 $</td><td class="n">57,26 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−77%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="dd.html"><strong>DD</strong></a><br><span class="mu">DuPont</span></td>
+<td class="n">153,48 $</td><td class="n">51,96 $</td><td class="n">92,52 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−66%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="ddog.html"><strong>DDOG</strong></a><br><span class="mu">Datadog</span></td>
+<td class="n">194,53 $</td><td class="n">37,83 $</td><td class="n">52,23 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−81%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="de.html"><strong>DE</strong></a><br><span class="mu">Deere &amp; Company</span></td>
+<td class="n">639,28 $</td><td class="n">142,27 $</td><td class="n">267,86 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−78%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="deck.html"><strong>DECK</strong></a><br><span class="mu">Deckers Outdoor</span></td>
+<td class="n">74,92 $</td><td class="n">89,64 $</td><td class="n">155,71 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+20%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="dell.html"><strong>DELL</strong></a><br><span class="mu">Dell Technologies</span></td>
+<td class="n">357,63 $</td><td class="n">127,21 $</td><td class="n">192,24 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−79%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="dg.html"><strong>DG</strong></a><br><span class="mu">Dollar General</span></td>
+<td class="n">144,42 $</td><td class="n">180,89 $</td><td class="n">294,22 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+25%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="dge.html"><strong>DGE</strong></a><br><span class="mu">Diageo</span></td>
+<td class="n">1.898,50 GBp</td><td class="n">2.057,44 GBp</td><td class="n">3.355,15 GBp</td>
+<td class="n" style="color:rgb(var(--c-su))">+8%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="dhl.html"><strong>DHL</strong></a><br><span class="mu">DHL Group</span></td>
+<td class="n">58,74 €</td><td class="n">105,25 €</td><td class="n">139,96 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+79%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="dhr.html"><strong>DHR</strong></a><br><span class="mu">Danaher</span></td>
+<td class="n">239,10 $</td><td class="n">107,48 $</td><td class="n">195,81 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−55%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="dia.html"><strong>DIA</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">DiaSorin</span></td>
+<td class="n">79,74 €</td><td class="n">120,90 €</td><td class="n">161,58 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+52%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="dis.html"><strong>DIS</strong></a><br><span class="mu">Walt Disney</span></td>
+<td class="n">135,30 $</td><td class="n">62,66 $</td><td class="n">112,23 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−54%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="dlg.html"><strong>DLG</strong></a><br><span class="mu">De'Longhi</span></td>
+<td class="n">48,58 €</td><td class="n">63,15 €</td><td class="n">85,68 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+12%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="dltr.html"><strong>DLTR</strong></a><br><span class="mu">Dollar Tree</span></td>
+<td class="n">153,58 $</td><td class="n">65,94 $</td><td class="n">123,42 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−57%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="docu.html"><strong>DOCU</strong></a><br><span class="mu">DocuSign</span></td>
+<td class="n">80,26 $</td><td class="n">32,61 $</td><td class="n">48,45 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−59%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="dow.html"><strong>DOW</strong></a><br><span class="mu">Dow Inc.</span></td>
+<td class="n">26,64 $</td><td class="n">67,45 $</td><td class="n">129,96 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+17%</td><td style="color:rgb(var(--c-giallo));font-weight:700;font-size:.85em">Equa per un'azienda in declino</td></tr>
+<tr><td><a href="dpz.html"><strong>DPZ</strong></a><br><span class="mu">Domino's Pizza</span></td>
+<td class="n">380,40 $</td><td class="n">265,58 $</td><td class="n">502,50 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−30%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="dri.html"><strong>DRI</strong></a><br><span class="mu">Darden Restaurants</span></td>
+<td class="n">245,98 $</td><td class="n">166,89 $</td><td class="n">305,68 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−32%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="dsy.html"><strong>DSY</strong></a><br><span class="mu">Dassault Systèmes</span></td>
+<td class="n">23,71 €</td><td class="n">25,12 €</td><td class="n">34,27 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+6%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="dte.html"><strong>DTE</strong></a><br><span class="mu">Deutsche Telekom</span></td>
+<td class="n">29,25 €</td><td class="n">124,14 €</td><td class="n">125,75 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+12%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="duk.html"><strong>DUK</strong></a><br><span class="mu">Duke Energy</span></td>
+<td class="n">129,10 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="dvn.html"><strong>DVN</strong></a><br><span class="mu">Devon Energy</span></td>
+<td class="n">43,41 $</td><td class="n">25,21 $</td><td class="n">46,65 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−42%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="dxcm.html"><strong>DXCM</strong></a><br><span class="mu">DexCom</span></td>
+<td class="n">81,76 $</td><td class="n">17,32 $</td><td class="n">29,25 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−79%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="ebay.html"><strong>EBAY</strong></a><br><span class="mu">eBay</span></td>
+<td class="n">97,47 $</td><td class="n">75,07 $</td><td class="n">138,39 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−23%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="ecl.html"><strong>ECL</strong></a><br><span class="mu">Ecolab</span></td>
+<td class="n">306,30 $</td><td class="n">94,66 $</td><td class="n">173,51 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−69%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="el.html"><strong>EL</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">EssilorLuxottica</span></td>
+<td class="n">157,65 €</td><td class="n">215,32 €</td><td class="n">270,29 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+37%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="elv.html"><strong>ELV</strong></a><br><span class="mu">Elevance Health</span></td>
+<td class="n">390,14 $</td><td class="n">642,82 $</td><td class="n">1.095,93 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+65%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="emr.html"><strong>EMR</strong></a><br><span class="mu">Emerson Electric</span></td>
+<td class="n">164,77 $</td><td class="n">69,25 $</td><td class="n">119,94 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−58%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="enav.html"><strong>ENAV</strong></a><br><span class="mu">Enav</span></td>
+<td class="n">6,02 €</td><td class="n">7,72 €</td><td class="n">8,71 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−21%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="enel.html"><strong>ENEL</strong></a><br><span class="mu">Enel S.p.A.</span></td>
+<td class="n">10,05 €</td><td class="n">8,44 €</td><td class="n">9,00 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−40%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="engi.html"><strong>ENGI</strong></a><br><span class="mu">Engie</span></td>
+<td class="n">26,71 €</td><td class="n">28,83 €</td><td class="n">29,20 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−53%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="eni.html"><strong>ENI</strong></a><br><span class="mu">Eni S.p.A.</span></td>
+<td class="n">24,88 €</td><td class="n">47,76 €</td><td class="n">48,38 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+83%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="enr.html"><strong>ENR</strong></a><br><span class="mu">Siemens Energy</span></td>
+<td class="n">139,40 €</td><td class="n">33,73 €</td><td class="n">40,07 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−76%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="eoan.html"><strong>EOAN</strong></a><br><span class="mu">E.ON</span></td>
+<td class="n">19,34 €</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="eog.html"><strong>EOG</strong></a><br><span class="mu">EOG Resources</span></td>
+<td class="n">148,39 $</td><td class="n">114,87 $</td><td class="n">204,69 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−23%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="erg.html"><strong>ERG</strong></a><br><span class="mu">ERG S.p.A.</span></td>
+<td class="n">24,14 €</td><td class="n">44,87 €</td><td class="n">47,19 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+41%</td><td style="color:rgb(var(--c-giallo));font-weight:700;font-size:.85em">Equa per un'azienda in declino</td></tr>
+<tr><td><a href="etn.html"><strong>ETN</strong></a><br><span class="mu">Eaton</span></td>
+<td class="n">336,07 $</td><td class="n">114,26 $</td><td class="n">197,96 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−66%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="ew.html"><strong>EW</strong></a><br><span class="mu">Edwards Lifesciences</span></td>
+<td class="n">105,39 $</td><td class="n">36,01 $</td><td class="n">60,61 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−66%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="exc.html"><strong>EXC</strong></a><br><span class="mu">Exelon</span></td>
+<td class="n">44,16 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="expe.html"><strong>EXPE</strong></a><br><span class="mu">Expedia</span></td>
+<td class="n">233,35 $</td><td class="n">215,13 $</td><td class="n">348,41 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−8%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="expn.html"><strong>EXPN</strong></a><br><span class="mu">Experian</span></td>
+<td class="n">3.248,00 GBp</td><td class="n">2.654,89 GBp</td><td class="n">4.938,15 GBp</td>
+<td class="n" style="color:rgb(var(--c-giu))">−18%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="f.html"><strong>F</strong></a><br><span class="mu">Ford</span></td>
+<td class="n">12,55 $</td><td class="n">39,46 $</td><td class="n">66,40 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+19%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="fast.html"><strong>FAST</strong></a><br><span class="mu">Fastenal</span></td>
+<td class="n">52,52 $</td><td class="n">12,82 $</td><td class="n">24,55 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−76%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="fct.html"><strong>FCT</strong></a><br><span class="mu">Fincantieri</span></td>
+<td class="n">14,54 €</td><td class="n">30,69 €</td><td class="n">33,51 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+88%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="fcx.html"><strong>FCX</strong></a><br><span class="mu">Freeport-McMoRan</span></td>
+<td class="n">51,47 $</td><td class="n">15,93 $</td><td class="n">25,35 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−69%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="fdx.html"><strong>FDX</strong></a><br><span class="mu">FedEx</span></td>
+<td class="n">315,96 $</td><td class="n">183,56 $</td><td class="n">334,71 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−42%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="fico.html"><strong>FICO</strong></a><br><span class="mu">Fair Isaac (FICO)</span></td>
+<td class="n">640,40 $</td><td class="n">465,65 $</td><td class="n">801,13 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−27%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="fmc.html"><strong>FMC</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">FMC Corporation</span></td>
+<td class="n">3,34 $</td><td class="n">34,48 $</td><td class="n">63,05 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+932%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="ftnt.html"><strong>FTNT</strong></a><br><span class="mu">Fortinet</span></td>
+<td class="n">202,79 $</td><td class="n">43,96 $</td><td class="n">68,86 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−78%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="fun.html"><strong>FUN</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Six Flags Entertain.</span></td>
+<td class="n">9,57 $</td><td class="n">35,46 $</td><td class="n">63,72 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+253%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="g.html"><strong>G</strong></a><br><span class="mu">Assic. Generali</span></td>
+<td class="n">46,19 €</td><td class="n">245,64 €</td><td class="n">274,19 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−62%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="gd.html"><strong>GD</strong></a><br><span class="mu">General Dynamics</span></td>
+<td class="n">380,61 $</td><td class="n">258,70 $</td><td class="n">468,87 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−32%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="ge.html"><strong>GE</strong></a><br><span class="mu">GE Aerospace</span></td>
+<td class="n">359,23 $</td><td class="n">17,17 $</td><td class="n">29,92 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−95%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="gehc.html"><strong>GEHC</strong></a><br><span class="mu">GE HealthCare</span></td>
+<td class="n">80,40 $</td><td class="n">51,74 $</td><td class="n">91,13 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−36%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="gev.html"><strong>GEV</strong></a><br><span class="mu">GE Vernova</span></td>
+<td class="n">816,09 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Dati insufficienti</td></tr>
+<tr><td><a href="gfs.html"><strong>GFS</strong></a><br><span class="mu">GlobalFoundries</span></td>
+<td class="n">39,03 $</td><td class="n">17,01 $</td><td class="n">25,28 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−56%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="gild.html"><strong>GILD</strong></a><br><span class="mu">Gilead Sciences</span></td>
+<td class="n">165,60 $</td><td class="n">155,17 $</td><td class="n">261,63 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−53%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="gis.html"><strong>GIS</strong></a><br><span class="mu">General Mills</span></td>
+<td class="n">31,36 $</td><td class="n">97,97 $</td><td class="n">131,50 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+150%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="givn.html"><strong>GIVN</strong></a><br><span class="mu">Givaudan</span></td>
+<td class="n">4.247,00 CHF</td><td class="n">3.367,62 CHF</td><td class="n">3.354,49 CHF</td>
+<td class="n" style="color:rgb(var(--c-giu))">−21%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="glen.html"><strong>GLEN</strong></a><br><span class="mu">Glencore</span></td>
+<td class="n">484,05 GBp</td><td class="n">598,72 GBp</td><td class="n">1.106,38 GBp</td>
+<td class="n" style="color:rgb(var(--c-su))">+24%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="gm.html"><strong>GM</strong></a><br><span class="mu">General Motors</span></td>
+<td class="n">91,67 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="goog.html"><strong>GOOG</strong></a><br><span class="mu">Alphabet</span></td>
+<td class="n">285,76 $</td><td class="n">107,55 $</td><td class="n">176,13 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−62%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="gs.html"><strong>GS</strong></a><br><span class="mu">Goldman Sachs</span></td>
+<td class="n">817,37 $</td><td class="n">1.024,31 $</td><td class="n">1.723,11 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+17%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="gsk.html"><strong>GSK</strong></a><br><span class="mu">GSK</span></td>
+<td class="n">1.923,00 GBp</td><td class="n">3.242,30 GBp</td><td class="n">4.536,24 GBp</td>
+<td class="n" style="color:rgb(var(--c-giu))">−9%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="gww.html"><strong>GWW</strong></a><br><span class="mu">W.W. Grainger</span></td>
+<td class="n">1.423,18 $</td><td class="n">440,70 $</td><td class="n">834,86 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−69%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="gxi.html"><strong>GXI</strong></a><br><span class="mu">Gerresheimer AG</span></td>
+<td class="n">38,52 €</td><td class="n">18,72 €</td><td class="n">25,81 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−51%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="hal.html"><strong>HAL</strong></a><br><span class="mu">Halliburton</span></td>
+<td class="n">31,17 $</td><td class="n">27,73 $</td><td class="n">52,46 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−11%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="hca.html"><strong>HCA</strong></a><br><span class="mu">HCA Healthcare</span></td>
+<td class="n">513,82 $</td><td class="n">373,98 $</td><td class="n">718,19 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−27%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="hd.html"><strong>HD</strong></a><br><span class="mu">Home Depot</span></td>
+<td class="n">331,55 $</td><td class="n">257,85 $</td><td class="n">484,29 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−22%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="hei.html"><strong>HEI</strong></a><br><span class="mu">Heico</span></td>
+<td class="n">347,12 $</td><td class="n">112,81 $</td><td class="n">214,63 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−68%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="heia.html"><strong>HEIA</strong></a><br><span class="mu">Heineken</span></td>
+<td class="n">81,98 €</td><td class="n">160,67 €</td><td class="n">162,75 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+44%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="hen3.html"><strong>HEN3</strong></a><br><span class="mu">Henkel</span></td>
+<td class="n">86,56 €</td><td class="n">155,87 €</td><td class="n">157,89 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+1%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="her.html"><strong>HER</strong></a><br><span class="mu">Hera</span></td>
+<td class="n">3,80 €</td><td class="n">20,28 €</td><td class="n">22,99 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+24%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="hon.html"><strong>HON</strong></a><br><span class="mu">Honeywell</span></td>
+<td class="n">234,90 $</td><td class="n">253,23 $</td><td class="n">490,68 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+3%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="hpq.html"><strong>HPQ</strong></a><br><span class="mu">HP Inc.</span></td>
+<td class="n">32,70 $</td><td class="n">50,97 $</td><td class="n">87,77 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+8%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="hsy.html"><strong>HSY</strong></a><br><span class="mu">Hershey</span></td>
+<td class="n">180,25 $</td><td class="n">191,85 $</td><td class="n">275,76 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+6%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="hubs.html"><strong>HUBS</strong></a><br><span class="mu">HubSpot</span></td>
+<td class="n">159,87 $</td><td class="n">112,56 $</td><td class="n">165,77 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−30%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="hum.html"><strong>HUM</strong></a><br><span class="mu">Humana</span></td>
+<td class="n">439,91 $</td><td class="n">515,35 $</td><td class="n">897,92 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+17%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="hwm.html"><strong>HWM</strong></a><br><span class="mu">Howmet Aerospace</span></td>
+<td class="n">249,42 $</td><td class="n">4,10 $</td><td class="n">7,18 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−98%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="ibe.html"><strong>IBE</strong></a><br><span class="mu">Iberdrola</span></td>
+<td class="n">23,86 €</td><td class="n">7,90 €</td><td class="n">8,00 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−67%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="ibm.html"><strong>IBM</strong></a><br><span class="mu">IBM</span></td>
+<td class="n">281,79 $</td><td class="n">192,33 $</td><td class="n">371,80 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−42%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="ice.html"><strong>ICE</strong></a><br><span class="mu">Intercontinental Exchange</span></td>
+<td class="n">182,04 $</td><td class="n">122,17 $</td><td class="n">236,09 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−33%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="idxx.html"><strong>IDXX</strong></a><br><span class="mu">IDEXX Laboratories</span></td>
+<td class="n">730,10 $</td><td class="n">132,01 $</td><td class="n">228,81 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−82%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="ifx.html"><strong>IFX</strong></a><br><span class="mu">Infineon</span></td>
+<td class="n">49,09 €</td><td class="n">20,19 €</td><td class="n">25,74 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−59%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="ig.html"><strong>IG</strong></a><br><span class="mu">Italgas</span></td>
+<td class="n">9,24 €</td><td class="n">42,71 €</td><td class="n">43,43 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−1%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="ilmn.html"><strong>ILMN</strong></a><br><span class="mu">Illumina</span></td>
+<td class="n">234,18 $</td><td class="n">69,56 $</td><td class="n">114,01 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−70%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="intc.html"><strong>INTC</strong></a><br><span class="mu">Intel</span></td>
+<td class="n">58,44 $</td><td class="n">19,30 $</td><td class="n">29,37 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−67%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="intu.html"><strong>INTU</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Intuit</span></td>
+<td class="n">279,92 $</td><td class="n">340,50 $</td><td class="n">586,07 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+22%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="inw.html"><strong>INW</strong></a><br><span class="mu">Inwit</span></td>
+<td class="n">7,92 €</td><td class="n">10,36 €</td><td class="n">11,52 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+31%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="ip.html"><strong>IP</strong></a><br><span class="mu">International Paper</span></td>
+<td class="n">30,55 $</td><td class="n">39,98 $</td><td class="n">73,99 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+25%</td><td style="color:rgb(var(--c-giallo));font-weight:700;font-size:.85em">Equa per un'azienda in declino</td></tr>
+<tr><td><a href="iqv.html"><strong>IQV</strong></a><br><span class="mu">IQVIA</span></td>
+<td class="n">275,40 $</td><td class="n">140,17 $</td><td class="n">241,78 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−49%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="ire.html"><strong>IRE</strong></a><br><span class="mu">Iren</span></td>
+<td class="n">2,34 €</td><td class="n">3,39 €</td><td class="n">4,06 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−3%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="isp.html"><strong>ISP</strong></a><br><span class="mu">Intesa Sanpaolo</span></td>
+<td class="n">5,81 €</td><td class="n">19,94 €</td><td class="n">26,11 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−41%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="isrg.html"><strong>ISRG</strong></a><br><span class="mu">Intuitive Surgical</span></td>
+<td class="n">436,40 $</td><td class="n">108,32 $</td><td class="n">172,58 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−75%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="itw.html"><strong>ITW</strong></a><br><span class="mu">Illinois Tool Works</span></td>
+<td class="n">282,54 $</td><td class="n">147,40 $</td><td class="n">279,79 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−48%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="itx.html"><strong>ITX</strong></a><br><span class="mu">Inditex</span></td>
+<td class="n">59,84 €</td><td class="n">56,47 €</td><td class="n">70,97 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−6%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="ivg.html"><strong>IVG</strong></a><br><span class="mu">Iveco Group</span></td>
+<td class="n">14,44 €</td><td class="n">47,42 €</td><td class="n">66,09 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+228%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="jci.html"><strong>JCI</strong></a><br><span class="mu">Johnson Controls</span></td>
+<td class="n">142,03 $</td><td class="n">44,22 $</td><td class="n">78,18 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−69%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="jd.html"><strong>JD</strong></a><br><span class="mu">JD.com</span></td>
+<td class="n">27,42 $</td><td class="n">76,66 $</td><td class="n">138,71 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+180%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="jnj.html"><strong>JNJ</strong></a><br><span class="mu">Johnson &amp; Johnson</span></td>
+<td class="n">259,13 $</td><td class="n">181,41 $</td><td class="n">273,19 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−30%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="jpm.html"><strong>JPM</strong></a><br><span class="mu">JPMorgan Chase</span></td>
+<td class="n">311,42 $</td><td class="n">550,60 $</td><td class="n">976,15 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+23%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="kdp.html"><strong>KDP</strong></a><br><span class="mu">Keurig Dr Pepper</span></td>
+<td class="n">33,35 $</td><td class="n">42,95 $</td><td class="n">68,07 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+29%</td><td style="color:rgb(var(--c-giallo));font-weight:700;font-size:.85em">Equa per un'azienda in declino</td></tr>
+<tr><td><a href="ker.html"><strong>KER</strong></a><br><span class="mu">Kering</span></td>
+<td class="n">151,02 €</td><td class="n">338,70 €</td><td class="n">460,85 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+124%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="klac.html"><strong>KLAC</strong></a><br><span class="mu">KLA</span></td>
+<td class="n">141,76 $</td><td class="n">33,68 $</td><td class="n">51,57 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−76%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="kmi.html"><strong>KMI</strong></a><br><span class="mu">Kinder Morgan</span></td>
+<td class="n">33,76 $</td><td class="n">27,64 $</td><td class="n">48,85 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−18%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="ko.html"><strong>KO</strong></a><br><span class="mu">Coca-Cola</span></td>
+<td class="n">94,86 $</td><td class="n">44,39 $</td><td class="n">70,31 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−53%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="l.html"><strong>L</strong></a><br><span class="mu">Loews Corp</span></td>
+<td class="n">106,27 $</td><td class="n">216,95 $</td><td class="n">376,04 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+19%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="ldo.html"><strong>LDO</strong></a><br><span class="mu">Leonardo S.p.A.</span></td>
+<td class="n">62,63 €</td><td class="n">23,06 €</td><td class="n">25,30 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−63%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="lhx.html"><strong>LHX</strong></a><br><span class="mu">L3Harris</span></td>
+<td class="n">273,31 $</td><td class="n">211,86 $</td><td class="n">395,64 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−22%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="lin.html"><strong>LIN</strong></a><br><span class="mu">Linde</span></td>
+<td class="n">510,27 $</td><td class="n">190,60 $</td><td class="n">345,11 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−63%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="lly.html"><strong>LLY</strong></a><br><span class="mu">Eli Lilly</span></td>
+<td class="n">1.346,24 $</td><td class="n">236,92 $</td><td class="n">421,88 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−82%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="lmt.html"><strong>LMT</strong></a><br><span class="mu">Lockheed Martin</span></td>
+<td class="n">623,61 $</td><td class="n">548,05 $</td><td class="n">898,57 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−12%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="lonn.html"><strong>LONN</strong></a><br><span class="mu">Lonza</span></td>
+<td class="n">717,60 CHF</td><td class="n">54,03 CHF</td><td class="n">48,71 CHF</td>
+<td class="n" style="color:rgb(var(--c-giu))">−92%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="low.html"><strong>LOW</strong></a><br><span class="mu">Lowe's</span></td>
+<td class="n">219,73 $</td><td class="n">170,60 $</td><td class="n">318,43 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−22%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="lr.html"><strong>LR</strong></a><br><span class="mu">Legrand</span></td>
+<td class="n">138,75 €</td><td class="n">110,05 €</td><td class="n">151,88 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−21%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="lrcx.html"><strong>LRCX</strong></a><br><span class="mu">Lam Research</span></td>
+<td class="n">185,93 $</td><td class="n">46,75 $</td><td class="n">68,05 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−75%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="lulu.html"><strong>LULU</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Lululemon</span></td>
+<td class="n">99,08 $</td><td class="n">168,56 $</td><td class="n">292,44 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+70%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="lvs.html"><strong>LVS</strong></a><br><span class="mu">Las Vegas Sands</span></td>
+<td class="n">36,73 $</td><td class="n">42,92 $</td><td class="n">82,00 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+17%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="lyft.html"><strong>LYFT</strong></a><br><span class="mu">Lyft</span></td>
+<td class="n">15,99 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="lyv.html"><strong>LYV</strong></a><br><span class="mu">Live Nation</span></td>
+<td class="n">195,33 $</td><td class="n">69,40 $</td><td class="n">123,45 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−64%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="ma.html"><strong>MA</strong></a><br><span class="mu">Mastercard</span></td>
+<td class="n">682,01 $</td><td class="n">256,60 $</td><td class="n">481,69 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−62%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="mar.html"><strong>MAR</strong></a><br><span class="mu">Marriott</span></td>
+<td class="n">406,12 $</td><td class="n">146,79 $</td><td class="n">271,25 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−64%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="marr.html"><strong>MARR</strong></a><br><span class="mu">Marr</span></td>
+<td class="n">5,54 €</td><td class="n">20,43 €</td><td class="n">25,48 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+148%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="mbg.html"><strong>MBG</strong></a><br><span class="mu">Mercedes-Benz</span></td>
+<td class="n">39,70 €</td><td class="n">249,05 €</td><td class="n">321,06 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+527%</td><td style="color:rgb(var(--c-giallo));font-weight:700;font-size:.85em">Equa per un'azienda in declino</td></tr>
+<tr><td><a href="mc.html"><strong>MC</strong></a><br><span class="mu">LVMH</span></td>
+<td class="n">374,50 €</td><td class="n">584,98 €</td><td class="n">807,24 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+56%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="mcd.html"><strong>MCD</strong></a><br><span class="mu">McDonald's</span></td>
+<td class="n">287,81 $</td><td class="n">180,44 $</td><td class="n">299,79 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−37%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="mchp.html"><strong>MCHP</strong></a><br><span class="mu">Microchip Technology</span></td>
+<td class="n">68,04 $</td><td class="n">14,18 $</td><td class="n">21,88 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−79%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="mck.html"><strong>MCK</strong></a><br><span class="mu">McKesson</span></td>
+<td class="n">1.098,50 $</td><td class="n">1.106,91 $</td><td class="n">1.725,66 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−49%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="mco.html"><strong>MCO</strong></a><br><span class="mu">Moody's Corp</span></td>
+<td class="n">486,10 $</td><td class="n">187,18 $</td><td class="n">319,63 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−61%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="mdb.html"><strong>MDB</strong></a><br><span class="mu">MongoDB</span></td>
+<td class="n">282,14 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="mdlz.html"><strong>MDLZ</strong></a><br><span class="mu">Mondelez</span></td>
+<td class="n">64,32 $</td><td class="n">56,59 $</td><td class="n">88,19 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−12%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="mdt.html"><strong>MDT</strong></a><br><span class="mu">Medtronic</span></td>
+<td class="n">93,56 $</td><td class="n">84,29 $</td><td class="n">142,24 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−10%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="meli.html"><strong>MELI</strong></a><br><span class="mu">MercadoLibre</span></td>
+<td class="n">1.515,59 $</td><td class="n">1.396,69 $</td><td class="n">2.220,57 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−8%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="meta.html"><strong>META</strong></a><br><span class="mu">Meta Platforms</span></td>
+<td class="n">729,11 $</td><td class="n">316,17 $</td><td class="n">516,13 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−57%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="ml.html"><strong>ML</strong></a><br><span class="mu">Michelin</span></td>
+<td class="n">32,97 €</td><td class="n">59,80 €</td><td class="n">70,28 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+18%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="mmm.html"><strong>MMM</strong></a><br><span class="mu">3M</span></td>
+<td class="n">189,33 $</td><td class="n">107,19 $</td><td class="n">197,37 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−43%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="mnst.html"><strong>MNST</strong></a><br><span class="mu">Monster Beverage</span></td>
+<td class="n">44,35 $</td><td class="n">19,96 $</td><td class="n">32,90 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−55%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="mo.html"><strong>MO</strong></a><br><span class="mu">Altria Group</span></td>
+<td class="n">77,56 $</td><td class="n">93,41 $</td><td class="n">141,05 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−3%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="monc.html"><strong>MONC</strong></a><br><span class="mu">Moncler</span></td>
+<td class="n">36,03 €</td><td class="n">59,24 €</td><td class="n">80,36 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+64%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="mos.html"><strong>MOS</strong></a><br><span class="mu">Mosaic</span></td>
+<td class="n">22,34 $</td><td class="n">26,38 $</td><td class="n">48,93 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+18%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="mpc.html"><strong>MPC</strong></a><br><span class="mu">Marathon Petroleum</span></td>
+<td class="n">365,38 $</td><td class="n">295,20 $</td><td class="n">541,01 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−24%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="mrk.html"><strong>MRK</strong></a><br><span class="mu">Merck &amp; Co</span></td>
+<td class="n">138,22 $</td><td class="n">104,10 $</td><td class="n">163,32 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−25%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="mrna.html"><strong>MRNA</strong></a><br><span class="mu">Moderna</span></td>
+<td class="n">234,82 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="mrvl.html"><strong>MRVL</strong></a><br><span class="mu">Marvell Technology</span></td>
+<td class="n">161,91 $</td><td class="n">17,60 $</td><td class="n">25,70 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−89%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="msci.html"><strong>MSCI</strong></a><br><span class="mu">MSCI</span></td>
+<td class="n">652,29 $</td><td class="n">266,95 $</td><td class="n">462,44 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−59%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="msft.html"><strong>MSFT</strong></a><br><span class="mu">Microsoft</span></td>
+<td class="n">463,73 $</td><td class="n">188,87 $</td><td class="n">329,83 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−59%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="mtd.html"><strong>MTD</strong></a><br><span class="mu">Mettler-Toledo</span></td>
+<td class="n">1.686,86 $</td><td class="n">551,80 $</td><td class="n">964,02 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−67%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="mtx.html"><strong>MTX</strong></a><br><span class="mu">MTU Aero Engines</span></td>
+<td class="n">329,60 €</td><td class="n">253,20 €</td><td class="n">314,55 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−23%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="mu.html"><strong>MU</strong></a><br><span class="mu">Micron Technology</span></td>
+<td class="n">746,26 $</td><td class="n">174,01 $</td><td class="n">231,21 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−77%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="nclh.html"><strong>NCLH</strong></a><br><span class="mu">Norwegian Cruise Line</span></td>
+<td class="n">17,90 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="ndaq.html"><strong>NDAQ</strong></a><br><span class="mu">Nasdaq Inc.</span></td>
+<td class="n">114,51 $</td><td class="n">45,50 $</td><td class="n">84,94 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−60%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="nee.html"><strong>NEE</strong></a><br><span class="mu">NextEra Energy</span></td>
+<td class="n">84,14 $</td><td class="n">16,00 $</td><td class="n">28,20 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−81%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="nem.html"><strong>NEM</strong></a><br><span class="mu">Newmont</span></td>
+<td class="n">107,98 $</td><td class="n">56,46 $</td><td class="n">105,50 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−48%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="nesn.html"><strong>NESN</strong></a><br><span class="mu">Nestlé</span></td>
+<td class="n">86,67 CHF</td><td class="n">119,30 CHF</td><td class="n">118,83 CHF</td>
+<td class="n" style="color:rgb(var(--c-su))">+24%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="net.html"><strong>NET</strong></a><br><span class="mu">Cloudflare</span></td>
+<td class="n">393,82 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="nexi.html"><strong>NEXI</strong></a><br><span class="mu">Nexi</span></td>
+<td class="n">4,51 €</td><td class="n">13,06 €</td><td class="n">17,22 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+53%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="nflx.html"><strong>NFLX</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Netflix</span></td>
+<td class="n">64,60 $</td><td class="n">3,20 $</td><td class="n">5,25 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−95%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="ng.html"><strong>NG</strong></a><br><span class="mu">National Grid</span></td>
+<td class="n">1.266,35 GBp</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="nke.html"><strong>NKE</strong></a><br><span class="mu">Nike</span></td>
+<td class="n">33,69 $</td><td class="n">39,75 $</td><td class="n">70,18 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+18%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="noc.html"><strong>NOC</strong></a><br><span class="mu">Northrop Grumman</span></td>
+<td class="n">580,26 $</td><td class="n">416,77 $</td><td class="n">664,57 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−28%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="novn.html"><strong>NOVN</strong></a><br><span class="mu">Novartis</span></td>
+<td class="n">130,60 CHF</td><td class="n">193,17 CHF</td><td class="n">192,42 CHF</td>
+<td class="n" style="color:rgb(var(--c-giu))">−11%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="now.html"><strong>NOW</strong></a><br><span class="mu">ServiceNow</span></td>
+<td class="n">79,62 $</td><td class="n">46,60 $</td><td class="n">73,62 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−41%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="nsc.html"><strong>NSC</strong></a><br><span class="mu">Norfolk Southern</span></td>
+<td class="n">334,63 $</td><td class="n">141,37 $</td><td class="n">271,67 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−58%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="nue.html"><strong>NUE</strong></a><br><span class="mu">Nucor</span></td>
+<td class="n">278,66 $</td><td class="n">103,88 $</td><td class="n">173,77 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−63%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="nvda.html"><strong>NVDA</strong></a><br><span class="mu">Nvidia</span></td>
+<td class="n">141,85 $</td><td class="n">29,69 $</td><td class="n">42,31 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−79%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="nvo.html"><strong>NVO</strong></a><br><span class="mu">Novo Nordisk ADR</span></td>
+<td class="n">40,55 $</td><td class="n">56,96 $</td><td class="n">110,42 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+40%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="nxpi.html"><strong>NXPI</strong></a><br><span class="mu">NXP Semiconductors</span></td>
+<td class="n">271,95 $</td><td class="n">127,89 $</td><td class="n">208,38 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−53%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="odfl.html"><strong>ODFL</strong></a><br><span class="mu">Old Dominion Freight</span></td>
+<td class="n">172,61 $</td><td class="n">51,45 $</td><td class="n">88,12 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−70%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="oke.html"><strong>OKE</strong></a><br><span class="mu">Oneok</span></td>
+<td class="n">94,57 $</td><td class="n">66,01 $</td><td class="n">127,55 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−30%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="okta.html"><strong>OKTA</strong></a><br><span class="mu">Okta</span></td>
+<td class="n">230,97 $</td><td class="n">25,98 $</td><td class="n">33,92 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−89%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="on.html"><strong>ON</strong></a><br><span class="mu">ON Semiconductor</span></td>
+<td class="n">69,19 $</td><td class="n">20,89 $</td><td class="n">32,60 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−70%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="onon.html"><strong>ONON</strong></a><br><span class="mu">On Holding</span></td>
+<td class="n">28,68 $</td><td class="n">6,75 $</td><td class="n">9,42 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−76%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="or.html"><strong>OR</strong></a><br><span class="mu">L'Oréal</span></td>
+<td class="n">451,85 €</td><td class="n">341,25 €</td><td class="n">391,19 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−24%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="ora.html"><strong>ORA</strong></a><br><span class="mu">Orange</span></td>
+<td class="n">17,18 €</td><td class="n">31,95 €</td><td class="n">32,36 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−48%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="orcl.html"><strong>ORCL</strong></a><br><span class="mu">Oracle</span></td>
+<td class="n">117,71 $</td><td class="n">73,42 $</td><td class="n">118,40 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−38%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="orly.html"><strong>ORLY</strong></a><br><span class="mu">O'Reilly Automotive</span></td>
+<td class="n">90,63 $</td><td class="n">49,34 $</td><td class="n">83,13 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−46%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="otis.html"><strong>OTIS</strong></a><br><span class="mu">Otis Worldwide</span></td>
+<td class="n">71,36 $</td><td class="n">62,35 $</td><td class="n">119,18 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−13%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="oxy.html"><strong>OXY</strong></a><br><span class="mu">Occidental Petroleum</span></td>
+<td class="n">53,06 $</td><td class="n">52,13 $</td><td class="n">88,41 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−2%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="p911.html"><strong>P911</strong></a><br><span class="mu">Porsche AG</span></td>
+<td class="n">47,30 €</td><td class="n">55,44 €</td><td class="n">74,91 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+17%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="panw.html"><strong>PANW</strong></a><br><span class="mu">Palo Alto Networks</span></td>
+<td class="n">500,11 $</td><td class="n">74,74 $</td><td class="n">126,77 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−85%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="payx.html"><strong>PAYX</strong></a><br><span class="mu">Paychex</span></td>
+<td class="n">113,92 $</td><td class="n">89,93 $</td><td class="n">173,14 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−21%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="pcar.html"><strong>PCAR</strong></a><br><span class="mu">Paccar</span></td>
+<td class="n">107,46 $</td><td class="n">42,33 $</td><td class="n">81,86 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−61%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="pdd.html"><strong>PDD</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">PDD Holdings</span></td>
+<td class="n">89,34 $</td><td class="n">311,44 $</td><td class="n">530,21 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+106%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="pep.html"><strong>PEP</strong></a><br><span class="mu">PepsiCo</span></td>
+<td class="n">141,34 $</td><td class="n">120,43 $</td><td class="n">191,54 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−15%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="pfe.html"><strong>PFE</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Pfizer</span></td>
+<td class="n">26,72 $</td><td class="n">49,82 $</td><td class="n">86,32 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+38%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="pg.html"><strong>PG</strong></a><br><span class="mu">Procter &amp; Gamble</span></td>
+<td class="n">175,35 $</td><td class="n">117,38 $</td><td class="n">191,89 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−33%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="ph.html"><strong>PH</strong></a><br><span class="mu">Parker-Hannifin</span></td>
+<td class="n">958,17 $</td><td class="n">321,83 $</td><td class="n">560,10 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−66%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="phia.html"><strong>PHIA</strong></a><br><span class="mu">Philips</span></td>
+<td class="n">27,22 €</td><td class="n">29,98 €</td><td class="n">40,24 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+10%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="pins.html"><strong>PINS</strong></a><br><span class="mu">Pinterest</span></td>
+<td class="n">20,51 $</td><td class="n">14,23 $</td><td class="n">22,72 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−31%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="pirc.html"><strong>PIRC</strong></a><br><span class="mu">Pirelli</span></td>
+<td class="n">6,46 €</td><td class="n">18,59 €</td><td class="n">22,69 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−8%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="pltr.html"><strong>PLTR</strong></a><br><span class="mu">Palantir</span></td>
+<td class="n">206,82 $</td><td class="n">7,70 $</td><td class="n">9,32 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−96%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="pm.html"><strong>PM</strong></a><br><span class="mu">Philip Morris</span></td>
+<td class="n">185,70 $</td><td class="n">141,65 $</td><td class="n">232,62 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−29%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="pool.html"><strong>POOL</strong></a><br><span class="mu">Pool Corp.</span></td>
+<td class="n">198,98 $</td><td class="n">142,12 $</td><td class="n">261,05 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−29%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="prx.html"><strong>PRX</strong></a><br><span class="mu">Prosus</span></td>
+<td class="n">34,05 €</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="pry.html"><strong>PRY</strong></a><br><span class="mu">Prysmian</span></td>
+<td class="n">106,25 €</td><td class="n">52,43 €</td><td class="n">70,50 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−55%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="psx.html"><strong>PSX</strong></a><br><span class="mu">Phillips 66</span></td>
+<td class="n">253,96 $</td><td class="n">113,96 $</td><td class="n">212,95 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−55%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="pub.html"><strong>PUB</strong></a><br><span class="mu">Publicis</span></td>
+<td class="n">105,55 €</td><td class="n">234,76 €</td><td class="n">310,70 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−11%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="pum.html"><strong>PUM</strong></a><br><span class="mu">Puma</span></td>
+<td class="n">18,82 €</td><td class="n">33,07 €</td><td class="n">45,47 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+76%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="pypl.html"><strong>PYPL</strong></a><br><span class="mu">PayPal</span></td>
+<td class="n">56,81 $</td><td class="n">95,32 $</td><td class="n">155,99 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+68%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="qcom.html"><strong>QCOM</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Qualcomm</span></td>
+<td class="n">164,41 $</td><td class="n">107,81 $</td><td class="n">169,99 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−34%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="race.html"><strong>RACE</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Ferrari</span></td>
+<td class="n">385,15 €</td><td class="n">208,69 €</td><td class="n">278,20 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−46%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="rblx.html"><strong>RBLX</strong></a><br><span class="mu">Roblox</span></td>
+<td class="n">78,48 $</td><td class="n">19,99 $</td><td class="n">30,11 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−75%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="rcl.html"><strong>RCL</strong></a><br><span class="mu">Royal Caribbean</span></td>
+<td class="n">302,33 $</td><td class="n">18,39 $</td><td class="n">29,58 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−94%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="rddt.html"><strong>RDDT</strong></a><br><span class="mu">Reddit</span></td>
+<td class="n">112,08 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Dati insufficienti</td></tr>
+<tr><td><a href="rec.html"><strong>REC</strong></a><br><span class="mu">Recordati</span></td>
+<td class="n">52,75 €</td><td class="n">82,63 €</td><td class="n">89,44 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+43%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="regn.html"><strong>REGN</strong></a><br><span class="mu">Regeneron Pharma</span></td>
+<td class="n">1.040,00 $</td><td class="n">705,44 $</td><td class="n">1.235,29 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−32%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="rel.html"><strong>REL</strong></a><br><span class="mu">RELX</span></td>
+<td class="n">3.344,00 GBp</td><td class="n">2.667,63 GBp</td><td class="n">4.403,63 GBp</td>
+<td class="n" style="color:rgb(var(--c-giu))">−20%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="rep.html"><strong>REP</strong></a><br><span class="mu">Repsol</span></td>
+<td class="n">28,58 €</td><td class="n">45,54 €</td><td class="n">46,13 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−22%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="rey.html"><strong>REY</strong></a><br><span class="mu">Reply</span></td>
+<td class="n">146,10 €</td><td class="n">155,13 €</td><td class="n">203,15 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+6%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="rhm.html"><strong>RHM</strong></a><br><span class="mu">Rheinmetall AG</span></td>
+<td class="n">870,60 €</td><td class="n">285,51 €</td><td class="n">334,03 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−67%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="ri.html"><strong>RI</strong></a><br><span class="mu">Pernod Ricard</span></td>
+<td class="n">66,94 €</td><td class="n">128,49 €</td><td class="n">144,60 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+92%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="rio.html"><strong>RIO</strong></a><br><span class="mu">Rio Tinto</span></td>
+<td class="n">6.071,00 GBp</td><td class="n">7.773,83 GBp</td><td class="n">13.815,50 GBp</td>
+<td class="n" style="color:rgb(var(--c-su))">+15%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="rkt.html"><strong>RKT</strong></a><br><span class="mu">Reckitt</span></td>
+<td class="n">5.075,89 GBp</td><td class="n">7.793,51 GBp</td><td class="n">11.077,72 GBp</td>
+<td class="n" style="color:rgb(var(--c-su))">+17%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="rmd.html"><strong>RMD</strong></a><br><span class="mu">ResMed</span></td>
+<td class="n">241,24 $</td><td class="n">117,13 $</td><td class="n">215,79 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−51%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="rms.html"><strong>RMS</strong></a><br><span class="mu">Hermès</span></td>
+<td class="n">1.205,00 €</td><td class="n">946,25 €</td><td class="n">1.240,20 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−21%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="rok.html"><strong>ROK</strong></a><br><span class="mu">Rockwell Automation</span></td>
+<td class="n">404,94 $</td><td class="n">169,85 $</td><td class="n">290,14 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−58%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="rop.html"><strong>ROP</strong></a><br><span class="mu">Roper Technologies</span></td>
+<td class="n">454,75 $</td><td class="n">350,14 $</td><td class="n">672,75 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−23%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="rost.html"><strong>ROST</strong></a><br><span class="mu">Ross Stores</span></td>
+<td class="n">196,77 $</td><td class="n">101,80 $</td><td class="n">187,08 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−48%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="rr.html"><strong>RR</strong></a><br><span class="mu">Rolls-Royce</span></td>
+<td class="n">1.494,00 GBp</td><td class="n">365,85 GBp</td><td class="n">672,81 GBp</td>
+<td class="n" style="color:rgb(var(--c-giu))">−76%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="rsg.html"><strong>RSG</strong></a><br><span class="mu">Republic Services</span></td>
+<td class="n">250,81 $</td><td class="n">132,81 $</td><td class="n">216,71 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−47%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="rtx.html"><strong>RTX</strong></a><br><span class="mu">RTX Corp</span></td>
+<td class="n">210,25 $</td><td class="n">86,54 $</td><td class="n">156,57 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−59%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="rwe.html"><strong>RWE</strong></a><br><span class="mu">RWE</span></td>
+<td class="n">60,75 €</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="saf.html"><strong>SAF</strong></a><br><span class="mu">Safran</span></td>
+<td class="n">330,00 €</td><td class="n">236,47 €</td><td class="n">299,27 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−28%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="san.html"><strong>SAN</strong></a><br><span class="mu">Sanofi</span></td>
+<td class="n">100,64 €</td><td class="n">185,98 €</td><td class="n">188,38 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+2%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="sap.html"><strong>SAP</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">SAP SE</span></td>
+<td class="n">192,44 €</td><td class="n">110,88 €</td><td class="n">153,19 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−42%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="sbux.html"><strong>SBUX</strong></a><br><span class="mu">Starbucks</span></td>
+<td class="n">107,89 $</td><td class="n">46,00 $</td><td class="n">83,89 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−57%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="se.html"><strong>SE</strong></a><br><span class="mu">Sea Limited</span></td>
+<td class="n">76,22 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="sfer.html"><strong>SFER</strong></a><br><span class="mu">Salvatore Ferragamo</span></td>
+<td class="n">4,97 €</td><td class="n">11,27 €</td><td class="n">15,13 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+127%</td><td style="color:rgb(var(--c-giallo));font-weight:700;font-size:.85em">Molto sottovalutata, ma in declino</td></tr>
+<tr><td><a href="sgbs.html"><strong>SGBS</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Sprott Gold Miners</span></td>
+<td class="n">344,95 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Dati insufficienti</td></tr>
+<tr><td><a href="sgo.html"><strong>SGO</strong></a><br><span class="mu">Saint-Gobain</span></td>
+<td class="n">73,42 €</td><td class="n">139,73 €</td><td class="n">190,39 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+70%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="shel.html"><strong>SHEL</strong></a><br><span class="mu">Shell</span></td>
+<td class="n">3.877,00 GBp</td><td class="n">5.614,10 GBp</td><td class="n">8.213,87 GBp</td>
+<td class="n" style="color:rgb(var(--c-su))">+45%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="shl.html"><strong>SHL</strong></a><br><span class="mu">Siemens Healthineers</span></td>
+<td class="n">46,28 €</td><td class="n">36,46 €</td><td class="n">50,18 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−21%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="shop.html"><strong>SHOP</strong></a><br><span class="mu">Shopify</span></td>
+<td class="n">175,07 $</td><td class="n">8,01 $</td><td class="n">9,85 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−95%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="shw.html"><strong>SHW</strong></a><br><span class="mu">Sherwin-Williams</span></td>
+<td class="n">344,77 $</td><td class="n">152,19 $</td><td class="n">281,90 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−56%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="sie.html"><strong>SIE</strong></a><br><span class="mu">Siemens</span></td>
+<td class="n">265,00 €</td><td class="n">243,87 €</td><td class="n">333,82 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−8%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="sika.html"><strong>SIKA</strong></a><br><span class="mu">Sika</span></td>
+<td class="n">195,15 CHF</td><td class="n">201,65 CHF</td><td class="n">182,23 CHF</td>
+<td class="n" style="color:rgb(var(--c-su))">+3%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="slb.html"><strong>SLB</strong></a><br><span class="mu">Schlumberger</span></td>
+<td class="n">47,40 $</td><td class="n">49,33 $</td><td class="n">94,22 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+4%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="smci.html"><strong>SMCI</strong></a><br><span class="mu">Super Micro Computer</span></td>
+<td class="n">26,73 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="snow.html"><strong>SNOW</strong></a><br><span class="mu">Snowflake</span></td>
+<td class="n">302,31 $</td><td class="n">37,01 $</td><td class="n">57,76 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−88%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="snps.html"><strong>SNPS</strong></a><br><span class="mu">Synopsys</span></td>
+<td class="n">420,43 $</td><td class="n">129,49 $</td><td class="n">211,67 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−69%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="so.html"><strong>SO</strong></a><br><span class="mu">Southern Company</span></td>
+<td class="n">94,43 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="sony.html"><strong>SONY</strong></a><br><span class="mu">Sony</span></td>
+<td class="n">26,39 $</td><td class="n">23,34 $</td><td class="n">43,26 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−12%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="spgi.html"><strong>SPGI</strong></a><br><span class="mu">S&amp;P Global</span></td>
+<td class="n">470,60 $</td><td class="n">253,28 $</td><td class="n">457,40 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−46%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="spm.html"><strong>SPM</strong></a><br><span class="mu">Saipem</span></td>
+<td class="n">5,49 €</td><td class="n">5,23 €</td><td class="n">6,23 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−5%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="spot.html"><strong>SPOT</strong></a><br><span class="mu">Spotify</span></td>
+<td class="n">619,51 $</td><td class="n">103,02 $</td><td class="n">138,42 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−83%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="srg.html"><strong>SRG</strong></a><br><span class="mu">Snam</span></td>
+<td class="n">6,03 €</td><td class="n">8,27 €</td><td class="n">8,38 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+1%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="stlam.html"><strong>STLAM</strong></a><br><span class="mu">Stellantis</span></td>
+<td class="n">2,92 €</td><td class="n">43,74 €</td><td class="n">58,63 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+515%</td><td style="color:rgb(var(--c-giallo));font-weight:700;font-size:.85em">Equa per un'azienda in declino</td></tr>
+<tr><td><a href="stmmi.html"><strong>STMMI</strong></a><br><span class="mu">STMicroelectronics</span></td>
+<td class="n">42,05 €</td><td class="n">14,95 €</td><td class="n">18,69 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−64%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="stz.html"><strong>STZ</strong></a><br><span class="mu">Constellation Brands</span></td>
+<td class="n">130,92 $</td><td class="n">177,70 $</td><td class="n">307,88 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+36%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="su.html"><strong>SU</strong></a><br><span class="mu">Schneider Electric</span></td>
+<td class="n">237,65 €</td><td class="n">159,23 €</td><td class="n">212,77 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−33%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="sy1.html"><strong>SY1</strong></a><br><span class="mu">Symrise</span></td>
+<td class="n">98,96 €</td><td class="n">77,12 €</td><td class="n">90,62 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−22%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="syk.html"><strong>SYK</strong></a><br><span class="mu">Stryker</span></td>
+<td class="n">299,24 $</td><td class="n">161,41 $</td><td class="n">311,99 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−46%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="t.html"><strong>T</strong></a><br><span class="mu">AT&amp;T</span></td>
+<td class="n">24,48 $</td><td class="n">51,61 $</td><td class="n">80,70 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+1%</td><td style="color:rgb(var(--c-giallo));font-weight:700;font-size:.85em">Molto sottovalutata, ma in declino</td></tr>
+<tr><td><a href="tdg.html"><strong>TDG</strong></a><br><span class="mu">TransDigm</span></td>
+<td class="n">1.304,19 $</td><td class="n">524,88 $</td><td class="n">951,75 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−60%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="team.html"><strong>TEAM</strong></a><br><span class="mu">Atlassian</span></td>
+<td class="n">127,47 $</td><td class="n">84,25 $</td><td class="n">127,17 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−34%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="tef.html"><strong>TEF</strong></a><br><span class="mu">Telefónica</span></td>
+<td class="n">3,71 €</td><td class="n">23,75 €</td><td class="n">24,05 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+34%</td><td style="color:rgb(var(--c-giallo));font-weight:700;font-size:.85em">Molto sottovalutata, ma in declino</td></tr>
+<tr><td><a href="ten.html"><strong>TEN</strong></a><br><span class="mu">Tenaris</span></td>
+<td class="n">29,42 €</td><td class="n">37,92 €</td><td class="n">41,58 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−8%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="tgt.html"><strong>TGT</strong></a><br><span class="mu">Target</span></td>
+<td class="n">162,17 $</td><td class="n">153,06 $</td><td class="n">287,32 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−19%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="tgym.html"><strong>TGYM</strong></a><br><span class="mu">Technogym</span></td>
+<td class="n">15,43 €</td><td class="n">16,83 €</td><td class="n">23,04 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+9%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="tit.html"><strong>TIT</strong></a><br><span class="mu">Telecom Italia</span></td>
+<td class="n">5,91 €</td><td class="n">14,34 €</td><td class="n">18,47 €</td>
+<td class="n" style="color:rgb(var(--c-giu))">−50%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="tjx.html"><strong>TJX</strong></a><br><span class="mu">TJX Companies</span></td>
+<td class="n">140,74 $</td><td class="n">70,72 $</td><td class="n">128,12 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−50%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="tm.html"><strong>TM</strong></a><br><span class="mu">Toyota</span></td>
+<td class="n">219,08 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="tmo.html"><strong>TMO</strong></a><br><span class="mu">Thermo Fisher</span></td>
+<td class="n">727,25 $</td><td class="n">301,17 $</td><td class="n">568,74 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−59%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="tmus.html"><strong>TMUS</strong></a><br><span class="mu">T-Mobile US</span></td>
+<td class="n">171,25 $</td><td class="n">52,56 $</td><td class="n">92,09 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−69%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="tri.html"><strong>TRI</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">Thomson Reuters</span></td>
+<td class="n">102,20 $</td><td class="n">72,23 $</td><td class="n">132,58 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−29%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="trn.html"><strong>TRN</strong></a><br><span class="mu">Terna</span></td>
+<td class="n">9,52 €</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="tsco.html"><strong>TSCO</strong></a><br><span class="mu">Tesco</span></td>
+<td class="n">532,00 GBp</td><td class="n">650,82 GBp</td><td class="n">924,08 GBp</td>
+<td class="n" style="color:rgb(var(--c-su))">+2%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="tsla.html"><strong>TSLA</strong></a><br><span class="mu">Tesla</span></td>
+<td class="n">385,83 $</td><td class="n">20,10 $</td><td class="n">25,94 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−95%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="tsm.html"><strong>TSM</strong></a><br><span class="mu">Taiwan Semiconductor</span></td>
+<td class="n">348,03 $</td><td class="n">92,11 $</td><td class="n">139,61 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−74%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="tt.html"><strong>TT</strong></a><br><span class="mu">Trane Technologies</span></td>
+<td class="n">393,79 $</td><td class="n">136,07 $</td><td class="n">236,24 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−65%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="ttd.html"><strong>TTD</strong></a> <span class="held" style="font-size:.72em">in portafoglio</span><br><span class="mu">The Trade Desk</span></td>
+<td class="n">15,24 $</td><td class="n">21,56 $</td><td class="n">32,71 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+41%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="tte.html"><strong>TTE</strong></a><br><span class="mu">TotalEnergies</span></td>
+<td class="n">80,23 €</td><td class="n">143,04 €</td><td class="n">144,89 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+59%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="ttwo.html"><strong>TTWO</strong></a><br><span class="mu">Take-Two Interactive</span></td>
+<td class="n">210,20 $</td><td class="n">77,43 $</td><td class="n">146,87 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−63%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="twlo.html"><strong>TWLO</strong></a><br><span class="mu">Twilio</span></td>
+<td class="n">174,23 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="txn.html"><strong>TXN</strong></a><br><span class="mu">Texas Instruments</span></td>
+<td class="n">295,19 $</td><td class="n">78,54 $</td><td class="n">134,21 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−73%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="ual.html"><strong>UAL</strong></a><br><span class="mu">United Airlines</span></td>
+<td class="n">108,10 $</td><td class="n">85,78 $</td><td class="n">143,11 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−21%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="uber.html"><strong>UBER</strong></a><br><span class="mu">Uber</span></td>
+<td class="n">60,86 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="ulta.html"><strong>ULTA</strong></a><br><span class="mu">Ulta Beauty</span></td>
+<td class="n">604,03 $</td><td class="n">423,52 $</td><td class="n">822,14 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−30%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="ulvr.html"><strong>ULVR</strong></a><br><span class="mu">Unilever</span></td>
+<td class="n">5.097,59 GBp</td><td class="n">5.440,34 GBp</td><td class="n">7.385,39 GBp</td>
+<td class="n" style="color:rgb(var(--c-su))">+7%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="umg.html"><strong>UMG</strong></a><br><span class="mu">Universal Music Group</span></td>
+<td class="n">18,39 €</td><td class="n">18,99 €</td><td class="n">26,42 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+3%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="unh.html"><strong>UNH</strong></a><br><span class="mu">UnitedHealth</span></td>
+<td class="n">355,21 $</td><td class="n">564,59 $</td><td class="n">949,92 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+59%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="unp.html"><strong>UNP</strong></a><br><span class="mu">Union Pacific</span></td>
+<td class="n">292,92 $</td><td class="n">162,25 $</td><td class="n">303,90 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−45%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="ups.html"><strong>UPS</strong></a><br><span class="mu">UPS</span></td>
+<td class="n">115,39 $</td><td class="n">90,48 $</td><td class="n">168,10 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−22%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="uri.html"><strong>URI</strong></a><br><span class="mu">United Rentals</span></td>
+<td class="n">1.137,00 $</td><td class="n">181,63 $</td><td class="n">292,54 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−84%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="v.html"><strong>V</strong></a><br><span class="mu">Visa</span></td>
+<td class="n">447,08 $</td><td class="n">198,06 $</td><td class="n">376,67 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−56%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="vie.html"><strong>VIE</strong></a><br><span class="mu">Veolia</span></td>
+<td class="n">35,95 €</td><td class="n">53,03 €</td><td class="n">63,72 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+10%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="vlo.html"><strong>VLO</strong></a><br><span class="mu">Valero Energy</span></td>
+<td class="n">366,07 $</td><td class="n">270,57 $</td><td class="n">503,11 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−31%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="vow3.html"><strong>VOW3</strong></a><br><span class="mu">Volkswagen</span></td>
+<td class="n">69,14 €</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="vrsk.html"><strong>VRSK</strong></a><br><span class="mu">Verisk Analytics</span></td>
+<td class="n">215,00 $</td><td class="n">118,99 $</td><td class="n">212,74 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−45%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="vrtx.html"><strong>VRTX</strong></a><br><span class="mu">Vertex Pharma</span></td>
+<td class="n">522,51 $</td><td class="n">276,39 $</td><td class="n">492,26 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−47%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="vst.html"><strong>VST</strong></a><br><span class="mu">Vistra</span></td>
+<td class="n">147,99 $</td><td class="n">69,41 $</td><td class="n">118,60 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−53%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="vz.html"><strong>VZ</strong></a><br><span class="mu">Verizon</span></td>
+<td class="n">51,33 $</td><td class="n">87,67 $</td><td class="n">135,53 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+6%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="wab.html"><strong>WAB</strong></a><br><span class="mu">Wabtec</span></td>
+<td class="n">290,06 $</td><td class="n">102,58 $</td><td class="n">183,39 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−65%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="wday.html"><strong>WDAY</strong></a><br><span class="mu">Workday</span></td>
+<td class="n">166,35 $</td><td class="n">107,98 $</td><td class="n">182,81 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−35%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="wkl.html"><strong>WKL</strong></a><br><span class="mu">Wolters Kluwer</span></td>
+<td class="n">97,34 €</td><td class="n">184,11 €</td><td class="n">216,21 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+77%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Molto sottovalutata</td></tr>
+<tr><td><a href="wm.html"><strong>WM</strong></a><br><span class="mu">Waste Management</span></td>
+<td class="n">242,98 $</td><td class="n">148,04 $</td><td class="n">231,73 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−39%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="wmb.html"><strong>WMB</strong></a><br><span class="mu">Williams Companies</span></td>
+<td class="n">74,21 $</td><td class="n">37,41 $</td><td class="n">68,54 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−50%</td><td style="color:rgb(var(--c-giu));font-weight:700;font-size:.85em">Sopravvalutata</td></tr>
+<tr><td><a href="wmt.html"><strong>WMT</strong></a><br><span class="mu">Walmart</span></td>
+<td class="n">124,33 $</td><td class="n">40,78 $</td><td class="n">72,24 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−67%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="wsm.html"><strong>WSM</strong></a><br><span class="mu">Williams-Sonoma</span></td>
+<td class="n">175,39 $</td><td class="n">86,80 $</td><td class="n">140,77 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−51%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="wst.html"><strong>WST</strong></a><br><span class="mu">West Pharmaceutical</span></td>
+<td class="n">380,36 $</td><td class="n">79,92 $</td><td class="n">141,23 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−79%</td><td style="color:rgb(var(--c-ambra));font-weight:700;font-size:.85em">Premio sostenuto</td></tr>
+<tr><td><a href="xel.html"><strong>XEL</strong></a><br><span class="mu">Xcel Energy</span></td>
+<td class="n">79,64 $</td><td class="n">—</td><td class="n">—</td>
+<td class="n" style="color:inherit">—</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">FCF normalizzato negativo</td></tr>
+<tr><td><a href="xom.html"><strong>XOM</strong></a><br><span class="mu">ExxonMobil</span></td>
+<td class="n">161,40 $</td><td class="n">102,57 $</td><td class="n">162,57 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−36%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="yum.html"><strong>YUM</strong></a><br><span class="mu">Yum! Brands</span></td>
+<td class="n">165,72 $</td><td class="n">103,72 $</td><td class="n">176,24 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−37%</td><td style="color:rgb(var(--c-mut));font-weight:700;font-size:.85em">Zona di equità</td></tr>
+<tr><td><a href="zal.html"><strong>ZAL</strong></a><br><span class="mu">Zalando</span></td>
+<td class="n">26,31 €</td><td class="n">35,22 €</td><td class="n">46,62 €</td>
+<td class="n" style="color:rgb(var(--c-su))">+34%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="zbh.html"><strong>ZBH</strong></a><br><span class="mu">Zimmer Biomet</span></td>
+<td class="n">106,03 $</td><td class="n">97,00 $</td><td class="n">180,00 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−9%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+<tr><td><a href="zm.html"><strong>ZM</strong></a><br><span class="mu">Zoom</span></td>
+<td class="n">88,16 $</td><td class="n">92,72 $</td><td class="n">135,89 $</td>
+<td class="n" style="color:rgb(var(--c-su))">+5%</td><td style="color:rgb(var(--c-su));font-weight:700;font-size:.85em">Sottovalutata</td></tr>
+<tr><td><a href="zs.html"><strong>ZS</strong></a><br><span class="mu">Zscaler</span></td>
+<td class="n">289,85 $</td><td class="n">61,03 $</td><td class="n">86,31 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−79%</td><td style="color:rgb(var(--c-acct));font-weight:700;font-size:.85em">Premio dubbio</td></tr>
+<tr><td><a href="zts.html"><strong>ZTS</strong></a><br><span class="mu">Zoetis</span></td>
+<td class="n">84,33 $</td><td class="n">76,02 $</td><td class="n">146,36 $</td>
+<td class="n" style="color:rgb(var(--c-giu))">−10%</td><td style="color:rgb(var(--c-ciano));font-weight:700;font-size:.85em">Nella banda del fair value</td></tr>
+</tbody></table></div>
+
+<footer>
+<p>Matteo Mazzero Trading © 2026 · Analisi a scopo didattico: i valori sono il risultato di un modello e non costituiscono consulenza finanziaria né una raccomandazione di acquisto o vendita. Posso avere posizioni aperte sui titoli analizzati; quelli che possiedo sono indicati.</p>
+<p><a href="../disclaimer.html">Disclaimer</a> · <a href="../privacy.html">Privacy</a> · <a href="../">Torna al Trading Hub</a></p>
+</footer>
+</div>
+</body>
+</html>

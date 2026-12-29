@@ -1,0 +1,31 @@
+name: Tassi e ETF
+
+# Tassi, curve e inflazione ogni giorno di Borsa (tassi.json); composizione degli ETF dei PAC il sabato (etf.json).
+on:
+  schedule:
+    - cron: '11 17 * * 1-5'
+    - cron: '27 8 * * 6'
+  push:
+    branches: [main]
+    paths: [scripts/fetch_tassi.py, scripts/fetch_etf.py]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: tassi-etf, cancel-in-progress: false }
+jobs:
+  dati:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tassi e inflazione
+        run: python -I scripts/fetch_tassi.py
+      - name: ETF e fondi dei piani di accumulo
+        if: github.event.schedule != '11 17 * * 1-5'
+        continue-on-error: true
+        run: pip install -q yfinance && python -I scripts/fetch_etf.py
+      - uses: ./.github/actions/salva
+        with:
+          messaggio: "Auto: tassi e composizione degli ETF [skip ci]"
+          file: "tassi.json etf.json"

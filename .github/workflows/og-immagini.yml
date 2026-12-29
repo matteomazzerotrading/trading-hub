@@ -1,0 +1,41 @@
+name: Immagini di anteprima
+
+# Le immagini che compaiono quando si condivide un link del sito (WhatsApp, LinkedIn, Telegram): og/oggi.jpg con il
+# titolo del Punto sui mercati, og/mm40.jpg con l'indice MM 40, og/sito.jpg e og/titoli.jpg. Le disegna assets/og.js
+# con i dati del sito; scripts/og_immagini.mjs le fotografa con un browser.
+on:
+  push:
+    branches: [main]
+    paths: [riassunto.json, portafoglio.json, assets/og.js]
+  workflow_run:
+    workflows: ["Portafoglio stimato (senza PC)", "Compute Fair Value"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: og-immagini
+  cancel-in-progress: true
+
+jobs:
+  immagini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+      - name: Disegna le immagini
+        run: node scripts/og_immagini.mjs
+      - name: Salva
+        uses: ./.github/actions/salva
+        with:
+          messaggio: "Auto: immagini di anteprima [skip ci]"
+          file: "og"
