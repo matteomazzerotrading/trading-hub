@@ -465,7 +465,7 @@
   {"date": "2026-12-23", "perf": -3.98},
   {"date": "2026-12-24", "perf": -3.17},
   {"date": "2026-12-28", "perf": -3.36},
-  {"date": "2026-12-29", "perf": -3.45}
+  {"date": "2026-12-29", "perf": -3.97}
  ],
  "allocation": [
   {
@@ -474,7 +474,7 @@
   },
   {
    "label": "Obbligazioni",
-   "pct": 15.6
+   "pct": 15.7
   },
   {
    "label": "ETF/Dr",
@@ -494,7 +494,7 @@
    "class": "Azioni",
    "avg_price": 17.44,
    "curr": "USD",
-   "alloc_pct": 6.8,
+   "alloc_pct": 6.7,
    "pl_pct": -12.6
   },
   {
@@ -564,17 +564,6 @@
    "pl_pct": -3.5
   },
   {
-   "ticker": "NFLX",
-   "name": "Netflix",
-   "exchange": "NASDAQ",
-   "type": "stock",
-   "class": "Azioni",
-   "avg_price": 66,
-   "curr": "USD",
-   "alloc_pct": 4.1,
-   "pl_pct": -2.1
-  },
-  {
    "ticker": "IT0005480980",
    "name": "BTP 2,15% set 2052",
    "exchange": "OTCB",
@@ -584,6 +573,17 @@
    "curr": "EUR",
    "alloc_pct": 4.1,
    "pl_pct": -3.2
+  },
+  {
+   "ticker": "NFLX",
+   "name": "Netflix",
+   "exchange": "NASDAQ",
+   "type": "stock",
+   "class": "Azioni",
+   "avg_price": 66,
+   "curr": "USD",
+   "alloc_pct": 4.1,
+   "pl_pct": -2.1
   },
   {
    "ticker": "PDD",
@@ -604,19 +604,8 @@
    "class": "Azioni",
    "avg_price": 166.4,
    "curr": "EUR",
-   "alloc_pct": 3.9,
+   "alloc_pct": 4,
    "pl_pct": 4.7
-  },
-  {
-   "ticker": "BSX",
-   "name": "Boston Scientific",
-   "exchange": "NYSE",
-   "type": "stock",
-   "class": "Azioni",
-   "avg_price": 43.57,
-   "curr": "USD",
-   "alloc_pct": 3.9,
-   "pl_pct": 8
   },
   {
    "ticker": "BF.B",
@@ -630,6 +619,17 @@
    "pl_pct": 5.6
   },
   {
+   "ticker": "BSX",
+   "name": "Boston Scientific",
+   "exchange": "NYSE",
+   "type": "stock",
+   "class": "Azioni",
+   "avg_price": 43.57,
+   "curr": "USD",
+   "alloc_pct": 3.9,
+   "pl_pct": 8
+  },
+  {
    "ticker": "IT0005425233",
    "name": "BTP 1,7% set 2051",
    "exchange": "OTCB",
@@ -637,7 +637,7 @@
    "class": "Obbligazioni",
    "avg_price": 58.16,
    "curr": "EUR",
-   "alloc_pct": 3.7,
+   "alloc_pct": 3.8,
    "pl_pct": -13.6
   },
   {
@@ -648,7 +648,7 @@
    "class": "Obbligazioni",
    "avg_price": 56.06,
    "curr": "USD",
-   "alloc_pct": 3.3,
+   "alloc_pct": 3.4,
    "pl_pct": -6
   },
   {
@@ -663,17 +663,6 @@
    "pl_pct": -19.4
   },
   {
-   "ticker": "LULU",
-   "name": "Lululemon",
-   "exchange": "NASDAQ",
-   "type": "stock",
-   "class": "Azioni",
-   "avg_price": 121.7,
-   "curr": "USD",
-   "alloc_pct": 3.2,
-   "pl_pct": -18.6
-  },
-  {
    "ticker": "QCOM",
    "name": "Qualcomm",
    "exchange": "NASDAQ",
@@ -683,6 +672,17 @@
    "curr": "USD",
    "alloc_pct": 3.2,
    "pl_pct": 0
+  },
+  {
+   "ticker": "LULU",
+   "name": "Lululemon",
+   "exchange": "NASDAQ",
+   "type": "stock",
+   "class": "Azioni",
+   "avg_price": 121.7,
+   "curr": "USD",
+   "alloc_pct": 3.1,
+   "pl_pct": -18.6
   },
   {
    "ticker": "TEP",
@@ -703,7 +703,7 @@
    "class": "Azioni",
    "avg_price": 11.25,
    "curr": "EUR",
-   "alloc_pct": 2.7,
+   "alloc_pct": 2.8,
    "pl_pct": 15
   },
   {
@@ -751,17 +751,6 @@
    "pl_pct": -11.9
   },
   {
-   "ticker": "FUN",
-   "name": "Six Flags Entertain.",
-   "exchange": "NYSE",
-   "type": "stock",
-   "class": "Azioni",
-   "avg_price": 19.52,
-   "curr": "USD",
-   "alloc_pct": 2.2,
-   "pl_pct": -51
-  },
-  {
    "ticker": "CPRT",
    "name": "Copart",
    "exchange": "NASDAQ",
@@ -771,6 +760,17 @@
    "curr": "USD",
    "alloc_pct": 2.2,
    "pl_pct": 6.8
+  },
+  {
+   "ticker": "FUN",
+   "name": "Six Flags Entertain.",
+   "exchange": "NYSE",
+   "type": "stock",
+   "class": "Azioni",
+   "avg_price": 19.52,
+   "curr": "USD",
+   "alloc_pct": 2.2,
+   "pl_pct": -51
   },
   {
    "ticker": "MSTR",
