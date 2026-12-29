@@ -4,9 +4,9 @@
  "updated": "29 Dic 2026",
  "source": "tradingview",
  "summary": {
-  "total_value_usd": 85.29,
-  "unrealized_pl_usd": -7.11,
-  "unrealized_pl_pct": -7.7
+  "total_value_usd": 85.08,
+  "unrealized_pl_usd": -7.79,
+  "unrealized_pl_pct": -8.39
  },
  "history": [
   {"date": "2025-03-05", "perf": -1.06},
@@ -465,16 +465,16 @@
   {"date": "2026-12-23", "perf": -3.98},
   {"date": "2026-12-24", "perf": -3.17},
   {"date": "2026-12-28", "perf": -3.42},
-  {"date": "2026-12-29", "perf": -3.96}
+  {"date": "2026-12-29", "perf": -5.28}
  ],
  "allocation": [
   {
    "label": "Azioni",
-   "pct": 74.3
+   "pct": 73.9
   },
   {
    "label": "Obbligazioni",
-   "pct": 20.2
+   "pct": 20.5
   },
   {
    "label": "ETF/Dr",
@@ -494,7 +494,7 @@
    "class": "Obbligazioni",
    "avg_price": 98,
    "curr": "EUR",
-   "alloc_pct": 6,
+   "alloc_pct": 6.1,
    "pl_pct": 0
   },
   {
@@ -505,7 +505,7 @@
    "class": "Azioni",
    "avg_price": 17.44,
    "curr": "USD",
-   "alloc_pct": 6,
+   "alloc_pct": 6.1,
    "pl_pct": -15.2
   },
   {
@@ -516,7 +516,7 @@
    "class": "Azioni",
    "avg_price": 149.68,
    "curr": "USD",
-   "alloc_pct": 4.6,
+   "alloc_pct": 4.7,
    "pl_pct": 32.3
   },
   {
@@ -527,7 +527,7 @@
    "class": "Azioni",
    "avg_price": 91.12,
    "curr": "USD",
-   "alloc_pct": 4.1,
+   "alloc_pct": 4.2,
    "pl_pct": 12.1
   },
   {
@@ -538,7 +538,7 @@
    "class": "Obbligazioni",
    "avg_price": 73.48,
    "curr": "USD",
-   "alloc_pct": 4,
+   "alloc_pct": 4.1,
    "pl_pct": -5.9
   },
   {
@@ -549,7 +549,7 @@
    "class": "Azioni",
    "avg_price": 26.25,
    "curr": "USD",
-   "alloc_pct": 4,
+   "alloc_pct": 4.1,
    "pl_pct": 4.8
   },
   {
@@ -582,7 +582,7 @@
    "class": "Obbligazioni",
    "avg_price": 59.06,
    "curr": "EUR",
-   "alloc_pct": 3.7,
+   "alloc_pct": 3.8,
    "pl_pct": -4.3
   },
   {
@@ -626,7 +626,7 @@
    "class": "Azioni",
    "avg_price": 26.05,
    "curr": "USD",
-   "alloc_pct": 3.5,
+   "alloc_pct": 3.6,
    "pl_pct": 5.6
   },
   {
@@ -659,7 +659,7 @@
    "class": "Obbligazioni",
    "avg_price": 56.06,
    "curr": "USD",
-   "alloc_pct": 3,
+   "alloc_pct": 3.1,
    "pl_pct": -6.3
   },
   {
@@ -681,7 +681,7 @@
    "class": "Azioni",
    "avg_price": 164.45,
    "curr": "USD",
-   "alloc_pct": 2.8,
+   "alloc_pct": 2.9,
    "pl_pct": -0.8
   },
   {
@@ -692,7 +692,7 @@
    "class": "Azioni",
    "avg_price": 121.7,
    "curr": "USD",
-   "alloc_pct": 2.8,
+   "alloc_pct": 2.9,
    "pl_pct": -19.7
   },
   {
@@ -725,7 +725,7 @@
    "class": "Azioni",
    "avg_price": 69.4,
    "curr": "USD",
-   "alloc_pct": 2.4,
+   "alloc_pct": 2.5,
    "pl_pct": -32.6
   },
   {
@@ -762,17 +762,6 @@
    "pl_pct": -0.7
   },
   {
-   "ticker": "SGBS",
-   "name": "WisdomTree Physical Swiss Gold",
-   "exchange": "LSE",
-   "type": "etf",
-   "class": "Fund",
-   "avg_price": 394.56,
-   "curr": "USD",
-   "alloc_pct": 2,
-   "pl_pct": -13.9
-  },
-  {
    "ticker": "CPRT",
    "name": "Copart",
    "exchange": "NASDAQ",
@@ -782,6 +771,17 @@
    "curr": "USD",
    "alloc_pct": 2,
    "pl_pct": 7.2
+  },
+  {
+   "ticker": "SGBS",
+   "name": "WisdomTree Physical Swiss Gold",
+   "exchange": "LSE",
+   "type": "etf",
+   "class": "Fund",
+   "avg_price": 394.56,
+   "curr": "USD",
+   "alloc_pct": 2,
+   "pl_pct": -13.9
   },
   {
    "ticker": "FUN",
@@ -804,17 +804,6 @@
    "curr": "USD",
    "alloc_pct": 1.8,
    "pl_pct": -12.8
-  },
-  {
-   "ticker": "1GOOG",
-   "name": "Alphabet C (GEM)",
-   "exchange": "EURONEXT",
-   "type": "stock",
-   "class": "Azioni",
-   "avg_price": 153,
-   "curr": "EUR",
-   "alloc_pct": 1.6,
-   "pl_pct": 70
   },
   {
    "ticker": "INTU",
@@ -853,33 +842,33 @@
  "snapshot": {
   "date": "2026-12-29",
   "eurusd": 1.06246,
-  "perf": -3.96,
-  "unrealized_base": 92.4,
+  "perf": -5.28,
+  "unrealized_base": 92.87,
   "summary": {
-   "total_value_usd": 85.29,
-   "unrealized_pl_usd": -7.11,
-   "unrealized_pl_pct": -7.7
+   "total_value_usd": 85.08,
+   "unrealized_pl_usd": -7.79,
+   "unrealized_pl_pct": -8.39
   },
   "positions": {
    "IT0005707689": {
     "price": 97.97,
-    "value_usd": 5.1
+    "value_usd": 5.2
    },
    "TTD": {
     "price": 14.79,
-    "value_usd": 5.1
+    "value_usd": 5.2
    },
    "BR": {
     "price": 198.06,
-    "value_usd": 3.9
+    "value_usd": 4
    },
    "TRI": {
     "price": 102.17,
-    "value_usd": 3.5
+    "value_usd": 3.6
    },
    "US912810RX81": {
     "price": 69.11,
-    "value_usd": 3.4
+    "value_usd": 3.5
    },
    "CMCSA": {
     "price": 27.51,
@@ -899,15 +888,15 @@
    },
    "NFLX": {
     "price": 63.03,
-    "value_usd": 3.1
+    "value_usd": 3.2
    },
    "PDD": {
     "price": 88.15,
-    "value_usd": 3
+    "value_usd": 3.1
    },
    "SAP": {
     "price": 193.16,
-    "value_usd": 3
+    "value_usd": 3.1
    },
    "BF.B": {
     "price": 27.52,
@@ -931,7 +920,7 @@
    },
    "QCOM": {
     "price": 163.08,
-    "value_usd": 2.4
+    "value_usd": 2.5
    },
    "LULU": {
     "price": 97.78,
@@ -951,7 +940,7 @@
    },
    "RACE": {
     "price": 386.2,
-    "value_usd": 2
+    "value_usd": 2.1
    },
    "1MC": {
     "price": 372.95,
@@ -961,12 +950,12 @@
     "price": 44.61,
     "value_usd": 1.8
    },
-   "SGBS": {
-    "price": 339.82,
-    "value_usd": 1.7
-   },
    "CPRT": {
     "price": 34.09,
+    "value_usd": 1.7
+   },
+   "SGBS": {
+    "price": 339.82,
     "value_usd": 1.7
    },
    "FUN": {
@@ -975,11 +964,7 @@
    },
    "MSTR": {
     "price": 62.61,
-    "value_usd": 1.5
-   },
-   "1GOOG": {
-    "price": 265.2,
-    "value_usd": 1.4
+    "value_usd": 1.6
    },
    "INTU": {
     "price": 277.85,
@@ -1053,11 +1038,6 @@
   },
   {
    "date": "2026-09-14",
-   "ticker": "ABEC",
-   "exchange": "XETR"
-  },
-  {
-   "date": "2026-09-14",
    "ticker": "1GOOG",
    "exchange": "EURONEXT"
   },
@@ -1085,11 +1065,6 @@
    "date": "2026-06-25",
    "ticker": "QCOM",
    "exchange": "NASDAQ"
-  },
-  {
-   "date": "2026-06-15",
-   "ticker": "ABEC",
-   "exchange": "XETR"
   },
   {
    "date": "2026-06-15",
@@ -1138,11 +1113,6 @@
   },
   {
    "date": "2026-03-16",
-   "ticker": "ABEC",
-   "exchange": "XETR"
-  },
-  {
-   "date": "2026-03-16",
    "ticker": "1GOOG",
    "exchange": "EURONEXT"
   },
@@ -1155,11 +1125,6 @@
    "date": "2025-12-18",
    "ticker": "QCOM",
    "exchange": "NASDAQ"
-  },
-  {
-   "date": "2025-12-15",
-   "ticker": "ABEC",
-   "exchange": "XETR"
   },
   {
    "date": "2025-12-15",
@@ -1178,11 +1143,6 @@
   },
   {
    "date": "2025-09-15",
-   "ticker": "ABEC",
-   "exchange": "XETR"
-  },
-  {
-   "date": "2025-09-15",
    "ticker": "1GOOG",
    "exchange": "EURONEXT"
   },
@@ -1190,11 +1150,6 @@
    "date": "2025-06-27",
    "ticker": "LMT",
    "exchange": "NYSE"
-  },
-  {
-   "date": "2025-06-16",
-   "ticker": "ABEC",
-   "exchange": "XETR"
   },
   {
    "date": "2025-06-16",
@@ -1213,7 +1168,7 @@
   }
  ],
  "incassi_pct": {
-  "anno": 0.7,
+  "anno": 0.8,
   "mesi12": 0.8
  },
  "bond_terms": {
@@ -1432,8 +1387,8 @@
   },
   {
    "date": "2026-11-26",
-   "ticker": "ABEC",
-   "exchange": "XETR",
+   "ticker": "1GOOG",
+   "exchange": "EURONEXT",
    "side": "sell",
    "price": 249.65,
    "curr": "EUR"
@@ -1557,14 +1512,6 @@
    "side": "buy",
    "price": 149.68,
    "curr": "USD"
-  },
-  {
-   "date": "2026-06-19",
-   "ticker": "ABEC",
-   "exchange": "XETR",
-   "side": "sell",
-   "price": 313.15,
-   "curr": "EUR"
   },
   {
    "date": "2026-06-18",
@@ -1791,14 +1738,6 @@
    "curr": "EUR"
   },
   {
-   "date": "2025-09-11",
-   "ticker": "ABEC",
-   "exchange": "XETR",
-   "side": "sell",
-   "price": 198.5,
-   "curr": "EUR"
-  },
-  {
    "date": "2025-09-09",
    "ticker": "1MC",
    "exchange": "EURONEXT",
@@ -1807,11 +1746,11 @@
    "curr": "EUR"
   },
   {
-   "date": "2025-03-10",
-   "ticker": "ABEC",
-   "exchange": "XETR",
-   "side": "buy",
-   "price": 153,
+   "date": "2025-09-04",
+   "ticker": "1GOOG",
+   "exchange": "EURONEXT",
+   "side": "sell",
+   "price": 198.5,
    "curr": "EUR"
   },
   {
