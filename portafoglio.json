@@ -2,11 +2,11 @@
  "_comment": "Versione pubblica: pesi, prezzi e rendimenti. Importi e quantità non sono pubblicati.",
  "pubblico": true,
  "updated": "29 Dic 2026",
- "source": "online",
+ "source": "tradingview",
  "summary": {
-  "total_value_usd": 84.08,
-  "unrealized_pl_usd": -6.64,
-  "unrealized_pl_pct": -7.37
+  "total_value_usd": 85.29,
+  "unrealized_pl_usd": -7.11,
+  "unrealized_pl_pct": -7.7
  },
  "history": [
   {"date": "2025-03-05", "perf": -1.06},
@@ -464,28 +464,39 @@
   {"date": "2026-12-22", "perf": -4.35},
   {"date": "2026-12-23", "perf": -3.98},
   {"date": "2026-12-24", "perf": -3.17},
-  {"date": "2026-12-28", "perf": -3.36},
-  {"date": "2026-12-29", "perf": -3.97}
+  {"date": "2026-12-28", "perf": -3.42},
+  {"date": "2026-12-29", "perf": -3.96}
  ],
  "allocation": [
   {
    "label": "Azioni",
-   "pct": 78.2
+   "pct": 74.3
   },
   {
    "label": "Obbligazioni",
-   "pct": 15.7
+   "pct": 20.2
   },
   {
    "label": "ETF/Dr",
-   "pct": 4
+   "pct": 3.6
   },
   {
    "label": "Fund",
-   "pct": 2.2
+   "pct": 2
   }
  ],
  "positions": [
+  {
+   "ticker": "IT0005707689",
+   "name": "CCTeu Eur6m+0,8% apr 2036",
+   "exchange": "SWB",
+   "type": "bond",
+   "class": "Obbligazioni",
+   "avg_price": 98,
+   "curr": "EUR",
+   "alloc_pct": 6,
+   "pl_pct": 0
+  },
   {
    "ticker": "TTD",
    "name": "The Trade Desk",
@@ -494,8 +505,8 @@
    "class": "Azioni",
    "avg_price": 17.44,
    "curr": "USD",
-   "alloc_pct": 6.7,
-   "pl_pct": -12.6
+   "alloc_pct": 6,
+   "pl_pct": -15.2
   },
   {
    "ticker": "BR",
@@ -505,8 +516,8 @@
    "class": "Azioni",
    "avg_price": 149.68,
    "curr": "USD",
-   "alloc_pct": 5.1,
-   "pl_pct": 31.9
+   "alloc_pct": 4.6,
+   "pl_pct": 32.3
   },
   {
    "ticker": "TRI",
@@ -516,8 +527,8 @@
    "class": "Azioni",
    "avg_price": 91.12,
    "curr": "USD",
-   "alloc_pct": 4.6,
-   "pl_pct": 12.2
+   "alloc_pct": 4.1,
+   "pl_pct": 12.1
   },
   {
    "ticker": "US912810RX81",
@@ -527,8 +538,8 @@
    "class": "Obbligazioni",
    "avg_price": 73.48,
    "curr": "USD",
-   "alloc_pct": 4.4,
-   "pl_pct": -5.6
+   "alloc_pct": 4,
+   "pl_pct": -5.9
   },
   {
    "ticker": "CMCSA",
@@ -538,8 +549,8 @@
    "class": "Azioni",
    "avg_price": 26.25,
    "curr": "USD",
-   "alloc_pct": 4.4,
-   "pl_pct": 4.9
+   "alloc_pct": 4,
+   "pl_pct": 4.8
   },
   {
    "ticker": "DIA",
@@ -549,8 +560,8 @@
    "class": "Azioni",
    "avg_price": 59.42,
    "curr": "EUR",
-   "alloc_pct": 4.4,
-   "pl_pct": 24
+   "alloc_pct": 4,
+   "pl_pct": 24.5
   },
   {
    "ticker": "PFE",
@@ -560,8 +571,8 @@
    "class": "Azioni",
    "avg_price": 27.7,
    "curr": "USD",
-   "alloc_pct": 4.3,
-   "pl_pct": -3.5
+   "alloc_pct": 3.9,
+   "pl_pct": -3.7
   },
   {
    "ticker": "IT0005480980",
@@ -571,8 +582,8 @@
    "class": "Obbligazioni",
    "avg_price": 59.06,
    "curr": "EUR",
-   "alloc_pct": 4.1,
-   "pl_pct": -3.2
+   "alloc_pct": 3.7,
+   "pl_pct": -4.3
   },
   {
    "ticker": "NFLX",
@@ -582,8 +593,8 @@
    "class": "Azioni",
    "avg_price": 66,
    "curr": "USD",
-   "alloc_pct": 4.1,
-   "pl_pct": -2.1
+   "alloc_pct": 3.7,
+   "pl_pct": -4.5
   },
   {
    "ticker": "PDD",
@@ -593,8 +604,8 @@
    "class": "ETF/Dr",
    "avg_price": 97,
    "curr": "USD",
-   "alloc_pct": 4,
-   "pl_pct": -7.9
+   "alloc_pct": 3.6,
+   "pl_pct": -9.1
   },
   {
    "ticker": "SAP",
@@ -604,8 +615,8 @@
    "class": "Azioni",
    "avg_price": 166.4,
    "curr": "EUR",
-   "alloc_pct": 4,
-   "pl_pct": 4.7
+   "alloc_pct": 3.6,
+   "pl_pct": 5.1
   },
   {
    "ticker": "BF.B",
@@ -615,7 +626,7 @@
    "class": "Azioni",
    "avg_price": 26.05,
    "curr": "USD",
-   "alloc_pct": 3.9,
+   "alloc_pct": 3.5,
    "pl_pct": 5.6
   },
   {
@@ -626,8 +637,8 @@
    "class": "Azioni",
    "avg_price": 43.57,
    "curr": "USD",
-   "alloc_pct": 3.9,
-   "pl_pct": 8
+   "alloc_pct": 3.5,
+   "pl_pct": 5.6
   },
   {
    "ticker": "IT0005425233",
@@ -637,8 +648,8 @@
    "class": "Obbligazioni",
    "avg_price": 58.16,
    "curr": "EUR",
-   "alloc_pct": 3.8,
-   "pl_pct": -13.6
+   "alloc_pct": 3.4,
+   "pl_pct": -14.7
   },
   {
    "ticker": "US912810SZ21",
@@ -648,8 +659,8 @@
    "class": "Obbligazioni",
    "avg_price": 56.06,
    "curr": "USD",
-   "alloc_pct": 3.4,
-   "pl_pct": -6
+   "alloc_pct": 3,
+   "pl_pct": -6.3
   },
   {
    "ticker": "EL",
@@ -659,8 +670,8 @@
    "class": "Azioni",
    "avg_price": 179,
    "curr": "EUR",
-   "alloc_pct": 3.2,
-   "pl_pct": -19.4
+   "alloc_pct": 2.9,
+   "pl_pct": -20.7
   },
   {
    "ticker": "QCOM",
@@ -670,8 +681,8 @@
    "class": "Azioni",
    "avg_price": 164.45,
    "curr": "USD",
-   "alloc_pct": 3.2,
-   "pl_pct": 0
+   "alloc_pct": 2.8,
+   "pl_pct": -0.8
   },
   {
    "ticker": "LULU",
@@ -681,8 +692,8 @@
    "class": "Azioni",
    "avg_price": 121.7,
    "curr": "USD",
-   "alloc_pct": 3.1,
-   "pl_pct": -18.6
+   "alloc_pct": 2.8,
+   "pl_pct": -19.7
   },
   {
    "ticker": "TEP",
@@ -692,8 +703,8 @@
    "class": "Azioni",
    "avg_price": 62.86,
    "curr": "EUR",
-   "alloc_pct": 3.1,
-   "pl_pct": 0
+   "alloc_pct": 2.8,
+   "pl_pct": 1.3
   },
   {
    "ticker": "AMP",
@@ -703,8 +714,8 @@
    "class": "Azioni",
    "avg_price": 11.25,
    "curr": "EUR",
-   "alloc_pct": 2.8,
-   "pl_pct": 15
+   "alloc_pct": 2.5,
+   "pl_pct": 15.6
   },
   {
    "ticker": "BLDR",
@@ -714,7 +725,7 @@
    "class": "Azioni",
    "avg_price": 69.4,
    "curr": "USD",
-   "alloc_pct": 2.7,
+   "alloc_pct": 2.4,
    "pl_pct": -32.6
   },
   {
@@ -725,8 +736,19 @@
    "class": "Azioni",
    "avg_price": 342.6,
    "curr": "EUR",
-   "alloc_pct": 2.6,
-   "pl_pct": 4
+   "alloc_pct": 2.4,
+   "pl_pct": 3.1
+  },
+  {
+   "ticker": "1MC",
+   "name": "LVMH (GEM)",
+   "exchange": "EURONEXT",
+   "type": "stock",
+   "class": "Azioni",
+   "avg_price": 498,
+   "curr": "EUR",
+   "alloc_pct": 2.3,
+   "pl_pct": -32
   },
   {
    "ticker": "CE",
@@ -736,8 +758,8 @@
    "class": "Azioni",
    "avg_price": 44.91,
    "curr": "USD",
-   "alloc_pct": 2.3,
-   "pl_pct": 0.1
+   "alloc_pct": 2.1,
+   "pl_pct": -0.7
   },
   {
    "ticker": "SGBS",
@@ -747,8 +769,8 @@
    "class": "Fund",
    "avg_price": 394.56,
    "curr": "USD",
-   "alloc_pct": 2.2,
-   "pl_pct": -11.9
+   "alloc_pct": 2,
+   "pl_pct": -13.9
   },
   {
    "ticker": "CPRT",
@@ -758,8 +780,8 @@
    "class": "Azioni",
    "avg_price": 31.8,
    "curr": "USD",
-   "alloc_pct": 2.2,
-   "pl_pct": 6.8
+   "alloc_pct": 2,
+   "pl_pct": 7.2
   },
   {
    "ticker": "FUN",
@@ -769,8 +791,8 @@
    "class": "Azioni",
    "avg_price": 19.52,
    "curr": "USD",
-   "alloc_pct": 2.2,
-   "pl_pct": -51
+   "alloc_pct": 2,
+   "pl_pct": -51.8
   },
   {
    "ticker": "MSTR",
@@ -780,8 +802,19 @@
    "class": "Azioni",
    "avg_price": 71.8,
    "curr": "USD",
-   "alloc_pct": 2,
-   "pl_pct": -11.4
+   "alloc_pct": 1.8,
+   "pl_pct": -12.8
+  },
+  {
+   "ticker": "1GOOG",
+   "name": "Alphabet C (GEM)",
+   "exchange": "EURONEXT",
+   "type": "stock",
+   "class": "Azioni",
+   "avg_price": 153,
+   "curr": "EUR",
+   "alloc_pct": 1.6,
+   "pl_pct": 70
   },
   {
    "ticker": "INTU",
@@ -791,8 +824,8 @@
    "class": "Azioni",
    "avg_price": 307.37,
    "curr": "USD",
-   "alloc_pct": 1.8,
-   "pl_pct": -8.9
+   "alloc_pct": 1.6,
+   "pl_pct": -9.6
   },
   {
    "ticker": "ADBE",
@@ -802,8 +835,8 @@
    "class": "Azioni",
    "avg_price": 486.37,
    "curr": "USD",
-   "alloc_pct": 1.3,
-   "pl_pct": -57.4
+   "alloc_pct": 1.2,
+   "pl_pct": -57.8
   },
   {
    "ticker": "FMC",
@@ -813,144 +846,166 @@
    "class": "Azioni",
    "avg_price": 14.75,
    "curr": "USD",
-   "alloc_pct": 0.5,
-   "pl_pct": -77.4
+   "alloc_pct": 0.4,
+   "pl_pct": -77.9
   }
  ],
  "snapshot": {
-  "date": "2026-12-28",
-  "eurusd": 1.0669,
-  "perf": -3.36,
-  "unrealized_base": 90.05,
+  "date": "2026-12-29",
+  "eurusd": 1.06246,
+  "perf": -3.96,
+  "unrealized_base": 92.4,
   "summary": {
-   "total_value_usd": 84.08,
-   "unrealized_pl_usd": -6.64,
-   "unrealized_pl_pct": -7.37
+   "total_value_usd": 85.29,
+   "unrealized_pl_usd": -7.11,
+   "unrealized_pl_pct": -7.7
   },
   "positions": {
+   "IT0005707689": {
+    "price": 97.97,
+    "value_usd": 5.1
+   },
    "TTD": {
-    "price": 15.24,
-    "value_usd": 5.7
+    "price": 14.79,
+    "value_usd": 5.1
    },
    "BR": {
-    "price": 197.42,
-    "value_usd": 4.2
+    "price": 198.06,
+    "value_usd": 3.9
    },
    "TRI": {
-    "price": 102.2,
-    "value_usd": 3.8
+    "price": 102.17,
+    "value_usd": 3.5
    },
    "US912810RX81": {
-    "price": 69.38,
-    "value_usd": 3.7
+    "price": 69.11,
+    "value_usd": 3.4
    },
    "CMCSA": {
-    "price": 27.53,
-    "value_usd": 3.7
+    "price": 27.51,
+    "value_usd": 3.4
    },
    "DIA": {
-    "price": 79.88,
-    "value_usd": 3.6
+    "price": 80.56,
+    "value_usd": 3.4
    },
    "PFE": {
-    "price": 26.72,
-    "value_usd": 3.6
+    "price": 26.67,
+    "value_usd": 3.3
    },
    "IT0005480980": {
-    "price": 60.7,
-    "value_usd": 3.4
-   },
-   "NFLX": {
-    "price": 64.6,
-    "value_usd": 3.4
-   },
-   "PDD": {
-    "price": 89.34,
-    "value_usd": 3.3
-   },
-   "SAP": {
-    "price": 191.64,
-    "value_usd": 3.3
-   },
-   "BSX": {
-    "price": 47.04,
-    "value_usd": 3.3
-   },
-   "BF.B": {
-    "price": 27.51,
+    "price": 60.25,
     "value_usd": 3.2
    },
-   "IT0005425233": {
-    "price": 55.34,
+   "NFLX": {
+    "price": 63.03,
     "value_usd": 3.1
    },
+   "PDD": {
+    "price": 88.15,
+    "value_usd": 3
+   },
+   "SAP": {
+    "price": 193.16,
+    "value_usd": 3
+   },
+   "BF.B": {
+    "price": 27.52,
+    "value_usd": 3
+   },
+   "BSX": {
+    "price": 46.01,
+    "value_usd": 3
+   },
+   "IT0005425233": {
+    "price": 54.87,
+    "value_usd": 2.9
+   },
    "US912810SZ21": {
-    "price": 52.68,
-    "value_usd": 2.8
+    "price": 52.55,
+    "value_usd": 2.6
    },
    "EL": {
-    "price": 158.65,
-    "value_usd": 2.7
-   },
-   "LULU": {
-    "price": 99.08,
-    "value_usd": 2.6
-   },
-   "QCOM": {
-    "price": 164.41,
-    "value_usd": 2.6
-   },
-   "TEP": {
-    "price": 63.52,
+    "price": 156.7,
     "value_usd": 2.5
    },
+   "QCOM": {
+    "price": 163.08,
+    "value_usd": 2.4
+   },
+   "LULU": {
+    "price": 97.78,
+    "value_usd": 2.4
+   },
+   "TEP": {
+    "price": 64.6,
+    "value_usd": 2.4
+   },
    "AMP": {
-    "price": 13.3,
-    "value_usd": 2.3
+    "price": 13.425,
+    "value_usd": 2.1
    },
    "BLDR": {
-    "price": 46.75,
-    "value_usd": 2.2
+    "price": 46.79,
+    "value_usd": 2.1
    },
    "RACE": {
-    "price": 387.9,
-    "value_usd": 2.2
+    "price": 386.2,
+    "value_usd": 2
+   },
+   "1MC": {
+    "price": 372.95,
+    "value_usd": 2
    },
    "CE": {
-    "price": 44.97,
-    "value_usd": 1.9
+    "price": 44.61,
+    "value_usd": 1.8
    },
    "SGBS": {
-    "price": 347.53,
-    "value_usd": 1.8
-   },
-   "FUN": {
-    "price": 9.57,
-    "value_usd": 1.8
-   },
-   "CPRT": {
-    "price": 33.96,
-    "value_usd": 1.8
-   },
-   "MSTR": {
-    "price": 63.6,
+    "price": 339.82,
     "value_usd": 1.7
    },
-   "INTU": {
-    "price": 279.92,
+   "CPRT": {
+    "price": 34.09,
+    "value_usd": 1.7
+   },
+   "FUN": {
+    "price": 9.4,
+    "value_usd": 1.7
+   },
+   "MSTR": {
+    "price": 62.61,
     "value_usd": 1.5
    },
+   "1GOOG": {
+    "price": 265.2,
+    "value_usd": 1.4
+   },
+   "INTU": {
+    "price": 277.85,
+    "value_usd": 1.4
+   },
    "ADBE": {
-    "price": 207.25,
-    "value_usd": 1.1
+    "price": 205.01,
+    "value_usd": 1
    },
    "FMC": {
-    "price": 3.34,
+    "price": 3.26,
     "value_usd": 0.4
    }
   }
  },
  "dividends": [
+  {
+   "date": "2026-12-17",
+   "ticker": "QCOM",
+   "exchange": "NASDAQ"
+  },
+  {
+   "date": "2026-12-14",
+   "ticker": "1GOOG",
+   "exchange": "EURONEXT"
+  },
   {
    "date": "2026-12-10",
    "ticker": "TRI",
@@ -960,6 +1015,11 @@
    "date": "2026-12-07",
    "ticker": "PFE",
    "exchange": "NYSE"
+  },
+  {
+   "date": "2026-12-03",
+   "ticker": "1MC",
+   "exchange": "EURONEXT"
   },
   {
    "date": "2026-11-10",
@@ -997,6 +1057,11 @@
    "exchange": "XETR"
   },
   {
+   "date": "2026-09-14",
+   "ticker": "1GOOG",
+   "exchange": "EURONEXT"
+  },
+  {
    "date": "2026-09-10",
    "ticker": "TRI",
    "exchange": "NASDAQ"
@@ -1027,6 +1092,11 @@
    "exchange": "XETR"
   },
   {
+   "date": "2026-06-15",
+   "ticker": "1GOOG",
+   "exchange": "EURONEXT"
+  },
+  {
    "date": "2026-06-03",
    "ticker": "EL",
    "exchange": "EURONEXT"
@@ -1045,6 +1115,11 @@
    "date": "2026-05-05",
    "ticker": "RACE",
    "exchange": "MIL"
+  },
+  {
+   "date": "2026-04-30",
+   "ticker": "1MC",
+   "exchange": "EURONEXT"
   },
   {
    "date": "2026-04-17",
@@ -1067,6 +1142,11 @@
    "exchange": "XETR"
   },
   {
+   "date": "2026-03-16",
+   "ticker": "1GOOG",
+   "exchange": "EURONEXT"
+  },
+  {
    "date": "2025-12-30",
    "ticker": "LMT",
    "exchange": "NYSE"
@@ -1082,6 +1162,16 @@
    "exchange": "XETR"
   },
   {
+   "date": "2025-12-15",
+   "ticker": "1GOOG",
+   "exchange": "EURONEXT"
+  },
+  {
+   "date": "2025-12-04",
+   "ticker": "1MC",
+   "exchange": "EURONEXT"
+  },
+  {
    "date": "2025-09-26",
    "ticker": "LMT",
    "exchange": "NYSE"
@@ -1092,6 +1182,11 @@
    "exchange": "XETR"
   },
   {
+   "date": "2025-09-15",
+   "ticker": "1GOOG",
+   "exchange": "EURONEXT"
+  },
+  {
    "date": "2025-06-27",
    "ticker": "LMT",
    "exchange": "NYSE"
@@ -1100,6 +1195,11 @@
    "date": "2025-06-16",
    "ticker": "ABEC",
    "exchange": "XETR"
+  },
+  {
+   "date": "2025-06-16",
+   "ticker": "1GOOG",
+   "exchange": "EURONEXT"
   },
   {
    "date": "2025-05-21",
@@ -1114,7 +1214,7 @@
  ],
  "incassi_pct": {
   "anno": 0.7,
-  "mesi12": 0.7
+  "mesi12": 0.8
  },
  "bond_terms": {
   "US912810RX81": {
@@ -1283,9 +1383,29 @@
   "TEP": {
    "paese": "Francia",
    "settore": "Industria"
+  },
+  "1GOOG": {
+   "paese": "Stati Uniti",
+   "settore": "Comunicazione"
+  },
+  "1MC": {
+   "paese": "Francia",
+   "settore": "Consumi discrezionali"
+  },
+  "IT0005707689": {
+   "paese": "Italia",
+   "settore": "Titoli di Stato"
   }
  },
  "operazioni": [
+  {
+   "date": "2026-12-29",
+   "ticker": "IT0005707689",
+   "exchange": "SWB",
+   "side": "buy",
+   "price": 98,
+   "curr": null
+  },
   {
    "date": "2026-12-11",
    "ticker": "TEP",
@@ -1453,6 +1573,14 @@
    "side": "sell",
    "price": 218.86,
    "curr": "USD"
+  },
+  {
+   "date": "2026-06-17",
+   "ticker": "1GOOG",
+   "exchange": "EURONEXT",
+   "side": "sell",
+   "price": 313.15,
+   "curr": "EUR"
   },
   {
    "date": "2026-06-16",
@@ -1671,9 +1799,25 @@
    "curr": "EUR"
   },
   {
+   "date": "2025-09-09",
+   "ticker": "1MC",
+   "exchange": "EURONEXT",
+   "side": "buy",
+   "price": 498,
+   "curr": "EUR"
+  },
+  {
    "date": "2025-03-10",
    "ticker": "ABEC",
    "exchange": "XETR",
+   "side": "buy",
+   "price": 153,
+   "curr": "EUR"
+  },
+  {
+   "date": "2025-03-10",
+   "ticker": "1GOOG",
+   "exchange": "EURONEXT",
    "side": "buy",
    "price": 153,
    "curr": "EUR"
