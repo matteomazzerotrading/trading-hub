@@ -11,7 +11,8 @@ const VIETATI = /"(qty|quote|comm|cash_usd|realized_pl_usd|dividends_usd|total_p
 export function pubblica(P, C, ROOT) {
   const S = P.snapshot, fxS = S.eurusd, B = JSON.parse(fs.readFileSync(path.join(ROOT, 'benchmarks.json'), 'utf8')).cambi.eurusd;
   // cambio di chiusura di un giorno: la riga di un giorno della serie riporta la chiusura del giorno prima
-  const fxAl = g => { if (g === S.date) return fxS; if (g >= B.d.at(-1)) return fxS; const i = B.d.findIndex(d => d > g); return B.c[i]; };
+  const fxH = new Map((P.history || []).filter(h => h.fx > 0).map(h => [h.date, h.fx]));   // cambio con cui è scritto ogni punto
+  const fxAl = g => { if (g === S.date) return fxS; if (fxH.has(g)) return fxH.get(g); if (g >= B.d.at(-1)) return fxS; const i = B.d.findIndex(d => d > g); return B.c[i]; };
   const piani = ((C.stato || {}).piani || []).filter(p => p.valore > 0), pacEur = piani.reduce((a, p) => a + p.valore, 0), pacInv = piani.reduce((a, p) => a + p.investito, 0);
   const TV = S.summary.total_value_usd, T = TV + pacEur * fxS, U = 100 / T;
 
@@ -26,7 +27,7 @@ export function pubblica(P, C, ROOT) {
     const pac = j >= 0 ? M[date[j]][0] * fx : 0;
     if (!prima) perf = h.perf;
     else perf = ((1 + perf / 100) * (1 + (prima.v * ((1 + h.perf / 100) / (1 + prima.p / 100) - 1) + pac - prima.pac - flusso) / (prima.v + prima.pac)) - 1) * 100;
-    history.push({ date: h.date, perf: r2(perf) }); prima = { v: h.value, p: h.perf, pac };
+    history.push({ date: h.date, perf: r2(perf), ...(h.fx > 0 ? { fx: h.fx } : {}) }); prima = { v: h.value, p: h.perf, pac };
   }
   const alloc = (P.allocation || []).map(a => ({ label: a.label, pct: r1(a.pct) }));
   const oggi = new Date().toISOString().slice(0, 10), un = new Date(); un.setUTCFullYear(un.getUTCFullYear() - 1); const da12 = un.toISOString().slice(0, 10);
@@ -52,6 +53,6 @@ export function pubblica(P, C, ROOT) {
       strumenti: (p.strumenti || []).map(x => ({ isin: x.isin, ticker: x.ticker, nome: x.nome, tipo: x.tipo, tv: x.tv, paese: x.paese, settore: x.settore, simbolo: x.simbolo, prezzo: x.prezzo, data_prezzo: x.data_prezzo, valore: Math.round(r1((x.valore || 0) * fxS * U) * E * 1000) / 1000, rend: x.investito > 0 ? r1((x.valore / x.investito - 1) * 100) : null })) }; }) } };
   for (const [f, o] of [['portafoglio.json', fuori], ['piani.json', piani2]]) {
     const v = JSON.stringify(o).match(VIETATI); if (v) throw new Error(`${f}: il campo ${v[1]} non può essere pubblico`);
-    fs.writeFileSync(path.join(ROOT, f), JSON.stringify(o, null, 1).replace(/\{\n\s+"date": ("[^"]+"),\n\s+"perf": ([^\n]+)\n\s+\}/g, '{"date": $1, "perf": $2}') + '\n');
+    fs.writeFileSync(path.join(ROOT, f), JSON.stringify(o, null, 1).replace(/\{\n\s+"date": ("[^"]+"),\n\s+"perf": ([^\n,]+)(?:,\n\s+"fx": ([^\n]+))?\n\s+\}/g, (m, d, p, x) => x ? `{"date": ${d}, "perf": ${p}, "fx": ${x}}` : `{"date": ${d}, "perf": ${p}}`) + '\n');
   }
 }

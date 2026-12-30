@@ -20,6 +20,9 @@ Uso:
       → stampa la lista JSON dei simboli da chiedere al connettore
   python scripts/portfolio_online.py snapshot PREZZI.json
       → dopo un aggiornamento da TradingView: valuta a mercato e salva la fotografia di riferimento
+  python scripts/portfolio_online.py storico SERIE.json
+      → dopo `snapshot`: rifà tutti i giorni prima della fotografia dalla serie in euro del grafico di TradingView
+        (lista [data, valore €, profitto €, rendimento %]), in dollari al cambio di ogni giorno
   python scripts/portfolio_online.py online PREZZI.json
       → stima i valori di oggi e aggiorna summary, periods, positions, history
   python scripts/portfolio_online.py auto
@@ -124,17 +127,26 @@ def load_prices(path):
     return prices
 
 
-def add_history(d, value, source):
-    """Punto di oggi: valore, rendimento totale % (al netto dei versamenti, come lo calcola TradingView)
-    e profitto totale in USD. Il grafico del sito usa `perf` per il rendimento e `value` per il valore."""
+def add_history(d, value, source, fx):
+    """Punto di oggi: valore in USD, rendimento totale % e profitto totale in USD, più il cambio EUR/USD usato (fx).
+    Il portafoglio TradingView è in euro (dal 30/12/2026): lo storico è la serie in euro di TradingView, salvata in
+    dollari al cambio di ogni giorno. Il rendimento salvato è quello di chi guarda in dollari:
+    (1 + perf) = (1 + rendimento in euro) × fx / fx_base, con fx_base = perf_base.eurusd (cambio del primo punto).
+    Il sito, in euro, divide per il cambio di ogni punto e ritrova esattamente il rendimento in euro.
+    Rendimento e profitto sono quelli di "Tutti i tempi" (periods.ALL), come la serie del grafico di TradingView."""
     day = today().isoformat()
     h = d.setdefault('history', [])
     s = d.get('summary', {})
+    tutto = (d.get('periods') or {}).get('ALL') or {}
+    pct = tutto.get('pl_pct', s.get('total_pl_pct'))
+    pl = tutto.get('pl_usd', s.get('total_pl_usd'))
+    base = (d.get('perf_base') or {}).get('eurusd')
     point = {'date': day, 'value': round(value, 2)}
-    if s.get('total_pl_pct') is not None:
-        point['perf'] = s['total_pl_pct']
-    if s.get('total_pl_usd') is not None:
-        point['pl'] = s['total_pl_usd']
+    if pct is not None:
+        point['perf'] = round(((1 + pct / 100) * fx / base - 1) * 100, 3) if base else pct
+    if pl is not None:
+        point['pl'] = round(pl, 2)
+    point['fx'] = round(fx, 5)
     point['source'] = source
     if h and h[-1].get('date') == day:
         h[-1] = point
@@ -211,7 +223,7 @@ def cmd_snapshot(path):
         },
     }
     d['source'] = 'tradingview'
-    add_history(d, totale, 'tradingview')
+    add_history(d, totale, 'tradingview', fx)
     save(d)
     print(json.dumps({'snapshot': f"{len(d['positions'])} posizioni, EURUSD {fx}",
                       'valore_mercato': round(totale, 2), 'valore_tradingview': s_tv['total_value_usd'],
@@ -255,8 +267,9 @@ def cmd_online(path):
     s['unrealized_pl_usd'] = round(titoli - costo_tot, 2)
     s['unrealized_pl_pct'] = round((titoli - costo_tot) / costo_tot * 100, 2) if costo_tot else 0
     s['total_pl_usd'] = round(s0['total_pl_usd'] + delta, 2)
-    # Rendimento totale %: quello della fotografia, concatenato con la variazione da allora.
-    var = delta / s0['total_value_usd'] if s0['total_value_usd'] else 0
+    # Rendimento totale %: quello della fotografia (in euro, come TradingView), concatenato con la variazione in euro
+    # da allora (valore di adesso al cambio di adesso, valore della fotografia al cambio della fotografia).
+    var = (total / fx_now) / (s0['total_value_usd'] / snap['eurusd']) - 1 if s0['total_value_usd'] else 0
     s['total_pl_pct'] = concatena(s0['total_pl_pct'], var)
     # realized_pl, dividends, cash, annualized_return restano quelli dell'ultimo dato TradingView
 
@@ -273,7 +286,7 @@ def cmd_online(path):
     t = today()
     d['updated'] = f"{t.day:02d} {MESI[t.month - 1]} {t.year}"
     d['source'] = 'online'
-    add_history(d, total, 'online')
+    add_history(d, total, 'online', fx_now)
     save(d)
     # il registro dei workflow è pubblico: niente importi
     print(f"Stima aggiornata, fotografia del {snap['date']}")
@@ -328,6 +341,44 @@ def prezzi_scanner(simboli):
     return out
 
 
+def cmd_storico(path):
+    """Storico dalla serie in euro del grafico di TradingView (dopo `snapshot`, che scrive il punto di oggi).
+    Il file è una lista [data, valore €, profitto totale €, rendimento %] per ogni seduta, letta dalla pagina del
+    portafoglio. Sostituisce tutti i punti prima della fotografia: ogni giorno in dollari al cambio di quel giorno
+    (benchmarks.json → cambi.eurusd, lo stesso del sito), con il cambio salvato nel punto. Così lo storico segue
+    sempre TradingView, anche quando vi si aggiungono o correggono operazioni passate."""
+    d = load()
+    snap = d['snapshot']
+    sd, fx_s = snap['date'], snap['eurusd']
+    with open(path, encoding='utf-8') as f:
+        righe = [r for r in json.load(f) if r[1] > 0]
+    if len(righe) < 2:
+        sys.exit('Serie TradingView vuota: nessuna modifica')
+    with open(os.path.join(os.path.dirname(FILE), 'benchmarks.json'), encoding='utf-8') as f:
+        cambi = json.load(f)['cambi']['eurusd']
+
+    def fx_al(g):                         # come fxAl() del sito: la riga del giorno dopo è la chiusura del giorno
+        if g == sd or g >= cambi['d'][-1]:
+            return fx_s
+        return next(c for x, c in zip(cambi['d'], cambi['c']) if x > g)
+
+    base = d.get('perf_base') or {}
+    if base.get('date') != righe[0][0]:
+        base = {'date': righe[0][0], 'eurusd': fx_al(righe[0][0])}
+        d['perf_base'] = base
+    oggi = [h for h in d.get('history', []) if h['date'] >= sd]
+    storia = []
+    for g, v, pl, pct in righe:
+        if g >= sd:
+            continue
+        fx = fx_al(g)
+        storia.append({'date': g, 'value': round(v * fx, 2), 'perf': round(((1 + pct / 100) * fx / base['eurusd'] - 1) * 100, 3),
+                       'pl': round(pl * fx, 2), 'fx': fx, 'source': 'tradingview'})
+    d['history'] = storia + oggi
+    save(d)
+    print(f'Storico dalla serie TradingView: {len(storia)} sedute dal {storia[0]["date"]}')
+
+
 def cmd_auto():
     """Stima serale automatica (workflow portfolio-online, senza PC e senza connettore)."""
     import os
@@ -374,7 +425,7 @@ def cmd_auto():
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('symbols', 'snapshot', 'online', 'auto'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('symbols', 'snapshot', 'online', 'auto', 'storico'):
         sys.exit(__doc__)
     if sys.argv[1] == 'symbols':
         cmd_symbols()
@@ -384,5 +435,7 @@ if __name__ == '__main__':
         sys.exit('Serve il file dei prezzi')
     elif sys.argv[1] == 'snapshot':
         cmd_snapshot(sys.argv[2])
+    elif sys.argv[1] == 'storico':
+        cmd_storico(sys.argv[2])
     else:
         cmd_online(sys.argv[2])

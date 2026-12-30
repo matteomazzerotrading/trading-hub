@@ -3417,7 +3417,7 @@
         // non sulla variazione del valore, che sale anche quando viene aggiunto capitale.
         const PERF_MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
         // === VALUTA DEL PORTAFOGLIO ===
-        // TradingView tiene il portafoglio in dollari. In euro: valore e importi di oggi al cambio di adesso; lo storico e i
+        // Il portafoglio su TradingView è in euro; i dati sono salvati in dollari. In euro: valore e importi di oggi al cambio di adesso; lo storico e i
         // rendimenti giorno per giorno al cambio di ogni giorno (benchmarks.json → cambi.eurusd), così il rendimento in euro
         // comprende anche l'effetto del cambio, come lo vede chi investe in euro.
         let portValuta = (() => { try { return localStorage.getItem('mm_valuta') || 'EUR'; } catch (e) { return 'EUR'; } })();
@@ -3429,6 +3429,11 @@
         function fxAl(iso) {
             const snap = portfolioData && portfolioData.snapshot;
             if (snap && snap.date === iso && snap.eurusd > 0) return snap.eurusd;
+            // ogni punto dello storico porta il cambio con cui è stato scritto: lo storico viene dalla serie in euro
+            // di TradingView, e convertirlo con lo stesso cambio la ridà esatta
+            const H = (portfolioData && portfolioData.history) || [];
+            if (!fxAl.m || fxAl.h !== H) { fxAl.h = H; fxAl.m = new Map(H.filter(h => h.fx > 0).map(h => [h.date, h.fx])); }
+            if (fxAl.m.has(iso)) return fxAl.m.get(iso);
             const S = fxStorico; if (!S || !S.d.length || iso >= S.d[S.d.length - 1]) return fxOra();
             let lo = 0, hi = S.d.length - 1, r = S.d.length; while (lo <= hi) { const m = (lo + hi) >> 1; if (S.d[m] > iso) { r = m; hi = m - 1; } else lo = m + 1; }
             return S.c[r];
@@ -3460,7 +3465,7 @@
         function aggiornaSelValuta() {
             for (const k of ['EUR', 'USD']) { const b = document.getElementById('val-' + k); if (b) b.classList.toggle('attiva', portValuta === k); }
             const n = document.getElementById('valuta-nota');
-            if (n) { document.getElementById('valuta-come').style.display = inEuro() ? '' : 'none'; n.innerText = `Valori in euro al cambio di oggi (1 € = ${fxOra().toLocaleString('it-IT', { minimumFractionDigits: 4, maximumFractionDigits: 4 })} $); storico e rendimenti al cambio di ogni giorno. Il portafoglio su TradingView è in dollari.`; }
+            if (n) { document.getElementById('valuta-come').style.display = inEuro() ? '' : 'none'; n.innerText = `Valori in euro al cambio di oggi (1 € = ${fxOra().toLocaleString('it-IT', { minimumFractionDigits: 4, maximumFractionDigits: 4 })} $); storico e rendimenti al cambio di ogni giorno. Il portafoglio su TradingView è in euro.`; }
         }
         function perfPointsUsd() {
             if (pubblico()) {
@@ -3485,7 +3490,7 @@
                 const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
                 const s0 = snap.summary, ultimo = pts[pts.length - 1];
                 const punto = { d: oggi, v: portLive.tot, live: true,
-                    perf: s0.total_pl_pct != null ? ((1 + s0.total_pl_pct / 100) * (1 + portLive.d / s0.total_value_usd) - 1) * 100 : null,
+                    perf: ultimo.perf != null ? ((1 + (((portfolioData.history || []).find(h => h.date === snap.date) || {}).perf ?? ultimo.perf) / 100) * (1 + portLive.d / s0.total_value_usd) - 1) * 100 : null,
                     pl: s0.total_pl_usd != null ? s0.total_pl_usd + portLive.d : null };
                 if (+ultimo.d === +oggi) pts[pts.length - 1] = punto;
                 else if (ultimo.d < oggi && oggi.getDay() % 6 !== 0) pts.push(punto);
