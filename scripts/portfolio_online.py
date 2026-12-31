@@ -12,6 +12,12 @@ obbligazioni in euro senza cambio. Da TradingView vengono quantità, prezzi medi
 dividendi e le percentuali di rendimento, che la fotografia corregge della differenza tra il valore a mercato e
 quello di TradingView.
 
+Il debito in dollari di TradingView: TradingView non registra che gli euro si cambiano in dollari a ogni acquisto. Per lui
+i titoli americani sono pagati con dollari che non ci sono, e il saldo in dollari negativo si rivaluta ogni giorno: quando
+il dollaro sale cancella il guadagno sul cambio, quando scende lo gonfia. In banca quel debito non esiste (verificato con
+Matteo il 31/12/2026 su due titoli). correggi_debito() toglie l'effetto da storico, rendimenti e periodi: perciò questi
+NON coincidono con TradingView, ed è voluto. I dati di TradingView restano nei campi `tv` e `tv_pl` di ogni punto.
+
 Il task serale dal PC scrive i dati TradingView e lancia `snapshot` con le chiusure del giorno. Quando il PC non c'è,
 il workflow portfolio-online lancia `auto`, che prende da sé i prezzi e rivaluta il portafoglio.
 
@@ -154,6 +160,78 @@ def add_history(d, value, source, fx):
         h.append(point)
 
 
+def cambi_giorno(d):
+    """Cambio EUR/USD di chiusura di un giorno: quello salvato nello storico, altrimenti benchmarks.json (come fxAl())."""
+    with open(os.path.join(os.path.dirname(FILE), 'benchmarks.json'), encoding='utf-8') as f:
+        c = json.load(f)['cambi']['eurusd']
+    noti = {h['date']: h['fx'] for h in d.get('history', []) if h.get('fx')}
+    ultimo = (d.get('snapshot') or {}).get('eurusd') or c['c'][-1]
+    return lambda g: noti.get(g) or next((v for x, v in zip(c['d'], c['c']) if x > g), ultimo)
+
+
+def correggi_debito(d):
+    """Toglie dallo storico la rivalutazione del saldo in dollari di TradingView (vedi in testa al file). Riparte sempre
+    dai dati grezzi (`tv` rendimento % in euro, `tv_pl` profitto in euro), quindi si può rilanciare senza effetti."""
+    al, base = cambi_giorno(d), (d.get('perf_base') or {}).get('eurusd')
+    H = d.get('history') or []
+    if not base or not H:
+        return
+    valute = {p['ticker']: p.get('curr') for p in d['positions']}
+    valute.update({t: b.get('curr') for t, b in d.get('bond_terms', {}).items() if isinstance(b, dict) and b.get('curr')})
+    mov = []                                                  # movimenti del saldo in dollari: [data, importo in dollari]
+    for o in d.get('operazioni', []):
+        if (o.get('curr') or valute.get(o['ticker']) or ('USD' if o['ticker'].startswith('US') else 'EUR')) == 'USD':
+            mov.append((o['date'], o['qty'] * o['price'] * (1 if o['side'] == 'sell' else -1) - (o.get('comm') or 0)))
+    mov += [(x['date'], x['amount']) for x in d.get('dividends', []) if x.get('curr') == 'USD']
+    mov.sort()
+    i, usd, eur, indice, prima = 0, 0.0, 0.0, 1.0, None
+    for h in H:
+        fx = h.get('fx') or al(h['date'])
+        while i < len(mov) and mov[i][0] <= h['date']:
+            usd += mov[i][1]
+            eur += mov[i][1] / al(mov[i][0])
+            i += 1
+        if 'tv' not in h:
+            if h.get('source') != 'tradingview' or h.get('perf') is None:
+                continue                                      # stima serale: parte già da una fotografia corretta
+            h['tv'] = round(((1 + h['perf'] / 100) * base / fx - 1) * 100, 4)
+            h['tv_pl'] = round((h.get('pl') or 0) / fx, 2)
+        corr = eur - usd / fx                                 # quanto manca al profitto, in euro, per quel debito
+        if prima:
+            v = prima['value'] / prima['fx']
+            indice *= (1 + h['tv'] / 100) / (1 + prima['tv'] / 100) + ((corr - prima['corr']) / v if v > 0 else 0)
+        else:
+            indice = 1 + h['tv'] / 100
+        h['perf'] = round((indice * fx / base - 1) * 100, 3)
+        h['pl'] = round((h['tv_pl'] + corr) * fx, 2)
+        prima = {'value': h['value'], 'fx': fx, 'tv': h['tv'], 'corr': corr}
+
+    # profitto totale e periodi della fotografia, dallo storico corretto
+    snap, u = d.get('snapshot') or {}, H[-1]
+    if u.get('source') != 'tradingview' or u['date'] != snap.get('date'):
+        return
+    ind = lambda h: (1 + h['perf'] / 100) * base / (h.get('fx') or al(h['date']))
+    fine = datetime.strptime(u['date'], '%Y-%m-%d')
+
+    def mesi_fa(n):
+        m = fine.year * 12 + fine.month - 1 - n
+        for g in range(fine.day, 27, -1):
+            try:
+                return datetime(m // 12, m % 12 + 1, g).strftime('%Y-%m-%d')
+            except ValueError:
+                pass
+        return datetime(m // 12, m % 12 + 1, min(fine.day, 28)).strftime('%Y-%m-%d')
+    inizi = {'1M': mesi_fa(1), '3M': mesi_fa(3), '6M': mesi_fa(6), '1Y': mesi_fa(12), 'YTD': f'{fine.year - 1}-12-31', 'ALL': H[0]['date']}
+    fx = u.get('fx') or al(u['date'])
+    for k, g in inizi.items():
+        rif = next((h for h in reversed(H) if h['date'] <= g), H[0])
+        per = {'pl_usd': round(u['pl'] - rif['pl'] / (rif.get('fx') or al(rif['date'])) * fx, 2), 'pl_pct': round((ind(u) / ind(rif) - 1) * 100, 2)}
+        for dove in (d.setdefault('periods', {}), snap.setdefault('periods', {})):
+            dove[k] = dict(per)
+    for dove in (d['summary'], snap['summary']):
+        dove['total_pl_usd'], dove['total_pl_pct'] = d['periods']['ALL']['pl_usd'], d['periods']['ALL']['pl_pct']
+
+
 def cmd_symbols():
     d = load()
     print(json.dumps([sym(p) for p in d['positions']] + [FX]))
@@ -224,10 +302,12 @@ def cmd_snapshot(path):
     }
     d['source'] = 'tradingview'
     add_history(d, totale, 'tradingview', fx)
+    correggi_debito(d)
     save(d)
     print(json.dumps({'snapshot': f"{len(d['positions'])} posizioni, EURUSD {fx}",
                       'valore_mercato': round(totale, 2), 'valore_tradingview': s_tv['total_value_usd'],
-                      'scarto': round(scarto, 2)}))
+                      'scarto': round(scarto, 2),
+                      'nota': 'rendimenti e storico senza il debito in dollari di TradingView: non coincidono con TradingView, ed è voluto'}))
 
 
 def cmd_online(path):
@@ -346,7 +426,8 @@ def cmd_storico(path):
     Il file è una lista [data, valore €, profitto totale €, rendimento %] per ogni seduta, letta dalla pagina del
     portafoglio. Sostituisce tutti i punti prima della fotografia: ogni giorno in dollari al cambio di quel giorno
     (benchmarks.json → cambi.eurusd, lo stesso del sito), con il cambio salvato nel punto. Così lo storico segue
-    sempre TradingView, anche quando vi si aggiungono o correggono operazioni passate."""
+    sempre TradingView, anche quando vi si aggiungono o correggono operazioni passate. Poi si toglie l'effetto del
+    debito in dollari (correggi_debito)."""
     d = load()
     snap = d['snapshot']
     sd, fx_s = snap['date'], snap['eurusd']
@@ -375,6 +456,7 @@ def cmd_storico(path):
         storia.append({'date': g, 'value': round(v * fx, 2), 'perf': round(((1 + pct / 100) * fx / base['eurusd'] - 1) * 100, 3),
                        'pl': round(pl * fx, 2), 'fx': fx, 'source': 'tradingview'})
     d['history'] = storia + oggi
+    correggi_debito(d)
     save(d)
     print(f'Storico dalla serie TradingView: {len(storia)} sedute dal {storia[0]["date"]}')
 

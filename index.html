@@ -3466,7 +3466,7 @@
         function aggiornaSelValuta() {
             for (const k of ['EUR', 'USD']) { const b = document.getElementById('val-' + k); if (b) b.classList.toggle('attiva', portValuta === k); }
             const n = document.getElementById('valuta-nota');
-            if (n) { document.getElementById('valuta-come').style.display = inEuro() ? '' : 'none'; n.innerText = `Valori in euro al cambio di oggi (1 € = ${fxOra().toLocaleString('it-IT', { minimumFractionDigits: 4, maximumFractionDigits: 4 })} $); storico e rendimenti al cambio di ogni giorno. Il portafoglio su TradingView è in euro.`; }
+            if (n) { document.getElementById('valuta-come').style.display = inEuro() ? '' : 'none'; n.innerText = `Valori in euro al cambio di oggi (1 € = ${fxOra().toLocaleString('it-IT', { minimumFractionDigits: 4, maximumFractionDigits: 4 })} $); storico e rendimenti al cambio di ogni giorno. I titoli in dollari si considerano pagati in euro, al cambio del giorno dell'acquisto.`; }
         }
         function perfPointsUsd() {
             if (pubblico()) {
@@ -3686,7 +3686,7 @@
                   + kpi('Valore attuale', usd(P.last.v), null, P.last.live ? 'adesso · USA in tempo reale, Europa 15 min di ritardo' : 'al ' + giorno(P.last.d));
             renderRisk();
             const NOTE = {
-                perf: 'TWRR, rendimento ponderato per il tempo: i rendimenti di ogni giorno (da TradingView) concatenati. I versamenti non contano, quindi misura solo come sono andati gli investimenti ed è il dato da confrontare con gli indici.',
+                perf: 'TWRR, rendimento ponderato per il tempo: i rendimenti di ogni giorno concatenati, cambio compreso. I versamenti non contano, quindi misura solo come sono andati gli investimenti ed è il dato da confrontare con gli indici.',
                 mwr: 'MWRR, rendimento ponderato per il capitale: il tasso interno di rendimento di valore iniziale, versamenti e valore finale. Pesa di più i periodi in cui c\'era più capitale investito, quindi dipende anche da quando e quanto ho versato.' + (P.dallInizio ? ' Calcolato dal primo dato giornaliero disponibile.' : ''),
                 sem: P.dallInizio ? 'Rendimento semplice: guadagno totale diviso per il capitale versato netto. Non tiene conto di quanto a lungo il capitale è rimasto investito.' : 'Rendimento semplice: guadagno del periodo diviso per il capitale impiegato (valore a inizio periodo più versamenti netti del periodo). Non tiene conto di quando sono arrivati i versamenti.',
                 value: 'Valore del portafoglio, liquidità e versamenti compresi. La linea tratteggiata è il capitale versato netto: la distanza tra le due linee è il guadagno o la perdita.'
