@@ -8,6 +8,29 @@ import path from 'node:path';
 const r1 = x => Math.round(x * 10) / 10, r2 = x => Math.round(x * 100) / 100;
 const VIETATI = /"(qty|quote|comm|cash_usd|realized_pl_usd|dividends_usd|total_pl_usd|pl_usd|nominal|rata|rate|foto|versamenti_extra|amount|usd|storia|pl)"\s*:/;
 
+// Chi investe in euro ha pagato ogni titolo al cambio di quel giorno: `fx_carico` è il cambio medio delle quote ancora
+// detenute (le vendite tolgono i lotti più vecchi). Con questo il sito calcola il guadagno in euro: per un titolo in euro
+// conta solo il prezzo, per uno in dollari il prezzo e il cambio. Si aggiunge a ogni chiusura (scripts/cassaforte.mjs).
+export function cambiCarico(P, ROOT) {
+  const B = JSON.parse(fs.readFileSync(path.join(ROOT, 'benchmarks.json'), 'utf8')).cambi.eurusd, S = P.snapshot;
+  const al = g => { if (S && g === S.date) return S.eurusd; const i = B.d.findIndex(d => d > g); return i < 0 ? B.c.at(-1) : B.c[i]; };
+  let base = 0;
+  for (const p of P.positions) {
+    let f = p.curr === 'EUR' ? p.fx_buy : null;
+    if (!f) {
+      const L = []; for (const o of (P.operazioni || []).filter(o => o.ticker === p.ticker && o.exchange === p.exchange).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.side < b.side ? -1 : 1)) {
+        if (o.side === 'buy') { L.push([o.qty, o.price, al(o.date)]); continue; }
+        let q = o.qty; while (q > 1e-9 && L.length) { const k = Math.min(q, L[0][0]); L[0][0] -= k; q -= k; if (L[0][0] < 1e-9) L.shift(); }
+      }
+      const usd = L.reduce((a, l) => a + l[0] * l[1], 0), eur = L.reduce((a, l) => a + l[0] * l[1] / l[2], 0); f = eur > 0 ? usd / eur : null;
+    }
+    if (f) p.fx_carico = Math.round(f * 1e5) / 1e5; else delete p.fx_carico;
+    base += p.qty * p.avg_price * (p.curr === 'EUR' ? (p.fx_buy || S.eurusd) : 1) / (f || S.eurusd);
+  }
+  if (S) S.unrealized_base_eur = Math.round(base * 100) / 100;
+  return P;
+}
+
 export function pubblica(P, C, ROOT) {
   const S = P.snapshot, fxS = S.eurusd, B = JSON.parse(fs.readFileSync(path.join(ROOT, 'benchmarks.json'), 'utf8')).cambi.eurusd;
   // cambio di chiusura di un giorno: la riga di un giorno della serie riporta la chiusura del giorno prima
@@ -40,8 +63,8 @@ export function pubblica(P, C, ROOT) {
     _comment: 'Versione pubblica: pesi, prezzi e rendimenti. Importi e quantità non sono pubblicati.', pubblico: true, updated: P.updated, source: P.source,
     summary: { total_value_usd: r2(TV * U), unrealized_pl_usd: r2(S.summary.unrealized_pl_usd * U), unrealized_pl_pct: S.summary.unrealized_pl_pct },
     history, allocation: alloc,
-    positions: P.positions.map(p => { const s = S.positions[p.ticker] || {}, c = s.value_usd - s.unrealized_pl; return { ticker: p.ticker, name: p.name, exchange: p.exchange, type: p.type, class: p.class, avg_price: p.avg_price, curr: p.curr, alloc_pct: r1(p.alloc_pct), pl_pct: c > 0 ? r1(s.unrealized_pl / c * 100) : null }; }),
-    snapshot: { date: S.date, eurusd: fxS, perf: (history.filter(h => h.date <= S.date).at(-1) || {}).perf ?? null, unrealized_base: r2(S.unrealized_base * U), summary: { total_value_usd: r2(TV * U), unrealized_pl_usd: r2(S.summary.unrealized_pl_usd * U), unrealized_pl_pct: S.summary.unrealized_pl_pct },
+    positions: P.positions.map(p => { const s = S.positions[p.ticker] || {}, c = s.value_usd - s.unrealized_pl; return { ticker: p.ticker, name: p.name, exchange: p.exchange, type: p.type, class: p.class, avg_price: p.avg_price, curr: p.curr, fx_carico: p.fx_carico, alloc_pct: r1(p.alloc_pct), pl_pct: c > 0 ? r1(s.unrealized_pl / c * 100) : null }; }),
+    snapshot: { date: S.date, eurusd: fxS, perf: (history.filter(h => h.date <= S.date).at(-1) || {}).perf ?? null, unrealized_base: r2(S.unrealized_base * U), unrealized_base_eur: r2(S.unrealized_base_eur * U), summary: { total_value_usd: r2(TV * U), unrealized_pl_usd: r2(S.summary.unrealized_pl_usd * U), unrealized_pl_pct: S.summary.unrealized_pl_pct },
       positions: Object.fromEntries(Object.entries(S.positions).map(([t, s]) => [t, { price: s.price, value_usd: r1(s.value_usd * U) }])) },
     dividends: (P.dividends || []).map(x => ({ date: x.date, ticker: x.ticker, exchange: x.exchange })), incassi_pct: { anno: inc(x => x.date.startsWith(oggi.slice(0, 4))), mesi12: inc(x => x.date >= da12) },
     bond_terms, classificazione: P.classificazione, operazioni: (P.operazioni || []).map(o => ({ date: o.date, ticker: o.ticker, exchange: o.exchange, side: o.side, price: o.price, curr: o.curr })),

@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { pubblica } from './pubblico.mjs';
+import { cambiCarico, pubblica } from './pubblico.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url))), DIR = path.join(ROOT, 'privato'), CHIAVI = path.join(DIR, 'chiavi.json');
 const NOMI = ['portfolio', 'pac'], busta = n => path.join(DIR, n + '.enc.json'), chiaro = n => path.join(ROOT, n + '.json');
@@ -49,7 +49,9 @@ const [cmd, ...arg] = process.argv.slice(2), quali = arg.length ? arg.filter(x =
 if (cmd === 'apri') { for (const n of quali) fs.writeFileSync(chiaro(n), leggi(n)); console.log('Aperti: ' + quali.join(', ')); }
 else if (cmd === 'chiudi') {
   for (const n of quali) {
-    const t = fs.readFileSync(chiaro(n), 'utf8'); JSON.parse(t);
+    const o = JSON.parse(fs.readFileSync(chiaro(n), 'utf8'));
+    if (n === 'portfolio') fs.writeFileSync(chiaro(n), JSON.stringify(cambiCarico(o, ROOT), null, 2) + '\n');
+    const t = fs.readFileSync(chiaro(n), 'utf8');
     let uguale = false; try { uguale = leggi(n) === t; } catch { /* prima volta */ }
     if (!uguale) sigilla(n, t);
   }

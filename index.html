@@ -756,7 +756,7 @@
         <details class="come" id="valuta-come" style="display:none;"><summary>Cambio usato</summary><p id="valuta-nota"></p></details>
         <section class="pos3d" id="pos3d" hidden aria-labelledby="pos3d-t">
             <div class="testa-3d"><h3 id="pos3d-t">Guadagni e perdite, titolo per titolo</h3><div class="appr-seg" role="group" aria-label="Aspetto dei grafici"><button type="button" class="perf-period-btn" data-piana="0">In rilievo</button><button type="button" class="perf-period-btn" data-piana="1">Piani</button></div></div>
-            <p>Quanto rende ogni posizione rispetto al prezzo di carico. Tocca un blocco per leggerlo.</p>
+            <p>Quanto rende ogni posizione rispetto al prezzo di carico. Nella vista in euro i titoli in dollari comprendono anche l'effetto del cambio. Tocca un blocco per leggerlo.</p>
             <canvas id="pos3d-tela" tabindex="0" role="img" aria-label="Guadagno o perdita di ogni posizione, dalla migliore alla peggiore"></canvas>
             <div id="pos3d-det" aria-live="polite"></div>
         </section>
@@ -4046,6 +4046,9 @@
             document.getElementById('port-total').innerText = fmtV(valTv + pacUsd());
             let nr = s.unrealized_pl_usd, nrPct = s.unrealized_pl_pct;
             if (L) { nr = snap.summary.unrealized_pl_usd + L.d; nrPct = snap.unrealized_base ? nr / snap.unrealized_base * 100 : snap.summary.unrealized_pl_pct; }
+            if (inEuro() && snap && snap.unrealized_base_eur > 0) {          // in euro: costo pagato al cambio di ogni acquisto
+                const fx = L ? fxOra() : snap.eurusd, c = snap.unrealized_base_eur * fx; nr = snap.unrealized_base + nr - c; nrPct = nr / c * 100;
+            }
             if (pacEur() > 0) {          // i piani di accumulo: guadagno = valore − versato
                 const base = (nrPct ? nr / (nrPct / 100) : valTv - nr) + pacVersEur() * fxOra();
                 nr += (pacEur() - pacVersEur()) * fxOra(); nrPct = base ? nr / base * 100 : nrPct;
@@ -4654,7 +4657,7 @@
     <script src="assets/approfondimenti.js?v=4"></script>
     <script src="assets/tema.js?v=30"></script>
     <script src="assets/app.js?v=7"></script>
-    <script src="assets/posizioni.js?v=3"></script>
+    <script src="assets/posizioni.js?v=4"></script>
     <script src="assets/plastico.js?v=6"></script>
     <script src="assets/scena.js?v=2"></script>
     <script src="assets/regia.js?v=1"></script>

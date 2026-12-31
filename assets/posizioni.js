@@ -10,7 +10,7 @@
     // --- preferenze del visitatore, solo in questo browser
     const COLONNE = [
         ['gio', 'Oggi', 'Variazione dell\'ultima seduta'], ['anno', 'Ultimi 12 mesi', 'Andamento del prezzo e variazione in un anno'], ['valore', 'Valore', ''], ['peso', 'Peso', 'Senza i piani di accumulo'],
-        ['carico', 'Dal carico', 'Rispetto al prezzo medio di acquisto, senza dividendi'], ['pl', 'Guadagno', 'Guadagno o perdita non realizzati'], ['fv', 'Fair value', 'Il giudizio del mio modello sul prezzo di adesso'],
+        ['carico', 'Dal carico', 'Rispetto al prezzo medio di acquisto, senza dividendi. In euro conta anche il cambio dal giorno dell\'acquisto'], ['pl', 'Guadagno', 'Guadagno o perdita non realizzati'], ['fv', 'Fair value', 'Il giudizio del mio modello sul prezzo di adesso'],
         ['tbo', 'Segnale TBO', 'L\'ultimo segnale della strategia nelle ultime due settimane'], ['div', 'Dividendo', 'Rendimento lordo sul prezzo attuale'], ['qta', 'Quantità', ''], ['medio', 'Prezzo medio', ''], ['trim', 'Prossima trimestrale', ''],
     ];
     // importi e quantità ci sono solo nella vista privata
@@ -21,10 +21,14 @@
     const salva = () => { try { localStorage.setItem('mm_posizioni', JSON.stringify(S)); } catch (_) {} };
     let tutte = false, perf = {}, perfChiesto = false, extChiesto = false;
 
-    // --- valore e guadagno di una posizione, in dollari: la fotografia della sera più quello che è successo da allora
+    // --- valore e guadagno di una posizione, in dollari: la fotografia della sera più quello che è successo da allora.
+    // Nella vista in euro il costo è quello pagato in euro il giorno dell'acquisto (fx_carico), riportato al cambio di oggi:
+    // così la percentuale è il rendimento in euro e l'importo, diviso per il cambio di oggi, il guadagno in euro.
     window.posDati = p => {
         const P = pd(), L = typeof portLive !== 'undefined' && portLive && portLive.pos ? portLive.pos[p.ticker] : null, v0 = P.pubblico ? ((P.snapshot.positions || {})[p.ticker] || {}).value_usd || 0 : p.alloc_pct / 100 * P.summary.total_value_usd;
-        return L ? { v: L.v, pl: p.unrealized_pl + L.v - L.da, gio: L.gio, c: L.c, t: L.t } : { v: v0, pl: p.unrealized_pl, gio: null, c: null, t: null };
+        const D = L ? { v: L.v, pl: p.unrealized_pl + L.v - L.da, gio: L.gio, c: L.c, t: L.t } : { v: v0, pl: p.unrealized_pl, gio: null, c: null, t: null };
+        if (inEuro() && p.fx_carico > 0) D.pl = D.v - (D.v - D.pl) * (L ? fxOra() : P.snapshot.eurusd) / p.fx_carico;
+        return D;
     };
     // la scheda del sito: stesso simbolo sulla stessa borsa, perché lo stesso ticker può essere un'altra società altrove
     function scheda(p) {
