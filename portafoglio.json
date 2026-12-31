@@ -1,8 +1,8 @@
 {
  "_comment": "Versione pubblica: pesi, prezzi e rendimenti. Importi e quantità non sono pubblicati.",
  "pubblico": true,
- "updated": "30 Dic 2026",
- "source": "tradingview",
+ "updated": "31 Dic 2026",
+ "source": "online",
  "summary": {
   "total_value_usd": 84.02,
   "unrealized_pl_usd": -8.61,
@@ -530,7 +530,8 @@
   {"date": "2026-12-24", "perf": 3.72, "fx": 1.0702},
   {"date": "2026-12-28", "perf": 3.63, "fx": 1.0676},
   {"date": "2026-12-29", "perf": 2.82, "fx": 1.0601},
-  {"date": "2026-12-30", "perf": 1.84, "fx": 1.05959}
+  {"date": "2026-12-30", "perf": 1.84, "fx": 1.05959},
+  {"date": "2026-12-31", "perf": 1.64, "fx": 1.054}
  ],
  "allocation": [
   {
@@ -560,7 +561,7 @@
    "avg_price": 98,
    "curr": "EUR",
    "fx_carico": 1.06246,
-   "alloc_pct": 6.2,
+   "alloc_pct": 6.1,
    "pl_pct": -0.6
   },
   {
@@ -572,7 +573,7 @@
    "avg_price": 17.44,
    "curr": "USD",
    "fx_carico": 1.16597,
-   "alloc_pct": 5.9,
+   "alloc_pct": 6.1,
    "pl_pct": -18.4
   },
   {
@@ -596,7 +597,7 @@
    "avg_price": 91.12,
    "curr": "USD",
    "fx_carico": 1.1422,
-   "alloc_pct": 4.3,
+   "alloc_pct": 4.2,
    "pl_pct": 12.1
   },
   {
@@ -644,7 +645,7 @@
    "avg_price": 27.7,
    "curr": "USD",
    "fx_carico": 1.1688,
-   "alloc_pct": 4,
+   "alloc_pct": 3.9,
    "pl_pct": -4.2
   },
   {
@@ -696,6 +697,18 @@
    "pl_pct": -11.3
   },
   {
+   "ticker": "BSX",
+   "name": "Boston Scientific",
+   "exchange": "NYSE",
+   "type": "stock",
+   "class": "Azioni",
+   "avg_price": 43.57,
+   "curr": "USD",
+   "fx_carico": 1.1341,
+   "alloc_pct": 3.6,
+   "pl_pct": 4
+  },
+  {
    "ticker": "BF.B",
    "name": "Brown-Forman B",
    "exchange": "NYSE",
@@ -708,18 +721,6 @@
    "pl_pct": 3.6
   },
   {
-   "ticker": "BSX",
-   "name": "Boston Scientific",
-   "exchange": "NYSE",
-   "type": "stock",
-   "class": "Azioni",
-   "avg_price": 43.57,
-   "curr": "USD",
-   "fx_carico": 1.1341,
-   "alloc_pct": 3.5,
-   "pl_pct": 4
-  },
-  {
    "ticker": "IT0005425233",
    "name": "BTP 1,7% set 2051",
    "exchange": "OTCB",
@@ -728,7 +729,7 @@
    "avg_price": 58.16,
    "curr": "EUR",
    "fx_carico": 1.17486,
-   "alloc_pct": 3.5,
+   "alloc_pct": 3.4,
    "pl_pct": -15.2
   },
   {
@@ -776,7 +777,7 @@
    "avg_price": 164.45,
    "curr": "USD",
    "fx_carico": 1.16431,
-   "alloc_pct": 2.9,
+   "alloc_pct": 2.8,
    "pl_pct": -2.5
   },
   {
@@ -804,18 +805,6 @@
    "pl_pct": 14.8
   },
   {
-   "ticker": "BLDR",
-   "name": "Builders FirstSource",
-   "exchange": "NYSE",
-   "type": "stock",
-   "class": "Azioni",
-   "avg_price": 69.4,
-   "curr": "USD",
-   "fx_carico": 1.1621,
-   "alloc_pct": 2.5,
-   "pl_pct": -34.1
-  },
-  {
    "ticker": "RACE",
    "name": "Ferrari",
    "exchange": "MIL",
@@ -824,8 +813,20 @@
    "avg_price": 342.6,
    "curr": "EUR",
    "fx_carico": 1.16149,
-   "alloc_pct": 2.5,
+   "alloc_pct": 2.4,
    "pl_pct": 3.5
+  },
+  {
+   "ticker": "BLDR",
+   "name": "Builders FirstSource",
+   "exchange": "NYSE",
+   "type": "stock",
+   "class": "Azioni",
+   "avg_price": 69.4,
+   "curr": "USD",
+   "fx_carico": 1.1621,
+   "alloc_pct": 2.4,
+   "pl_pct": -34.1
   },
   {
    "ticker": "1MC",
@@ -876,18 +877,6 @@
    "pl_pct": -14.6
   },
   {
-   "ticker": "FUN",
-   "name": "Six Flags Entertain.",
-   "exchange": "NYSE",
-   "type": "stock",
-   "class": "Azioni",
-   "avg_price": 19.52,
-   "curr": "USD",
-   "fx_carico": 1.15915,
-   "alloc_pct": 1.9,
-   "pl_pct": -53.5
-  },
-  {
    "ticker": "MSTR",
    "name": "Strategy Inc Class A",
    "exchange": "NASDAQ",
@@ -898,6 +887,18 @@
    "fx_carico": 1.0822,
    "alloc_pct": 1.9,
    "pl_pct": -13.1
+  },
+  {
+   "ticker": "FUN",
+   "name": "Six Flags Entertain.",
+   "exchange": "NYSE",
+   "type": "stock",
+   "class": "Azioni",
+   "avg_price": 19.52,
+   "curr": "USD",
+   "fx_carico": 1.15915,
+   "alloc_pct": 1.9,
+   "pl_pct": -53.5
   },
   {
    "ticker": "INTU",
