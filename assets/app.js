@@ -76,7 +76,7 @@
     function muoviPill() {
         const a = barra && $('a.active', barra);
         if (!a || getComputedStyle(barra).display === 'none') { if (pill.classList.contains('pronta')) pill.classList.remove('pronta'); return; }
-        const x = a.offsetLeft + a.offsetWidth / 2 - pill.offsetWidth / 2;
+        const x = a.offsetLeft; pill.style.setProperty('--tw', a.offsetWidth + 'px');
         if (!pill.classList.contains('pronta')) {           // prima volta: al suo posto senza scivolare
             pill.style.transition = 'none'; pill.style.setProperty('--tx', x + 'px'); void pill.offsetWidth;
             pill.style.transition = ''; pill.classList.add('pronta');

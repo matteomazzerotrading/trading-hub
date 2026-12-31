@@ -2,7 +2,7 @@
 // La pagina e i dati si prendono sempre dalla rete quando c'è (così l'app è aggiornata quanto il sito);
 // se la rete manca o è lenta si usa l'ultima copia salvata. Prezzi in tempo reale, widget di TradingView e
 // video non passano di qui: senza rete semplicemente non si caricano.
-const VERSIONE = 'th-v34';
+const VERSIONE = 'th-v35';
 const GUSCIO = ['./', 'scripts/fv_engine.js', 'assets/tema.css', 'assets/tema.js', 'assets/app.css', 'assets/app.js', 'assets/glossario.js', 'assets/approfondimenti.js', 'assets/approfondimenti.css', 'assets/scena.css', 'assets/colori.css', 'assets/colori.js', 'assets/plastico.css', 'assets/plastico.js', 'assets/posizioni.js', 'assets/regia.js', 'assets/privato.js', 'assets/scene-viste.js', 'assets/scena.js', 'assets/intro-scena.js', 'favicon.svg?v=3', 'manifest.webmanifest', 'icons/icon-192-v3.png'];
 const DATI_HOST = 'raw.githubusercontent.com';
 const STATICI_ESTERNI = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];

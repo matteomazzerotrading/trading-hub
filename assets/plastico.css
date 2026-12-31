@@ -91,7 +91,9 @@ dialog:not(.cassetto) { background: var(--foglio) !important; color: rgb(var(--c
 .nav-mobile-overlay .aspetto { padding: 18px 16px 26px; text-align: left; width: 100%; box-sizing: border-box; } .nav-mobile-overlay .aspetto .appr-seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .nav-mobile-overlay .aspetto .appr-seg button { padding: 8px 2px; font-size: .86rem; }
 @media (max-width: 760px) { .pos3d canvas { height: 340px; } .oggi-graf { height: 220px; } .citta { height: 380px; } .bil-svg { height: 92px; } }
 #mappa-legenda { display: flex; flex-wrap: wrap; gap: 8px 20px; } .leg3 { display: inline-flex; align-items: center; gap: 8px; } .leg3 i { width: 13px; height: 13px; border-radius: 3px; box-shadow: 2px 2px 0 rgb(var(--c-om) / .35), inset 0 0 0 1px rgb(var(--c-filo) / .25); }
-.tabbar .tab-pill { top: 6px; height: calc(100% - 15px) !important; width: calc((100% - 12px) / 5) !important; margin-left: 0; }
+.tabbar .tab-pill { top: 6px; height: calc(100% - 15px) !important; width: var(--tw, 60px) !important; margin-left: 0; }
+@media (max-width: 374px) { .tabbar { left: 6px; right: 6px; padding: 6px 4px !important; } .tabbar a { font-size: 11px !important; } }
+@media (max-width: 345px) { .tabbar a { font-size: 10px !important; } }
 .gl-i { background: rgb(var(--c-filo) / .12) !important; border: 0 !important; color: rgb(var(--c-ink2)) !important; }
 .valuta-sel button.attiva { color: var(--accent-ink) !important; background: linear-gradient(180deg, var(--rame-su), var(--rame)) !important; box-shadow: 0 3px 0 var(--rame-lato), inset 0 1px 0 rgb(255 255 255 / .35); transform: translateY(-1px); } .valuta-sel button { min-height: 34px; padding: 5px 13px; }
 .gauge .riemp { background: var(--rame); } .testa-3d .appr-seg { width: auto; }
