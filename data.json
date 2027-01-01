@@ -1,6 +1,6 @@
 {
   "_comment": "Aggiorna qui i Fair Value senza toccare index.html. Le chiavi in 'db' fanno override dei valori nell'HTML. I prezzi vengono aggiornati automaticamente dal GitHub Action giornaliero.",
-  "prices_updated": "2027-01-01T15:49:41Z",
+  "prices_updated": "2027-01-01T22:44:59Z",
   "db": {
     "DIA": {
       "name": "DiaSorin",
@@ -347,7 +347,7 @@
     "STLAM": {
       "name": "Stellantis",
       "fv": 67.41,
-      "price": 2.893,
+      "price": 2.892,
       "curr": "€",
       "ex": "MIL",
       "yf": "STLAM.MI",
@@ -1052,7 +1052,7 @@
     "BATS": {
       "name": "Brit. Am. Tobacco",
       "fv": 8535.81,
-      "price": 4566,
+      "price": 4566.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "BATS.L",
@@ -2777,7 +2777,7 @@
     "RHM": {
       "name": "Rheinmetall AG",
       "fv": 329.76,
-      "price": 863,
+      "price": 863.0,
       "curr": "€",
       "ex": "XETR",
       "yf": "RHM.DE",
@@ -5505,7 +5505,7 @@
     "TMUS": {
       "name": "T-Mobile US",
       "fv": 53.82,
-      "price": 168.81,
+      "price": 168.82,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "TMUS",
@@ -6531,7 +6531,7 @@
     "AMP": {
       "name": "Amplifon",
       "fv": 43.09,
-      "price": 13.37,
+      "price": 13.36,
       "curr": "€",
       "ex": "MIL",
       "yf": "AMP.MI",
@@ -10057,7 +10057,7 @@
     "GIVN": {
       "name": "Givaudan",
       "fv": 3367.62,
-      "price": 4268,
+      "price": 4268.0,
       "curr": "CHF",
       "ex": "SIX",
       "yf": "GIVN.SW",
@@ -10102,7 +10102,7 @@
     "ULVR": {
       "name": "Unilever",
       "fv": 5601.9,
-      "price": 5074,
+      "price": 5074.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "ULVR.L",
@@ -10147,7 +10147,7 @@
     "SHEL": {
       "name": "Shell",
       "fv": 6404.33,
-      "price": 3924,
+      "price": 3924.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "SHEL.L",
@@ -10192,7 +10192,7 @@
     "AZN": {
       "name": "AstraZeneca",
       "fv": 9476.07,
-      "price": 13874,
+      "price": 13874.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "AZN.L",
@@ -10370,7 +10370,7 @@
     "RIO": {
       "name": "Rio Tinto",
       "fv": 9549.95,
-      "price": 6138,
+      "price": 6138.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RIO.L",
@@ -10415,7 +10415,7 @@
     "REL": {
       "name": "RELX",
       "fv": 3046.83,
-      "price": 3354,
+      "price": 3354.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "REL.L",
@@ -10459,7 +10459,7 @@
     "RR": {
       "name": "Rolls-Royce",
       "fv": 440.79,
-      "price": 1478,
+      "price": 1478.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RR.L",
@@ -10504,7 +10504,7 @@
     "RKT": {
       "name": "Reckitt",
       "fv": 8239.3,
-      "price": 5122,
+      "price": 5122.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "RKT.L",
@@ -10731,7 +10731,7 @@
     "EXPN": {
       "name": "Experian",
       "fv": 3436.25,
-      "price": 3227,
+      "price": 3227.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "EXPN.L",
@@ -10773,7 +10773,7 @@
     "AAL": {
       "name": "Anglo American",
       "fv": 2499.39,
-      "price": 3355,
+      "price": 3355.0,
       "curr": "GBp",
       "ex": "LSE",
       "yf": "AAL.L",
@@ -12550,7 +12550,7 @@
     "CMCSA": {
       "name": "Comcast",
       "fv": 79.66,
-      "price": 27.27,
+      "price": 27.28,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CMCSA",
@@ -13163,7 +13163,7 @@
     "ILMN": {
       "name": "Illumina",
       "fv": 63.12,
-      "price": 232.51,
+      "price": 232.52,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "ILMN",
@@ -13339,7 +13339,7 @@
     "CROX": {
       "name": "Crocs",
       "fv": 125.13,
-      "price": 136.16,
+      "price": 136.17,
       "curr": "$",
       "ex": "NASDAQ",
       "yf": "CROX",
@@ -14999,7 +14999,7 @@
     "MCK": {
       "name": "McKesson",
       "fv": 1163.08,
-      "price": 1093,
+      "price": 1093.0,
       "curr": "$",
       "ex": "NYSE",
       "yf": "MCK",
