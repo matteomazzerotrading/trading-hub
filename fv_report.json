@@ -1,5 +1,5 @@
 {
- "run": "2027-01-01T21:46:38.034Z",
+ "run": "2027-01-02T02:46:59.302Z",
  "rf": 0.052000000000000005,
  "cpi_ultimo": [
   "2026-11-01",
@@ -8515,23 +8515,25 @@
   },
   "ABBN": {
    "status": "ok",
-   "avvisi": [],
+   "avvisi": [
+    "beta calcolato 0,25: verifica l'indice"
+   ],
    "anni": 10,
-   "fv": 36.18,
-   "fv_low": 7.3,
-   "fv_high": 55.46,
-   "fv_mkt": 32.42,
-   "fv_sto": null,
+   "fv": 37.37,
+   "fv_low": 7.54,
+   "fv_high": 57.29,
+   "fv_mkt": 37.22,
+   "fv_sto": 38.92,
    "fv_c": null,
    "g_star": 0,
-   "ke": 0.0462,
+   "ke": 0.0271,
    "rf": 0.006,
-   "beta": 0.95,
-   "beta_raw": null,
+   "beta": 0.499,
+   "beta_raw": 0.252,
    "pi": 0.01,
    "pi_src": "attesa",
-   "spread": 0.0362,
-   "spread_mkt": 0.0402,
+   "spread": 0.035,
+   "spread_mkt": 0.035,
    "fcf_norm": 1.3351,
    "marg_n": 0.0882,
    "marg_now": 0.1352,
@@ -8544,11 +8546,10 @@
    "conv": 0.797,
    "roic_m": 0.1937,
    "anni_neg": 0,
-   "mesi_yld": 0,
+   "mesi_yld": 120,
    "anno_ultimo_bilancio": 2025,
-   "settimane": 0,
-   "paese": "CH",
-   "prezzi": "Yahoo: https://query2.finance.yahoo.com/v8/finance/chart/ABBN.SW?interval=1wk&range=11y: HTTP 429"
+   "settimane": 575,
+   "paese": "CH"
   },
   "CFR": {
    "status": "ok",
