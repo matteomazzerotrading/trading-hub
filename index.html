@@ -354,6 +354,8 @@
         .lay-riga button:disabled { opacity: 0.25; cursor: default; }
         .dati-btn { background: rgb(var(--c-velo) / 0.05); border: 1px solid var(--border-glass); color: rgb(var(--c-velo)); border-radius: 20px; padding: 8px 16px; cursor: pointer; font-size: 0.85em; font-weight: 600; }
         .dati-btn:hover { border-color: var(--accent); }
+        .dati-condividi { display: inline-flex; align-items: center; gap: 8px; background: rgb(var(--c-accv)); border-color: transparent; }
+        .dati-condividi, .dati-condividi:hover { color: var(--accent-ink); }
         .tbo-avviso a { color: var(--accent-yellow); font-weight: 700; white-space: nowrap; }
         @media (max-width: 800px) { .tbo-grid { grid-template-columns: 1fr; } }
         .held-tag { display: inline-block; font-size:0.78rem; font-weight: 700; letter-spacing: 0.3px; color: rgb(var(--c-ciano)); background: rgb(var(--c-ciano) / 0.1); border: 1px solid rgb(var(--c-ciano) / 0.35); border-radius: 5px; padding: 1px 6px; vertical-align: middle; white-space: nowrap; font-family: 'IBM Plex Sans', sans-serif; }
@@ -1755,10 +1757,11 @@
 
     <div class="container" id="i-miei-dati" style="padding-top:10px; padding-bottom:10px;">
         <details class="card div-box sez" id="dati-box">
-            <summary><span>I tuoi dati e la pagina</span><small>copia, ripristino, ordine delle sezioni</small></summary>
+            <summary><span>I tuoi dati e l'app</span><small>condividi, copia dei dati, ordine delle sezioni</small></summary>
             <div class="sez-corpo">
         <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
             <div style="flex:1 1 260px; font-size:0.85em; color:var(--text-muted); line-height:1.55;"><strong style="color:rgb(var(--c-velo));">I tuoi dati restano nel tuo browser.</strong> Preferiti, portafoglio simulato e ordine delle sezioni si perdono se svuoti la cache o cambi dispositivo: scarica una copia e ricaricala quando serve.</div>
+            <button type="button" class="dati-btn dati-condividi" onclick="condividiApp()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>Condividi l'app</button>
             <button class="dati-btn" onclick="esportaDati()">Scarica una copia</button>
             <button class="dati-btn" onclick="document.getElementById('dati-file').click()">Ricarica da file</button>
             <button class="dati-btn" onclick="apriLayout()">Personalizza la pagina</button>
@@ -4415,6 +4418,12 @@
         }
         // dove il browser non propone l'installazione (Safari su iPhone) il pulsante mostra le istruzioni
         if (!appInstallata() && (/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) document.getElementById('app-installa').style.display = '';
+        // condividere l'app: il menu del telefono (WhatsApp, Telegram, email…); dove non c'è, si copia il link
+        async function condividiApp() {
+            const url = 'https://matteomazzerotrading.github.io/trading-hub/';
+            try { if (navigator.share) { await navigator.share({ title: 'Trading Hub di Matteo Mazzero', text: 'Il Trading Hub di Matteo Mazzero: notizie dei mercati, fair value delle azioni e il suo portafoglio.', url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+            try { await navigator.clipboard.writeText(url); showToast('Link copiato: incollalo dove vuoi'); } catch (e) { prompt('Copia il link', url); }
+        }
         const appRete = () => { document.getElementById('app-offline').style.display = navigator.onLine ? 'none' : 'block'; };
         window.addEventListener('online', appRete); window.addEventListener('offline', appRete); appRete();
 
